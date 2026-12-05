@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function FractionStrip() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [pieces, setPieces] = useState(3);
   const filled = (pieces * 2) / 3;
   return (
@@ -12,10 +14,11 @@ export function FractionStrip() {
         {[3, 6, 9, 12, 30].map((n) => (
           <button
             type="button"
+            disabled={!ready}
             key={n}
             aria-pressed={n === pieces}
             onClick={() => setPieces(n)}
-            className="rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm font-semibold aria-pressed:bg-blue-800 aria-pressed:text-white"
+            className="rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm font-semibold disabled:opacity-60 aria-pressed:bg-blue-800 aria-pressed:text-white"
           >
             {n}
           </button>

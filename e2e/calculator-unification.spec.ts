@@ -90,3 +90,18 @@ test("CalcSolver executes a worksheet offline and computes a matrix determinant"
   await page.getByRole("button", { name: "Calculate", exact: true }).click();
   await expect(page.locator("#res-value")).toHaveText("-2");
 });
+
+test("server-rendered controls wait for JavaScript before accepting input", async ({ browser, baseURL }) => {
+  const reader = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await reader.newPage();
+    await page.goto("/calcsolver");
+    await expect(page.getByRole("button", { name: "2", exact: true })).toBeDisabled();
+    await page.goto("/examples");
+    const strip = page.locator("#two-thirds figure");
+    await expect(strip.getByRole("button", { name: "12", exact: true })).toBeDisabled();
+    await expect(strip.locator("figcaption")).toContainText("2 of 3");
+  } finally {
+    await reader.close();
+  }
+});

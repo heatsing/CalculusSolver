@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import dynamic from "next/dynamic";
 import { compile, format } from "./desk/engine";
 import styles from "./basic-calc.module.css";
@@ -65,6 +65,8 @@ function runWorksheet(source: string, previous: number) {
 }
 
 export function BasicCalc() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [scientific, setScientific] = useState(false);
   const [codeMode, setCodeMode] = useState(false);
   const [expr, setExpr] = useState("");
@@ -150,7 +152,8 @@ export function BasicCalc() {
     }
   }
   return (
-    <section aria-label="CalcSolver workspace" className={styles.workspace}>
+    <fieldset disabled={!ready} aria-busy={!ready} aria-label="CalcSolver workspace" className={styles.workspace}>
+      <noscript>Enable JavaScript to use the keypad.</noscript>
       <div className={styles.switches} aria-label="Calculator layout">
         <button
           type="button"
@@ -267,6 +270,6 @@ export function BasicCalc() {
           )}
         </div>
       )}
-    </section>
+    </fieldset>
   );
 }
