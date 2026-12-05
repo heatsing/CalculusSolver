@@ -51,32 +51,24 @@ async function waitForMetaTags(page: import("@playwright/test").Page): Promise<v
 }
 
 test.describe("SEO crawler", () => {
-  test("homepage start-here block links to core solvers", async ({ page }) => {
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    const nav = page.getByRole("navigation", { name: "Popular calculators" });
-    await expect(nav).toBeVisible();
-    await expect(page.locator("footer").getByRole("navigation", { name: "Popular calculators" })).toHaveCount(0);
+  test("the homepage opens with the calculator and explains the tools below it", async ({ page }) => {
+    await page.goto("/");
+    const main = page.getByRole("main");
+    const keypad = main.locator("#calculator");
+    await expect(keypad.getByLabel("Scientific expression")).toBeInViewport();
+    await expect(main.getByRole("navigation", { name: "Popular calculators" })).toHaveCount(0);
+    await expect(main.getByRole("heading", { name: /^(Example Calculus Problems|Daily Calculus Challenge)$/ })).toHaveCount(0);
 
-    const box = await nav.boundingBox();
-    const viewport = page.viewportSize();
-    expect(box).toBeTruthy();
-    expect(viewport).toBeTruthy();
-    if (!box || !viewport) return;
-    expect(box.y).toBeLessThan(viewport.height);
-    expect(box.y + box.height).toBeGreaterThan(0);
-
-    for (const [name, href] of [
-      ["Derivative Calculator", "/derivative-calculator"],
-      ["Limit Calculator", "/limit-calculator"],
-      ["Integral Calculator", "/integral-calculator"],
-      ["Calculus Calculator", "/calculus-calculator"]
-    ] as const) {
-      await expect(nav.getByRole("link", { name })).toHaveAttribute("href", href);
-    }
-
-    await nav.getByRole("link", { name: "Derivative Calculator" }).click();
-    await expect(page).toHaveURL(/\/derivative-calculator$/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/derivative calculator/i);
+    const guide = main.getByRole("article", { name: "Using Calculus Solver" });
+    const headings = guide.getByRole("heading", { level: 2 });
+    await expect(headings.nth(0)).toHaveText("What is Calculus Solver?");
+    await expect(headings.nth(1)).toHaveText("Which calculator fits your problem?");
+    await expect(guide.getByRole("link", { name: "Derivative calculator", exact: true })).toHaveAttribute("href", "/derivative-calculator");
+    await guide.getByRole("link", { name: "Try this limit in the solver" }).click();
+    const limit = page.getByRole("region", { name: "Limit calculator", exact: true });
+    await expect(limit.getByRole("textbox")).toHaveValue("lim x->3 (x^2-9)/(x-3)");
+    await limit.getByRole("button", { name: "Calculate result" }).click();
+    await expect(limit.locator("output")).toHaveText("6", { timeout: 15000 });
   });
 
   test("home page uses the approved title and description", async ({ page }) => {

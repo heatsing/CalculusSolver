@@ -11,9 +11,9 @@ import {
 const schemas = [
   webPageStructuredData({
     name: "Free Calculus Solver with Steps",
-    description: "Calculus Solver – Solve Your Problems Quickly.",
+    description: "Differentiate a function, evaluate an integral or check a limit with worked steps. Use the scientific keypad for numerical calculations and graphs.",
     path: "/",
-    updatedAt: "2026-12-05"
+    updatedAt: "2026-12-06"
   }),
   mathSolverStructuredData(),
   softwareApplicationStructuredData(),

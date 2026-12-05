@@ -94,7 +94,7 @@ describe("programmatic SEO architecture", () => {
       expect(sitemapPaths.has(`/${equivalentFractionSlug(candidate)}`)).toBe(expectedInSitemap);
     }
     const homeEntry = sitemap().find((entry) => new URL(entry.url).pathname === "/");
-    expect(homeEntry?.lastModified && new Date(homeEntry.lastModified).toISOString().startsWith("2026-12-05")).toBe(true);
+    expect(homeEntry?.lastModified && new Date(homeEntry.lastModified).toISOString().startsWith("2026-12-06")).toBe(true);
     expect(sitemapPaths.has("/contact")).toBe(false);
     expect(sitemapPaths.has("/privacy")).toBe(false);
     expect(sitemapPaths.has("/terms")).toBe(false);

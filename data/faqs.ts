@@ -78,43 +78,31 @@ export const algebraFaqs: FaqItem[] = [
 
 export const generalFaqs: FaqItem[] = [
   {
-    question: "What is a calculus solver?",
-    answer:
-      "A calculus solver is an online math tool that interprets calculus problems, computes the result, and explains the rules and intermediate steps used to reach the answer."
+    question: "Why does an integral sometimes end in + C?",
+    answer: "Every function of the form x² + C has the same derivative, 2x. An indefinite integral includes C to cover all those functions. With bounds, you subtract the antiderivative at the lower endpoint from its value at the upper endpoint, so the constant cancels."
   },
   {
-    question: "Can Calculus Solver show steps?",
-    answer:
-      "Yes. Calculus Solver separates the answer from the step-by-step solution so you can review each transformation and understand why it is valid."
+    question: "How can I check a derivative myself?",
+    answer: "Try a point where the function is smooth. For x² at x = 2, the average slope from 2 to 2.01 is (2.01² − 2²)/0.01 = 4.01. That is close to the slope of 4 predicted by the derivative 2x. A single check can catch a slip, though it cannot prove a formula for every x."
   },
   {
-    question: "Is Calculus Solver free?",
-    answer:
-      "Yes. You can enter calculus problems and review the generated answer and explanation without creating an account."
+    question: "Can the left and right sides of a limit disagree?",
+    answer: "Yes. For |x|/x, every negative input gives −1 and every positive input gives 1. Since the two sides approach different numbers, the two-sided limit at zero does not exist."
   },
   {
-    question: "Can it solve derivatives?",
-    answer:
-      "Yes. It can solve common first and higher-order derivatives and explain rules such as the power, product, quotient, and chain rules."
+    question: "How do I convert a decimal number to binary or hexadecimal?",
+    answer: "Open Tools and choose Number bases. Select Decimal as the input base and enter 255. The output includes 11111111 in binary and FF in hexadecimal. Each F stands for 15, so FF means 15 × 16 + 15."
   },
   {
-    question: "Can it solve integrals?",
-    answer:
-      "Yes. It supports common indefinite and definite integrals, shows the integration method, and includes the constant of integration when required."
+    question: "How do I simplify an exact fraction?",
+    answer: "Open Tools, choose Fractions, and enter the numerator and denominator separately. For 18 over 24, both numbers divide by 6, giving 3/4. Its decimal value is exactly 0.75."
   },
   {
-    question: "Can it evaluate limits?",
-    answer:
-      "Yes. Enter the expression, the variable, and the value being approached. The solver can evaluate many finite, infinite, and one-sided limits."
+    question: "Can I use the calculator offline?",
+    answer: "Once the CalcSolver page has loaded, the basic keypad and Code Mode can keep calculating if your connection drops. Keep the tab open. The step-by-step solver needs a connection to submit a new problem."
   },
   {
-    question: "How should I enter a calculus problem?",
-    answer:
-      "Use ordinary keyboard notation or the math keyboard. For example, enter d/dx x^2, integrate x^2, or limit sin(x)/x as x approaches 0."
-  },
-  {
-    question: "How are answers checked?",
-    answer:
-      "When possible, results are checked symbolically or by substituting them back into the original problem. The result panel reports the available verification status."
+    question: "Do I need an account to solve a problem?",
+    answer: "You can enter a problem, read its solution, and use the scientific keypad without signing in."
   }
 ];

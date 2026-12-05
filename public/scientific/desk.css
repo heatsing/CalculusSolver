@@ -84,21 +84,21 @@ button:active {
 .device {
   background: linear-gradient(
     125deg,
-    #384342 0,
-    #283231 25%,
-    #252e2d 68%,
-    #202827
+    #39577c 0,
+    #203e65 25%,
+    #182f51 68%,
+    #112644
   );
-  color: #eff3ef;
-  border: 1px solid #19201e;
+  color: #f5f8ff;
+  border: 1px solid #102039;
   border-radius: 24px;
   padding: 23px 22px 25px;
   box-shadow:
-    inset 0 2px 2px #75807a9c,
+    inset 0 2px 2px #9cb6da80,
     inset 0 0 0 3px #ffffff0c,
-    inset 0 -4px 4px #121a19,
-    0 14px 24px -10px #18221d64,
-    0 3px 5px #17231d25;
+    inset 0 -4px 4px #091629,
+    0 14px 24px -10px #12274663,
+    0 3px 5px #142b492b;
 }
 .device-head,
 .lcd-top {
@@ -117,9 +117,9 @@ button:active {
   display: flex;
   height: 22px;
   width: 77px;
-  border: 3px solid #1c2322;
+  border: 3px solid #101d31;
   border-radius: 4px;
-  box-shadow: 0 1px #6b716a;
+  box-shadow: 0 1px #7086a1;
   overflow: hidden;
 }
 .solar i {
@@ -129,13 +129,13 @@ button:active {
 }
 .lcd {
   padding: 9px 13px 9px;
-  border: 4px solid #1b2522;
+  border: 4px solid #0e233e;
   border-radius: 9px;
-  color: #263a2b;
-  background: linear-gradient(145deg, #b1c0a6, #c8d5b7 65%, #b3c7aa);
+  color: #112e4d;
+  background: linear-gradient(145deg, #bad6e6, #d6eaf4 65%, #bedbea);
   box-shadow:
-    inset 0 2px 5px #4b5e4860,
-    0 1px 1px #adb5a555;
+    inset 0 2px 5px #36567466,
+    0 1px 1px #c2e2f655;
   font-family: ui-monospace, monospace;
   min-width: 0;
 }
@@ -159,11 +159,11 @@ button:active {
   font:
     18px/1.4 ui-monospace,
     monospace;
-  color: #203529;
+  color: #123252;
   outline-offset: 0;
 }
 .lcd input::placeholder {
-  color: #52674d;
+  color: #3e5972;
   font-size: 15px;
 }
 .lcd output {
@@ -187,26 +187,26 @@ button:active {
 .modes {
   gap: 6px;
   padding: 11px 0 7px;
-  border-bottom: 1px solid #56605b77;
+  border-bottom: 1px solid #7892b077;
   margin-bottom: 4px;
 }
 .small-seg {
-  border: 1px solid #53605a;
+  border: 1px solid #596f8b;
   border-radius: 5px;
-  background: #202a27;
+  background: #102746;
   overflow: hidden;
 }
 .small-seg button,
 .modes > button {
-  color: #c4cec8;
+  color: #e4edf8;
   font:
     12px/1.2 ui-monospace,
     monospace;
   padding: 4px 9px;
 }
 .small-seg button[aria-pressed="true"] {
-  color: #def0d9;
-  background: #485848;
+  color: #ffffff;
+  background: #345d8b;
 }
 .modes > button {
   margin-left: auto;
@@ -237,7 +237,7 @@ button:active {
 }
 .upper {
   text-align: center;
-  color: #f2bb83;
+  color: #ffd58e;
   font:
     11px/15px ui-monospace,
     monospace;
@@ -251,31 +251,31 @@ button:active {
   padding: 0 2px;
   min-width: 0;
   height: 32px;
-  color: #eff1ed;
+  color: #fafcff;
   font:
     600 15px/1.1 Arial,
     sans-serif;
-  border: 1px solid #17201e;
+  border: 1px solid #0c203a;
   border-radius: 7px;
-  background: linear-gradient(#46504e, #37413f 65%, #303937);
+  background: linear-gradient(#405e83, #314c70 65%, #284363);
   box-shadow:
-    inset 0 1px #72807a77,
-    0 2px 1px #141c1b;
+    inset 0 1px #9bb2d077,
+    0 2px 1px #0b192b;
 }
 .key:hover {
   filter: brightness(1.11);
 }
 .key.shift {
-  color: #f7b57d;
+  color: #ffda91;
   font-size: 12px;
   letter-spacing: 0.15px;
 }
 .device.shifted .key.shift {
-  background: #e99b64;
-  color: #242a22;
+  background: #ffcf73;
+  color: #30220d;
 }
 .device.shifted .function-pad .key:not(.shift) {
-  color: #ffce9f;
+  color: #ffe3a6;
 }
 .number-pad {
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -289,25 +289,25 @@ button:active {
   border-radius: 8px;
 }
 .number-pad .digit {
-  color: #202925;
-  background: linear-gradient(#f4f2e9, #dcded2);
+  color: #142e4f;
+  background: linear-gradient(#f4f9ff, #d3e1f2);
   box-shadow:
     inset 0 1px #fff,
-    0 3px 1px #151d1b;
+    0 3px 1px #0b192b;
 }
 .number-pad .edit {
-  color: #d9e6dc;
+  color: #f5f9ff;
   font:
     700 15px/1 Arial,
     sans-serif;
-  background: linear-gradient(#56645c, #45554c);
+  background: linear-gradient(#4975a5, #315880);
 }
 .number-pad .op {
-  background: linear-gradient(#59615b, #454e48);
+  background: linear-gradient(#4c6584, #344e70);
 }
 .number-pad .equal {
-  background: linear-gradient(#f7965b, #eb7d43);
-  color: #2c271c;
+  background: linear-gradient(#ffdb89, #f5b340);
+  color: #302009;
 }
 .number-pad .ans {
   font-size: 16px;
@@ -321,10 +321,10 @@ button:active {
   grid-template-columns: repeat(6, 1fr);
   gap: 2px;
   padding: 6px;
-  background: #f9faf7;
-  border: 1px solid #cad1ca;
+  background: #f4f8fd;
+  border: 1px solid #c4d4e6;
   border-radius: 14px;
-  box-shadow: 0 2px 6px #2338200a;
+  box-shadow: 0 2px 6px #1732540a;
   margin-bottom: 14px;
 }
 .tabs button {
@@ -334,27 +334,27 @@ button:active {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: #5b6762;
+  color: #475d76;
   font-size: 13px;
   border-radius: 9px;
   min-height: 51px;
 }
 .tabs button[aria-pressed="true"] {
   color: #fff;
-  background: #2e3b36;
-  box-shadow: 0 2px 4px #16261924;
+  background: #214365;
+  box-shadow: 0 2px 4px #142b4824;
 }
 .tabs button[aria-pressed="true"] .ico {
-  color: #bdebcf;
+  color: #c9e8ff;
 }
 .tabs button:hover:not([aria-pressed="true"]) {
-  background: #e8ede7;
+  background: #e6eff9;
 }
 .panel {
-  background: #fcfdfa;
-  border: 1px solid #ccd3cb;
+  background: #fbfdff;
+  border: 1px solid #c8d7e6;
   border-radius: 17px;
-  box-shadow: 0 6px 14px -8px #24332933;
+  box-shadow: 0 6px 14px -8px #1d365333;
   overflow: hidden;
 }
 .panel-head {
@@ -373,9 +373,9 @@ button:active {
   place-content: center;
   width: 40px;
   height: 40px;
-  background: #edf1ea;
-  color: #536b5e;
-  border: 1px solid #dde4da;
+  background: #eaf1f9;
+  color: #476380;
+  border: 1px solid #d5e1ed;
   border-radius: 12px;
   font:
     italic 600 22px Georgia,
@@ -728,17 +728,17 @@ code {
 }
 .key.alpha,
 .letter {
-  color: #ffacbd;
+  color: #ffd1ec;
 }
 .key[aria-pressed="true"] {
-  outline: 2px solid #f7ae71;
+  outline: 2px solid #ffda91;
 }
 .direction {
   display: grid;
   grid-template: repeat(3, 15px) / repeat(3, 17px);
   border-radius: 22px;
   padding: 2px 4px;
-  background: #3f4a44;
+  background: #344e70;
 }
 .direction button {
   color: white;
