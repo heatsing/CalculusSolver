@@ -127,11 +127,13 @@ test.describe("Mobile user", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     const menuButton = page.getByRole("button", { name: "Open menu" });
+    await expect(page.getByRole("link", { name: "Calculus Solver home", exact: true })).toHaveAttribute("href", "/");
     await expect(menuButton).toBeVisible();
     await menuButton.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("link", { name: "Calculus Solver" })).toBeVisible();
+    await expect(dialog.locator('a[href="/"]')).toHaveCount(0);
+    await expect(dialog.getByRole("link", { name: "CalcSolver", exact: true })).toHaveAttribute("href", "/calcsolver");
     await expect(dialog.getByRole("link", { name: "Algebra Solver" })).toBeVisible();
     await expect(dialog.getByRole("link", { name: "Calculus Calculator" })).toBeVisible();
     await expect(dialog.getByRole("link", { name: "Derivative Calculator" })).toBeVisible();

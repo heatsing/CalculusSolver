@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export const siteNavLinks = [
-  { label: "Calculus Solver", href: "/" },
   { label: "CalcSolver", href: "/calcsolver" },
   { label: "Calculus Calculator", href: "/calculus-calculator" },
   { label: "Derivative Calculator", href: "/derivative-calculator" },
@@ -17,10 +16,6 @@ export const siteNavLinks = [
   { label: "Limit Calculator", href: "/limit-calculator" },
   { label: "Algebra Solver", href: "/algebra-solver" }
 ] as const;
-
-function isActive(pathname: string, href: string): boolean {
-  return href === "/" ? pathname === "/" : pathname === href;
-}
 
 export function SiteHeader(): React.JSX.Element {
   const pathname = usePathname();
@@ -33,7 +28,7 @@ export function SiteHeader(): React.JSX.Element {
         </Link>
         <nav className="mx-auto hidden h-full items-center gap-4 lg:flex xl:gap-6" aria-label="Main navigation">
           {siteNavLinks.map((link) => {
-            const active = isActive(pathname, link.href);
+            const active = pathname === link.href;
             return (
               <Link
                 key={link.label}
@@ -56,7 +51,7 @@ export function SiteHeader(): React.JSX.Element {
           <SheetContent>
             <nav className="mt-8 flex flex-col" aria-label="Mobile navigation">
               {siteNavLinks.map((link) => {
-                const active = isActive(pathname, link.href);
+                const active = pathname === link.href;
                 return (
                   <SheetClose key={link.label} asChild>
                     <Link
