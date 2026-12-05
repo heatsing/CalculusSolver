@@ -5,7 +5,8 @@ test.describe("Learning guides", () => {
   test("guides index links to every real guide and calculator", async ({ page }) => {
     await page.goto("/guides");
     await expect(page.getByRole("heading", { name: "Calculus and Algebra Guides" })).toBeVisible();
-    await expect(page.getByText("Featured guide", { exact: true })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Guide topics" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "integration guide", exact: true })).toHaveAttribute("href", "/guides/integration-basics#worked-example");
 
     for (const guide of guides) {
       await expect(page.locator(`a[href="/guides/${guide.slug}"]`).first(), `Missing article link for ${guide.slug}`).toBeVisible();
@@ -21,7 +22,14 @@ test.describe("Learning guides", () => {
       expect(response?.status(), `Bad status for ${guide.slug}`).toBe(200);
       await expect(page.getByRole("heading", { level: 1, name: guide.title })).toBeVisible();
       await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toBeVisible();
-      await expect(page.getByRole("heading", { name: "What you will learn" })).toBeVisible();
+      await page.locator("summary").filter({ hasText: "In this guide" }).click();
+      const contents = page.getByRole("navigation", { name: "Guide contents" });
+      for (const section of guide.sections) {
+        await expect(contents.getByRole("link", { name: section.heading })).toHaveAttribute("href", "#" + section.anchor);
+        await expect(page.locator("#" + section.anchor)).toBeAttached();
+      }
+      await expect(page.getByRole("heading", { name: "Check the answer" })).toBeVisible();
+      await expect(page.getByRole("link", { name: guide.reference.title })).toHaveAttribute("href", guide.reference.href);
       await expect(page.locator("#worked-example").getByText("Worked example", { exact: true })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Common mistakes" })).toBeVisible();
       await expect(page.getByRole("link", { name: "Open calculator" })).toHaveAttribute("href", guide.calculator.href);

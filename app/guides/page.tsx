@@ -1,71 +1,67 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, BookOpen, Calculator, Clock3 } from "lucide-react";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { StructuredData } from "@/components/seo/structured-data";
 import { guideCategories, guides } from "@/data/guides";
-import { collectionPageStructuredData, createMetadata } from "@/lib/seo";
+import { breadcrumbStructuredData, collectionPageStructuredData, createMetadata } from "@/lib/seo";
 
-export const metadata = createMetadata({ title: "Calculus and Algebra Guides", description: "Choose a guide by method: select derivative rules for compositions, integration basics for bounds, or factoring for polynomial equations. Each guide includes a practice check.", path: "/guides" });
+const title = "Calculus and Algebra Guides";
+const description = "Choose a mathematical method by the question in front of you. Explore limits, derivatives, integrals, algebra and matrices through worked problems and independent checks.";
+const categoryCopy = {
+  Calculus: "Start with limits for nearby behavior, derivatives for a local rate, or integrals for change over an interval. Sequences, series and gradients extend those ideas to new settings.",
+  Algebra: "What should the answer look like? Solving an equation gives a set of values. Factoring rewrites a polynomial as a product. Simplifying keeps the same values on the original domain.",
+  "Linear Algebra": "Read a matrix as a transformation. Its dimensions tell you which inputs it accepts, and the order in a product tells you which transformation acts first."
+};
+const path = "/guides";
+const linkStyle = "font-semibold text-[#0757b5] underline decoration-[#a1bddd] underline-offset-4 hover:decoration-current";
+const categoryId = (category: string) => "category-" + category.toLowerCase().replace(/\s+/g, "-");
+export const metadata = createMetadata({ title, description, path });
 
 export default function GuidesPage(): React.JSX.Element {
-  const featured = guides[0];
+  const collection = collectionPageStructuredData(
+    guides.map((guide) => ({ name: guide.title, description: guide.description, path: path + "/" + guide.slug })),
+    { name: title, description, path }
+  );
   return (
-    <div className="min-h-screen bg-[#f6f9fe] text-[#0a234f]">
-      <StructuredData data={collectionPageStructuredData(guides.map((guide) => ({ name: guide.title, description: guide.description, path: `/guides/${guide.slug}` })))} />
+    <>
+      <StructuredData data={collection} />
+      <StructuredData data={breadcrumbStructuredData([{ name: "Home", path: "/" }, { name: "Guides", path }])} />
       <Header />
-      <main id="main-content" tabIndex={-1} className="focus-visible:outline-none">
-        <header className="border-b border-[#dbe6f6] bg-white">
-          <div className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8">
-            <p className="text-sm font-semibold text-[#0967ed]">Learning center</p>
-            <h1 className="mt-2 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">Calculus and Algebra Guides</h1>
-            <p className="mt-4 max-w-3xl text-lg leading-8 text-[#526785]">Learn the method with clear concepts and worked examples, then use a focused calculator to check your understanding.</p>
-          </div>
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[820px] px-5 pb-16 pt-8 text-[#142e4b] sm:px-8 sm:pt-12">
+        <nav aria-label="Breadcrumb" className="text-sm text-[#485f79]"><Link href="/" className="underline">Home</Link><span aria-hidden="true"> / </span><span aria-current="page">Guides</span></nav>
+        <header className="mt-6">
+          <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{title}</h1>
+          <p className="mt-4 text-lg leading-8">A rate at one instant and a total over an hour call for different mathematics, even when both questions start with the same formula. Choose a guide below to see how to recognize the method and check the answer.</p>
+          <nav aria-label="Guide topics" className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {guideCategories.map((category) => <a key={category} href={"#" + categoryId(category)} className={linkStyle}>{category}</a>)}
+          </nav>
         </header>
 
-        <div className="mx-auto max-w-[1240px] px-4 py-10 sm:px-6 lg:px-8">
-          <section className="grid overflow-hidden rounded-2xl border border-[#a9c9f6] bg-white shadow-sm">
-            <div className="p-7 sm:p-9">
-              <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0967ed]">Featured guide</p>
-              <h2 className="mt-3 max-w-2xl text-3xl font-bold leading-tight">{featured.title}</h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-[#526785]">{featured.description}</p>
-              <div className="mt-5 flex flex-wrap gap-4 text-sm font-medium text-[#526785]"><span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4 text-[#0967ed]" />{featured.readingMinutes} min</span><span className="inline-flex items-center gap-2"><BarChart3 className="h-4 w-4 text-[#0967ed]" />{featured.difficulty}</span></div>
-              <div className="mt-7 flex flex-wrap gap-3"><Link href={`/guides/${featured.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0967ed] px-5 py-3 text-sm font-bold text-white hover:bg-[#0757c9]">Read guide <ArrowRight className="h-4 w-4" /></Link><Link href={featured.calculator.href} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#82aff5] bg-white px-5 py-3 text-sm font-bold text-[#0967ed] hover:bg-[#eff6ff]"><Calculator className="h-4 w-4" />Open calculator</Link></div>
-            </div>
-            <div className="border-t border-[#dbe6f6] bg-[#edf6ff] p-7 sm:p-9">
-              <h3 className="font-bold text-[#203b67]">Start with the step where your work stalled</h3>
-              <p className="mt-3 leading-7">If direct substitution gives 0/0, open <Link href="/guides/understanding-limits" className="text-blue-700 underline">Understanding Limits</Link>. If you can take a derivative but lose the bounds after substitution, use <Link href="/guides/integration-basics" className="text-blue-700 underline">Integration Basics</Link>. For a denominator that disappears during cancellation, read <Link href="/guides/simplifying-expressions" className="text-blue-700 underline">Simplifying Expressions</Link>.</p>
-            </div>
-          </section>
+        <section aria-labelledby="compare-questions" className="my-9 rounded-lg border-l-4 border-[#2d668e] bg-[#f0f5fa] px-5 py-5 sm:px-7">
+          <h2 id="compare-questions" className="text-xl font-bold">One velocity graph, two different answers</h2>
+          <p className="mt-2 leading-7">A cart moves backward 1 metre and then forward 4 metres. How far from its starting point does it finish? Add the signed changes to get 3 metres forward. How far did it travel? Count both legs and you get 5 metres. The <Link className={linkStyle} href="/guides/integration-basics#worked-example">integration guide</Link> shows how to read both quantities from the velocity graph.</p>
+        </section>
 
-          <div className="mt-12 space-y-12">
-            {guideCategories.map((category) => {
-              const categoryGuides = guides.filter((guide) => guide.category === category);
-              return (
-                <section key={category} aria-labelledby={`category-${category.toLowerCase().replace(/\s+/g, "-")}`}>
-                  <div className="flex items-end justify-between gap-4 border-b border-[#dbe6f6] pb-4"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#0967ed]">Topic collection</p><h2 id={`category-${category.toLowerCase().replace(/\s+/g, "-")}`} className="mt-1 text-3xl font-bold">{category}</h2></div><span className="text-sm text-[#637392]">{categoryGuides.length} {categoryGuides.length === 1 ? "guide" : "guides"}</span></div>
-                  <div className="mt-5 grid gap-4">
-                    {categoryGuides.map((guide) => (
-                      <article key={guide.slug} className="flex min-h-64 flex-col rounded-2xl border border-[#dbe6f6] bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-[#82aff5] hover:shadow-md">
-                        <div className="flex items-start justify-between gap-4"><BookOpen className="h-7 w-7 text-[#0967ed]" /><span className="rounded-full bg-[#edf6ff] px-3 py-1 text-xs font-semibold text-[#075bc7]">{guide.difficulty}</span></div>
-                        <h3 className="mt-5 text-xl font-bold">{guide.shortTitle}</h3>
-                        <p className="mt-2 flex-1 text-sm leading-6 text-[#526785]">{guide.description}</p>
-                        <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#edf1f7] pt-4"><span className="inline-flex items-center gap-2 text-xs font-medium text-[#637392]"><Clock3 className="h-4 w-4" />{guide.readingMinutes} min read</span><div className="flex items-center gap-4"><Link href={guide.calculator.href} className="text-xs font-semibold text-[#526785] hover:text-[#0967ed]">Calculator</Link><Link href={`/guides/${guide.slug}`} className="inline-flex items-center gap-1 text-sm font-bold text-[#0967ed] hover:text-[#0757c9]">Read guide <ArrowRight className="h-4 w-4" /></Link></div></div>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
-          </div>
-
-          <section className="mt-12 flex flex-col gap-5 rounded-2xl border border-[#dbe6f6] bg-white p-7 shadow-sm">
-            <div><h2 className="text-2xl font-bold">Ready for more practice?</h2><p className="mt-2 text-sm leading-6 text-[#526785]">Browse solved problems across calculus and algebra, organized by topic.</p></div>
-            <Link href="/examples" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-[#82aff5] px-5 py-3 text-sm font-bold text-[#0967ed] hover:bg-[#eff6ff]">View worked examples <ArrowRight className="h-4 w-4" /></Link>
+        {guideCategories.map((category) => (
+          <section key={category} aria-labelledby={categoryId(category)} className="mt-10">
+            <h2 id={categoryId(category)} className="scroll-mt-24 text-3xl font-bold tracking-tight">{category}</h2>
+            <p className="mt-2 leading-7 text-[#485f79]">{categoryCopy[category]}</p>
+            <ul className="mt-4 divide-y divide-[#d6e1eb] border-y border-[#d6e1eb]">
+              {guides.filter((guide) => guide.category === category).map((guide) => (
+                <li key={guide.slug} className="py-5">
+                  <h3 className="text-xl font-semibold"><Link href={path + "/" + guide.slug} className={linkStyle}>{guide.shortTitle}</Link></h3>
+                  <p className="my-2 leading-7">{guide.description}</p>
+                  <Link href={path + "/" + guide.slug + "#worked-example"} className="text-sm text-[#0757b5] underline underline-offset-4">Worked problem<span className="sr-only"> in {guide.shortTitle}</span></Link>
+                  <span aria-hidden="true" className="mx-2 text-[#657991]">·</span>
+                  <Link href={guide.calculator.href} className="text-sm text-[#0757b5] underline underline-offset-4">{guide.calculator.label}</Link>
+                </li>
+              ))}
+            </ul>
           </section>
-        </div>
+        ))}
+        <p className="mt-10 leading-7">Looking for a particular problem? <Link className={linkStyle} href="/examples">Browse worked math examples</Link> by topic or expression.</p>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
