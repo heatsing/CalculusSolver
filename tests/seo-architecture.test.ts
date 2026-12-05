@@ -152,10 +152,10 @@ describe("programmatic SEO architecture", () => {
       expect(href.startsWith("/")).toBe(true);
       if (href !== "/calculus-calculator") expect(getCalculatorPage(href.slice(1))).toBeTruthy();
     }
-    expect(limit.updatedAt).toBe("2026-12-05");
+    expect(limit.updatedAt).toBe("2026-12-06");
     const limitEntry = sitemap().find((entry) => new URL(entry.url).pathname === "/limit-calculator");
     const derivativeEntry = sitemap().find((entry) => new URL(entry.url).pathname === "/derivative-calculator");
-    expect(limitEntry?.lastModified && new Date(limitEntry.lastModified).toISOString().startsWith("2026-12-05")).toBe(true);
+    expect(limitEntry?.lastModified && new Date(limitEntry.lastModified).toISOString().startsWith("2026-12-06")).toBe(true);
     expect(derivativeEntry?.lastModified && new Date(derivativeEntry.lastModified).toISOString().startsWith(getCalculatorPage("derivative-calculator")!.updatedAt)).toBe(true);
   });
 

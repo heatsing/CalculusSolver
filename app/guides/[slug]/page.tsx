@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
     notFound();
   }
   return createMetadata({
-    title: `${guide.shortTitle} Guide`,
+    title: guide.title + " | Calculus Solver",
     description: guide.description,
     path: `/guides/${guide.slug}`,
     keywords: [guide.shortTitle.toLowerCase(), guide.category.toLowerCase(), "math guide", "worked examples"]
@@ -82,7 +82,6 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
 
               {guide.sections.map((section, index) => (
                 <section key={section.heading} id={`section-${index + 1}`} className="scroll-mt-24 rounded-2xl border border-[#dbe6f6] bg-white p-6 shadow-sm sm:p-8">
-                  <p className="text-xs font-bold uppercase tracking-[.16em] text-[#0967ed]">Concept {index + 1}</p>
                   <h2 className="mt-2 text-2xl font-bold">{section.heading}</h2>
                   <div className="mt-4 space-y-4 text-base leading-8 text-[#526785]">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
                   {section.formula && <div className="mt-6 overflow-x-auto rounded-xl border border-[#dbe6f6] bg-[#f8fbff] p-5 text-lg"><MathDisplay latex={section.formula} display="block" showCopy={false} /></div>}

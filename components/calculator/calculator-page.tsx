@@ -12,7 +12,6 @@ import {
   webPageStructuredData
 } from "@/lib/seo";
 import {
-  CalculatorBenefits,
   CalculatorExample,
   CalculatorFaqs,
   CalculatorFooter,
@@ -64,7 +63,6 @@ export function CalculatorPage({ title, description, path, mode, h1, subtitle, e
           ? <ScientificCalculusCalculator variant={path === "/derivative-calculator" ? "derivative" : path === "/integral-calculator" ? "integral" : "limit"} />
           : <ToolCalculatorWorkspace title={title} mode={mode} />}
         </ScientificDesk>
-        <div className="mt-6"><CalculatorBenefits /></div>
         {check && <section className="reading-example mx-auto max-w-3xl py-8"><h2>{check[0]}</h2><p>Try <code>{check[1]}</code> in the solver.</p><p>{check[2]}</p><p>{check[3]}</p></section>}
         <CalculatorHowTo title={title} steps={howItWorks} />
         {!qualityContent && <CalculatorExample latex={exampleLatex} />}

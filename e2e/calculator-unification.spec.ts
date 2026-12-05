@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { getCalculatorPage } from "@/data/calculator-pages";
 import { allCalculatorTools } from "@/data/calculator-tools";
 
 const calculatorRoutes = allCalculatorTools.map((tool) => tool.href);
@@ -18,12 +19,11 @@ test.describe("Unified calculator pages", () => {
         await expect(page.getByText("Free limit calculator", { exact: true }), `Missing intent-matched hero on ${route}`).toBeVisible();
         await expect(page.getByRole("navigation", { name: "Related calculators" }), `Missing related calculator links on ${route}`).toBeVisible();
       } else {
-        await expect(page, `Incorrect title format on ${route}`).toHaveTitle(/^Calculus Solver – Free Online /);
-        await expect(page.getByText("Free online calculator", { exact: true }), `Missing shared hero on ${route}`).toBeVisible();
+        const title = getCalculatorPage(route.slice(1))?.metadata.title ?? "Calculus Calculator for Derivatives, Integrals and Limits | Calculus Solver";
+        await expect(page, `Incorrect topic title on ${route}`).toHaveTitle(title);
       }
       await expect(page.locator("#main-content").getByRole("heading", { level: 1 }), `Missing shared hero on ${route}`).toBeVisible();
       await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Calculators" }), `Missing calculator breadcrumb on ${route}`).toBeVisible();
-      await expect(page.getByText("Step-by-step solutions", { exact: true }), `Missing shared benefits on ${route}`).toBeVisible();
       await expect(page.getByRole("heading", { name: /How to Use the/ }), `Missing shared instructions on ${route}`).toBeVisible();
       await expect(page.getByRole("heading", { name: "Frequently Asked Questions" }), `Missing shared FAQ on ${route}`).toBeVisible();
       const moreCalculators = page.getByRole("heading", { name: "More Calculators" }).locator("xpath=ancestor::section[1]");

@@ -17,7 +17,7 @@ import {
 const description =
   "Use CalcSolver for everyday arithmetic, run a worksheet of math expressions, or switch to a scientific calculator with 2D graphs, 3D surfaces and integrals.";
 export const metadata = createMetadata({
-  title: "CalcSolver – Online Scientific Calculator & Math Worksheet",
+  title: "CalcSolver Online Calculator with Code Mode and Scientific Keypad",
   description,
   path: "/calcsolver",
 });
@@ -198,6 +198,12 @@ export default function CalcSolverPage() {
                 </tbody>
               </table>
             </div>
+          </section>
+          <section>
+            <h2 className={heading}>Repeat a calculation in Code Mode</h2>
+            <p className="mt-3">Suppose a room measures 4.2 by 3.6 metres. Run these three lines to find the floor area. If the plan changes, edit the first line and run the worksheet again.</p>
+            <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-4"><code>{"A = 4.2\nB = 3.6\nA * B"}</code></pre>
+            <p className="mt-3">The first area is 15.12 m². Changing A to 4.5 gives 16.2 m². The increase is 1.08 m², the area of the extra strip, 0.3 × 3.6. A separate line for each measurement makes it easier to spot a unit mix-up.</p>
           </section>
           <section>
             <h2 className={heading}>When should you use CalcSolver?</h2>

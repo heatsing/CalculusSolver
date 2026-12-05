@@ -52,7 +52,7 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
 
   return <div className="min-h-screen bg-[#f8fbff] text-[#071f4a]">
     <StructuredData data={[
-      webPageStructuredData({ name: meta.h1, description: meta.description, path: meta.path, updatedAt: "2026-08-22" }),
+      webPageStructuredData({ name: meta.h1, description: meta.description, path: meta.path, updatedAt: "2026-12-06" }),
       breadcrumbStructuredData([{ name: "Home", path: "/" }, { name: hubName, path: hub }, { name: fraction, path: meta.path }]),
       faqPageStructuredData(faq)
     ]} />

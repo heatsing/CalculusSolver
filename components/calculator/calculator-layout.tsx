@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { StaticMath } from "@/components/math/static-math";
 import { Footer } from "@/components/layout/footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -23,7 +23,7 @@ export function CalculatorFooter(): React.JSX.Element {
 export function CalculatorHero({
   h1,
   subtitle,
-  eyebrow = "Free online calculator",
+  eyebrow,
   relatedLinks = []
 }: {
   h1: string;
@@ -38,7 +38,7 @@ export function CalculatorHero({
         <span aria-hidden="true">/</span>
         <span aria-current="page">{h1}</span>
       </nav>
-      <p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#0967ed]">{eyebrow}</p>
+      {eyebrow && <p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#0967ed]">{eyebrow}</p>}
       <h1 className="max-w-4xl text-4xl font-bold tracking-[-.035em] text-[#0a234f] sm:text-5xl">{h1}</h1>
       <p className="mt-3 max-w-3xl text-base leading-7 text-[#526785] sm:text-lg">{subtitle}</p>
       {relatedLinks.length > 0 ? (
@@ -55,27 +55,6 @@ export function CalculatorHero({
         </nav>
       ) : null}
     </header>
-  );
-}
-
-export function CalculatorBenefits(): React.JSX.Element {
-  const items = [
-    ["Step-by-step solutions", "See the working, not only the result"],
-    ["Exact and decimal forms", "Use the form that fits your problem"],
-    ["No account needed", "Start with the example or enter your own"]
-  ] as const;
-
-  return (
-    <section aria-label="Calculator details" className="mx-auto max-w-[980px] border-y border-[#d7e2f0] py-4">
-      <div className="grid gap-3">
-      {items.map(([title, text], index) => (
-        <div key={title} className={`flex gap-3 px-1 py-1 sm:px-5 ${index > 0 ?" sm:border-[#d7e2f0]" :""}`}>
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0967ed]" aria-hidden="true" />
-          <div><p className="text-sm font-semibold text-[#0a234f]">{title}</p><p className="mt-0.5 text-xs leading-5 text-[#637392]">{text}</p></div>
-        </div>
-      ))}
-      </div>
-    </section>
   );
 }
 

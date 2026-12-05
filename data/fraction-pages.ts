@@ -84,11 +84,13 @@ export function fractionPageMetadata(family: FractionFamily, candidate: Fraction
   const simplified = simplifyFraction(n, d);
   const decimal = formatFractionDecimal(n, d);
   const percent = formatPercent(fractionToPercent(n, d));
-  const percentText = decimal.includes("…") ? "approximately " + percent : percent;
+  const repeating = decimal.includes("…");
   if (family === "percent-decimal") {
     return {
       title: `${fraction} as a Percent and Decimal | Calculus Solver`,
-      description: `Convert ${fraction} to ${percentText} and ${decimal}. See the division and percent steps, the simplified fraction, and equivalent fraction examples.`,
+      description: repeating
+        ? `${fraction} is ${decimal} as a decimal, or about ${percent}. Follow the remainders to see which digits repeat and how to round the percentage.`
+        : `${fraction} equals ${decimal}, or exactly ${percent}. Follow ${n} divided by ${d} and check the conversion on a scale of 100.`,
       path: `/${percentDecimalSlug(candidate)}`,
       h1: `${fraction} as a Percent and Decimal`
     };
@@ -97,7 +99,9 @@ export function fractionPageMetadata(family: FractionFamily, candidate: Fraction
   const reduced = `${simplified.numerator}/${simplified.denominator}`;
   return {
     title: `What Is Equivalent to ${fraction}? Equivalent Fractions`,
-    description: `${first} is equivalent to ${fraction}. Learn why with multiplication, cross-products, ${reduced} in simplest form, decimal and percent conversions.`,
+    description: fraction === reduced
+      ? `${first} and ${n * 3}/${d * 3} both equal ${fraction}. Find a matching denominator, check it by cross-multiplication, and locate the value on a strip.`
+      : `${fraction} reduces to ${reduced} and can also be written ${first}. See which denominators work and check each equivalent fraction.`,
     path: `/${equivalentFractionSlug(candidate)}`,
     h1: `What Is Equivalent to ${fraction}?`
   };

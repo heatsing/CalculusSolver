@@ -53,7 +53,7 @@ export default async function ExamplePage({ params }: ExamplePageProps): Promise
             <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[.14em] text-[#0967ed]"><span>{example.category}</span><span aria-hidden="true">•</span><span>{example.difficulty}</span></div>
             <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{example.title}</h1>
             <p className="mt-4 max-w-3xl text-lg leading-8 text-[#526785]">{example.description}</p>
-            <div className="mt-7 overflow-x-auto rounded-xl border border-[#dbe6f6] bg-[#f8fbff] p-6 text-xl"><StaticMath latex={example.problem} display="block" /></div>
+            <div className="mt-7 overflow-x-auto rounded-xl border border-[#dbe6f6] bg-[#f8fbff] p-6 text-xl"><StaticMath latex={example.problemLatex} display="block" /></div>
             <p className="mt-5 text-sm text-[#637392]"><strong className="text-[#203b67]">Method:</strong> {example.method}</p>
           </header>
 
@@ -78,6 +78,11 @@ export default async function ExamplePage({ params }: ExamplePageProps): Promise
           <section className="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
             <h2 className="flex items-center gap-3 text-xl font-bold"><AlertTriangle className="h-5 w-5 text-amber-700" />Common mistake</h2>
             <p className="mt-3 leading-7 text-amber-950">{example.commonMistake}</p>
+          </section>
+
+          <section className="reading-example mt-7 rounded-2xl border border-[#dbe6f6] bg-white p-6 sm:p-8">
+            <h2>{example.followUp.question}</h2>
+            <p>{example.followUp.answer}</p>
           </section>
 
           <section className="mt-7 grid gap-4">

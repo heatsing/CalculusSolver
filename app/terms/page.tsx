@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Terms of Service",
-  description: "Terms of service for Calculus Solver.",
+  description: "Read the terms for using Calculus Solver, including educational use, user responsibilities, and service availability.",
   path: "/terms",
   indexable: false,
   keywords: ["terms of service", "user agreement", "Calculus Solver terms"]

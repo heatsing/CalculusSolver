@@ -6,7 +6,7 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { guideCategories, guides } from "@/data/guides";
 import { collectionPageStructuredData, createMetadata } from "@/lib/seo";
 
-export const metadata = createMetadata({ title: "Calculus and Algebra Guides", description: "Learn derivatives, integrals, limits, equations, factoring, and algebra with concise guides and worked examples.", path: "/guides" });
+export const metadata = createMetadata({ title: "Calculus and Algebra Guides", description: "Choose a guide by method: select derivative rules for compositions, integration basics for bounds, or factoring for polynomial equations. Each guide includes a practice check.", path: "/guides" });
 
 export default function GuidesPage(): React.JSX.Element {
   const featured = guides[0];
@@ -33,8 +33,8 @@ export default function GuidesPage(): React.JSX.Element {
               <div className="mt-7 flex flex-wrap gap-3"><Link href={`/guides/${featured.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0967ed] px-5 py-3 text-sm font-bold text-white hover:bg-[#0757c9]">Read guide <ArrowRight className="h-4 w-4" /></Link><Link href={featured.calculator.href} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#82aff5] bg-white px-5 py-3 text-sm font-bold text-[#0967ed] hover:bg-[#eff6ff]"><Calculator className="h-4 w-4" />Open calculator</Link></div>
             </div>
             <div className="border-t border-[#dbe6f6] bg-[#edf6ff] p-7 sm:p-9">
-              <p className="text-sm font-bold text-[#203b67]">A simple learning path</p>
-              <ol className="mt-5 space-y-5">{[["1", "Learn the idea", "Read the rule and understand when it applies."], ["2", "Follow the example", "Work through each transformation in order."], ["3", "Check a new problem", "Use the calculator after attempting it yourself."]].map(([number, title, text]) => <li key={number} className="flex gap-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#0967ed] shadow-sm">{number}</span><div><h3 className="font-bold">{title}</h3><p className="mt-1 text-sm leading-6 text-[#526785]">{text}</p></div></li>)}</ol>
+              <h3 className="font-bold text-[#203b67]">Start with the step where your work stalled</h3>
+              <p className="mt-3 leading-7">If direct substitution gives 0/0, open <Link href="/guides/understanding-limits" className="text-blue-700 underline">Understanding Limits</Link>. If you can take a derivative but lose the bounds after substitution, use <Link href="/guides/integration-basics" className="text-blue-700 underline">Integration Basics</Link>. For a denominator that disappears during cancellation, read <Link href="/guides/simplifying-expressions" className="text-blue-700 underline">Simplifying Expressions</Link>.</p>
             </div>
           </section>
 

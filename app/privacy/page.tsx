@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Privacy Policy",
-  description: "Privacy policy for Calculus Solver.",
+  description: "Read how Calculus Solver handles submitted math problems, browser history, feedback, cookies, and third-party services.",
   path: "/privacy",
   indexable: false,
   keywords: ["privacy policy", "data protection", "Calculus Solver privacy"]

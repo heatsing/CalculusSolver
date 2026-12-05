@@ -176,7 +176,7 @@ export const calculatorPages: readonly CalculatorDefinition[] = Object.entries(s
       slug,
       type: "calculator" as const,
       category,
-      updatedAt: "2026-12-05",
+      updatedAt: "2026-12-06",
       seoScore,
       seoGrade,
       indexable,

@@ -34,7 +34,8 @@ export default function ExamplesClient(): React.JSX.Element {
 
   return (
     <>
-      <h1 className="text-4xl font-bold tracking-tight text-heading sm:text-5xl">Examples</h1>
+      <h1 className="text-4xl font-bold tracking-tight text-heading sm:text-5xl">Worked Math Examples</h1>
+      <p className="mt-4 max-w-3xl leading-7 text-body">Choose a problem that uses the same method as yours. Each solution follows the algebra through to the answer. Then change one condition, such as the sign in a binomial or the upper bound of an integral, and check what happens.</p>
       <p className="mt-4 max-w-2xl text-lg text-body">
         Find a worked problem below, or start with <a href="#two-thirds" className="text-blue-700 underline">why 2/3 and 4/6 cover the same part of a whole</a>.
       </p>

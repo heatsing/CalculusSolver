@@ -5,21 +5,21 @@ import type { CalculatorDefinitionSource } from "@/data/calculator-page-types";
 // Add or update a calculator here; the dynamic route, metadata, sitemap, schema, and internal links follow automatically.
 export const coreCalculatorPages = {
   "algebra-solver": {
-    metadata: { title: "Calculus Solver – Free Online Algebra Calculator", description: "Solve equations, simplify expressions, factor polynomials, and view clear algebra steps.", path: "/algebra-solver", keywords: ["algebra solver", "equation solver", "factor polynomial", "simplify expressions", "step by step algebra", "free algebra help", "online algebra solver"] },
+    metadata: { title: "Algebra Solver with Steps | Calculus Solver", description: "Solve an equation, expand brackets, or factor a polynomial. See how the goal changes the steps even when the starting expression looks the same.", path: "/algebra-solver", keywords: ["algebra solver", "equation solver", "factor polynomial", "simplify expressions", "step by step algebra", "free algebra help", "online algebra solver"] },
     page: {
       title: "Algebra Solver",
-      description: "Solve equations, simplify expressions, factor polynomials, and view clear algebra steps.",
+      description: "Solve an equation, expand brackets, or factor a polynomial. See how the goal changes the steps even when the starting expression looks the same.",
       path: "/algebra-solver",
       mode: "algebra",
       h1: "Algebra Solver",
-      subtitle: "Solve equations, systems, polynomials, and algebraic expressions with clear step-by-step explanations.",
+      subtitle: "Solve an equation, expand brackets, or factor a polynomial. See how the goal changes the steps even when the starting expression looks the same.",
       exampleLatex: "2x + 5 = 17 \\\\Rightarrow x = 6",
       howItWorks: [
         { step: "Enter your problem", description: "Type an equation, expression, polynomial, or system." },
         { step: "Choose the method", description: "The solver identifies whether to solve, simplify, expand, or factor." },
         { step: "Review the solution", description: "See the answer, verification status, and each available algebra step." }
       ],
-      faqs: algebraFaqs,
+      faqs: [{ question: "Should I factor this expression or solve it?", answer: "For x² − 9, factoring gives (x − 3)(x + 3). If the question says x² − 9 = 0, set each factor to zero. The solutions are 3 and −3." }, ...algebraFaqs],
       relatedTools: [
         { label: "Equation Solver", href: "/equation-solver" },
         { label: "Quadratic Solver", href: "/quadratic-solver" },
@@ -30,8 +30,8 @@ export const coreCalculatorPages = {
   },
   "average-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Average Calculator",
-  description: "Free average calculator. Find the arithmetic mean of any set of numbers instantly, plus sum, count, and range.",
+  title: "Average Calculator for the Arithmetic Mean | Calculus Solver",
+  description: "Find the arithmetic mean of a list. Check the sum, count repeated values, and see how a missing observation changes the result.",
   path: "/average-calculator",
   keywords: [
     "average calculator",
@@ -43,11 +43,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Average Calculator",
-      description: "Free average calculator. Find the arithmetic mean of any set of numbers instantly, plus sum, count, and range.",
+      description: "Find the arithmetic mean of a list. Check the sum, count repeated values, and see how a missing observation changes the result.",
       path: "/average-calculator",
       mode: "average",
       h1: "Average Calculator",
-      subtitle: "Calculate the arithmetic mean of any list of numbers. Enter your values and get the average, sum, and count instantly.",
+      subtitle: "Find the arithmetic mean of a list. Check the sum, count repeated values, and see how a missing observation changes the result.",
       exampleLatex: "\\\\bar{x} = \\\\frac{1}{n}\\\\sum_{i=1}^{n} x_i",
       howItWorks: [
         { step: "Enter your data", description: "Type numbers separated by commas or spaces." },
@@ -55,6 +55,7 @@ export const coreCalculatorPages = {
       { step: "Get the result", description: "Receive the mean along with the sum and number of data points." }
       ],
       faqs: [
+        { question: "Should a zero count toward the average?", answer: "The average of 0, 6, and 9 is 15/3 = 5. A blank entry means no value was recorded. If the only recorded values are 6 and 9, their mean is 7.5." },
         {
           question: "Can it handle decimals and negatives?",
           answer: "Yes. The calculator accepts any real numbers, including decimals and negative values."
@@ -75,7 +76,7 @@ export const coreCalculatorPages = {
     metadata: {
   title: "Derivative Calculator – Find Derivatives with Steps | Calculus Solver",
   description:
-    "Find the derivative of a function with step-by-step differentiation. Free online derivative calculator for polynomials, trig, exponential, and log functions.",
+    "Find the derivative of a function with step-by-step differentiation. Check the chain rule, higher derivatives, and the slope at a point.",
   path: "/derivative-calculator",
   keywords: [
     "derivative calculator",
@@ -89,12 +90,12 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Derivative Calculator",
-      description: "Find the derivative of a function with step-by-step differentiation. Free online derivative calculator for polynomials, trig, exponential, and log functions.",
+      description: "Find the derivative of a function with step-by-step differentiation. Check the chain rule, higher derivatives, and the slope at a point.",
       path: "/derivative-calculator",
       mode: "derivative",
       h1: "Derivative Calculator with Steps",
       eyebrow: "Free derivative calculator",
-      subtitle: "Find the derivative of a function and see each differentiation rule applied. Enter an expression to differentiate polynomials, trigonometric, exponential, and logarithmic functions step by step.",
+      subtitle: "Find the derivative of a function with step-by-step differentiation. Check the chain rule, higher derivatives, and the slope at a point.",
       exampleLatex: "\\\\frac{d}{dx}(x^3 - 2x^2 + x) = 3x^2 - 4x + 1",
       howItWorks: [
         {
@@ -111,6 +112,7 @@ export const coreCalculatorPages = {
         }
       ],
       faqs: [
+        { question: "Why does ln(3x) have the same derivative as ln(x)?", answer: "On x > 0, the chain rule gives 3/(3x) = 1/x. Another check is to write ln(3x) = ln(3) + ln(x). The term ln(3) is constant." },
         {
           question: "Is this derivative calculator free?",
           answer: "Yes. You can compute derivatives and view step-by-step explanations at no cost."
@@ -135,9 +137,9 @@ export const coreCalculatorPages = {
   },
   "equation-solver": {
     metadata: {
-  title: "Calculus Solver – Free Online Equation Solver",
+  title: "Equation Solver with Steps and Solution Checks | Calculus Solver",
   description:
-    "Free equation solver with step-by-step solutions. Solve linear, quadratic, polynomial, and systems of equations.",
+    "Find the values that make both sides of an equation equal. Follow the algebra and test proposed solutions in the original equation.",
   path: "/equation-solver",
   keywords: [
     "equation solver",
@@ -150,11 +152,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Equation Solver",
-      description: "Free equation solver with step-by-step solutions.",
+      description: "Find the values that make both sides of an equation equal. Follow the algebra and test proposed solutions in the original equation.",
       path: "/equation-solver",
       mode: "equation",
       h1: "Equation Solver",
-      subtitle: "Solve linear, quadratic, polynomial, and systems of equations with step-by-step explanations and verification.",
+      subtitle: "Find the values that make both sides of an equation equal. Follow the algebra and test proposed solutions in the original equation.",
       exampleLatex: "x^2 - 5x + 6 = 0 \\\\Rightarrow x = 2 \\\\text{ or } x = 3",
       howItWorks: [
         { step: "Enter the equation", description: "Type an equation or system of equations." },
@@ -162,6 +164,7 @@ export const coreCalculatorPages = {
         { step: "Verify solutions", description: "Each solution is checked against the original equation." }
       ],
       faqs: [
+        { question: "What does it mean when the unknown cancels out?", answer: "For 2(x + 1) = 2x + 2, cancellation leaves 2 = 2, so every real x works. Change the right side to 2x + 3 and the remaining statement is false, so no x works." },
         {
           question: "Can this solve systems of equations?",
           answer: "Yes. Enter multiple equations separated by 'and' to solve systems."
@@ -180,8 +183,8 @@ export const coreCalculatorPages = {
   },
   "exponent-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Exponential Function Calculator",
-  description: "Free exponent calculator. Compute powers, handle negative and fractional exponents, and simplify exponential expressions.",
+  title: "Exponent Calculator for Powers and Negative Exponents | Calculus Solver",
+  description: "Evaluate powers with negative or fractional exponents. Check how parentheses change the base and when a reciprocal is needed.",
   path: "/exponent-calculator",
   keywords: [
     "exponent calculator",
@@ -193,11 +196,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Exponential Function Calculator",
-      description: "Free exponent calculator. Compute powers, handle negative and fractional exponents, and simplify exponential expressions.",
+      description: "Evaluate powers with negative or fractional exponents. Check how parentheses change the base and when a reciprocal is needed.",
       path: "/exponent-calculator",
       mode: "exponents",
-      h1: "Exponential Function Calculator",
-      subtitle: "Calculate any base raised to any power — including negative, fractional, and zero exponents — with step-by-step explanations.",
+      h1: "Exponent Calculator",
+      subtitle: "Evaluate powers with negative or fractional exponents. Check how parentheses change the base and when a reciprocal is needed.",
       exampleLatex: "2^{10} = 1024",
       howItWorks: [
         { step: "Enter base and exponent", description: "Type an expression like 2^10 or use the xⁿ button." },
@@ -205,6 +208,7 @@ export const coreCalculatorPages = {
       { step: "Get the result", description: "Receive the computed value with applicable exponent rules shown." }
       ],
       faqs: [
+        { question: "What does a fractional exponent tell me to do?", answer: "For a positive base, the denominator gives the root and the numerator gives the power. For 27^(2/3), take the cube root to get 3, then square it to get 9." },
         {
           question: "What is a negative exponent?",
           answer: "A negative exponent means reciprocal: a^(-n) = 1/a^n. The calculator handles this automatically."
@@ -223,9 +227,9 @@ export const coreCalculatorPages = {
   },
   "factoring-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Factor Calculator",
+  title: "Polynomial Factoring Calculator with Steps | Calculus Solver",
   description:
-    "Free factoring calculator with step-by-step solutions. Factor polynomials, quadratics, and expressions using GCF, grouping, and special product rules.",
+    "Factor a polynomial, starting with the greatest common factor. Check a proposed factorization by multiplying the factors back together.",
   path: "/factoring-calculator",
   keywords: [
     "factoring calculator",
@@ -238,11 +242,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Factoring Calculator",
-      description: "Free factoring calculator with step-by-step solutions.",
+      description: "Factor a polynomial, starting with the greatest common factor. Check a proposed factorization by multiplying the factors back together.",
       path: "/factoring-calculator",
       mode: "factoring",
       h1: "Factoring Calculator",
-      subtitle: "Factor polynomials, quadratics, and expressions using GCF, grouping, difference of squares, and other methods.",
+      subtitle: "Factor a polynomial, starting with the greatest common factor. Check a proposed factorization by multiplying the factors back together.",
       exampleLatex: "x^2 - 5x + 6 = (x - 2)(x - 3)",
       howItWorks: [
         { step: "Enter the expression", description: "Type the polynomial you want to factor." },
@@ -250,6 +254,7 @@ export const coreCalculatorPages = {
         { step: "Verify by expanding", description: "The result is checked by expanding back to the original expression." }
       ],
       faqs: [
+        { question: "Why take out the common factor first?", answer: "In 2x² − 18, pulling out 2 exposes x² − 9. The complete factorization over the integers is 2(x − 3)(x + 3). Multiplying out restores both original terms." },
         {
           question: "Can it factor by grouping?",
           answer: "Yes. The calculator recognizes grouping patterns and shows the intermediate groups."
@@ -268,8 +273,8 @@ export const coreCalculatorPages = {
   },
   "fraction-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Fraction Calculator",
-  description: "Free fraction calculator. Add, subtract, multiply, and divide fractions with step-by-step solutions and simplification.",
+  title: "Fraction Calculator for Adding, Dividing and Simplifying | Calculus Solver",
+  description: "Calculate with fractions and reduce the result. Work through common denominators, reciprocals, and a quick numerical check.",
   path: "/fraction-calculator",
   keywords: [
     "fraction calculator",
@@ -281,11 +286,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Fraction Calculator",
-      description: "Free fraction calculator. Add, subtract, multiply, and divide fractions with step-by-step solutions and simplification.",
+      description: "Calculate with fractions and reduce the result. Work through common denominators, reciprocals, and a quick numerical check.",
       path: "/fraction-calculator",
       mode: "fractions",
       h1: "Fraction Calculator",
-      subtitle: "Perform arithmetic on fractions — add, subtract, multiply, and divide — with automatic simplification and mixed-number output.",
+      subtitle: "Calculate with fractions and reduce the result. Work through common denominators, reciprocals, and a quick numerical check.",
       exampleLatex: "\\\\frac{1}{2} + \\\\frac{1}{3} = \\\\frac{5}{6}",
       howItWorks: [
         { step: "Enter fractions", description: "Type your fractions using / notation, e.g. 1/2 + 1/3." },
@@ -293,6 +298,7 @@ export const coreCalculatorPages = {
       { step: "Simplify the result", description: "The answer is reduced to lowest terms automatically." }
       ],
       faqs: [
+        { question: "When should I turn the second fraction upside down?", answer: "Use its reciprocal when dividing by a nonzero fraction. For 3/4 ÷ 2/5, multiply 3/4 by 5/2 to get 15/8. Multiplying that result by 2/5 returns 3/4." },
         {
           question: "Does it output mixed numbers?",
           answer: "Yes. Improper fractions are also shown as mixed numbers when applicable."
@@ -311,8 +317,8 @@ export const coreCalculatorPages = {
   },
   "gradient-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Gradient Calculator",
-  description: "Free gradient calculator. Compute the gradient of a multivariable function, find partial derivatives, and visualize the direction of steepest ascent.",
+  title: "Gradient Calculator for Partial Derivatives | Calculus Solver",
+  description: "Find the vector of partial derivatives and evaluate it at a point. See how the component order and direction affect the interpretation.",
   path: "/gradient-calculator",
   keywords: [
     "gradient calculator",
@@ -324,11 +330,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Gradient Calculator",
-      description: "Free gradient calculator. Compute the gradient of a multivariable function, find partial derivatives, and visualize the direction of steepest ascent.",
+      description: "Find the vector of partial derivatives and evaluate it at a point. See how the component order and direction affect the interpretation.",
       path: "/gradient-calculator",
       mode: "gradient",
       h1: "Gradient Calculator",
-      subtitle: "Compute the gradient vector of any scalar function of two or three variables. Get each partial derivative with step-by-step work.",
+      subtitle: "Find the vector of partial derivatives and evaluate it at a point. See how the component order and direction affect the interpretation.",
       exampleLatex: "\\\\nabla f = \\\\left(\\\\frac{\\\\partial f}{\\\\partial x},\\\\ \\\\frac{\\\\partial f}{\\\\partial y}\\\\right)",
       howItWorks: [
         { step: "Enter the function", description: "Type f(x, y) or f(x, y, z) using standard notation." },
@@ -336,6 +342,7 @@ export const coreCalculatorPages = {
       { step: "Form the gradient", description: "The partial derivatives combine into the gradient vector." }
       ],
       faqs: [
+        { question: "How do I turn a gradient into a directional derivative?", answer: "At a given point, take the dot product of the gradient with a unit direction vector. A gradient of (3, 4) gives a rate of 3 along (1, 0) and a rate of 5 along (3/5, 4/5)." },
         {
           question: "How many variables can the function have?",
           answer: "The calculator supports functions of two or three variables. For more variables, enter the expression and we compute each partial."
@@ -354,9 +361,9 @@ export const coreCalculatorPages = {
   },
   "graphing-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Graphing Calculator",
+  title: "Function Graphing Calculator for Curves and Intercepts | Calculus Solver",
   description:
-    "Free online graphing calculator. Plot functions and explore their curves with an interactive graph and step-by-step analysis.",
+    "Plot a function and inspect its intercepts, turning points, and domain. Check apparent gaps against the original formula.",
   path: "/graphing-calculator",
   keywords: [
     "graphing calculator",
@@ -367,11 +374,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Graphing Calculator",
-      description: "Free online graphing calculator for plotting and exploring functions.",
+      description: "Plot a function and inspect its intercepts, turning points, and domain. Check apparent gaps against the original formula.",
       path: "/graphing-calculator",
       mode: "graph",
       h1: "Graphing Calculator",
-      subtitle: "Plot a function, inspect its curve, and explore important features on an interactive graph.",
+      subtitle: "Plot a function and inspect its intercepts, turning points, and domain. Check apparent gaps against the original formula.",
       exampleLatex: "y = x^2 - 4x + 3",
       howItWorks: [
         { step: "Enter a function", description: "Type a function such as y = x^2 - 4x + 3." },
@@ -379,6 +386,7 @@ export const coreCalculatorPages = {
         { step: "Explore the curve", description: "Inspect the interactive graph and the accompanying analysis." }
       ],
       faqs: [
+        { question: "Can a plotted line hide a missing point?", answer: "Yes. The graph of (x² − 4)/(x − 2) follows y = x + 2 except at x = 2. A plot drawn from sampled points may look continuous. The original denominator rules out (2, 4)." },
         {
           question: "What kinds of functions can I graph?",
           answer: "You can graph common polynomial, trigonometric, exponential, logarithmic, and rational functions."
@@ -397,9 +405,9 @@ export const coreCalculatorPages = {
   },
   "integral-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Integral Calculator",
+  title: "Integral Calculator for Antiderivatives with Steps | Calculus Solver",
   description:
-    "Free integral calculator with step-by-step solutions. Solve indefinite and definite integrals of polynomials, trigonometric, exponential, and logarithmic functions.",
+    "Find an antiderivative, choose a method, and check the answer by differentiation. Enter bounds when the question asks for a definite integral.",
   path: "/integral-calculator",
   keywords: [
     "integral calculator",
@@ -412,11 +420,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Integral Calculator",
-      description: "Free integral calculator with step-by-step solutions.",
+      description: "Find an antiderivative, choose a method, and check the answer by differentiation. Enter bounds when the question asks for a definite integral.",
       path: "/integral-calculator",
       mode: "integral",
       h1: "Integral Calculator",
-      subtitle: "Find antiderivatives and definite integrals with detailed explanations of each integration rule.",
+      subtitle: "Find an antiderivative, choose a method, and check the answer by differentiation. Enter bounds when the question asks for a definite integral.",
       exampleLatex: "\\\\int (2x + \\\\cos x) \\\\, dx = x^2 + \\\\sin x + C",
       howItWorks: [
         { step: "Enter the integrand", description: "Type the expression you want to integrate." },
@@ -424,6 +432,7 @@ export const coreCalculatorPages = {
         { step: "Get the antiderivative", description: "See the final answer and each integration step." }
       ],
       faqs: [
+        { question: "Why is the antiderivative of 1/x written with an absolute value?", answer: "The derivative of the natural logarithm of the absolute value of x is 1/x on each side of zero. The absolute value keeps the expression real for negative inputs. Zero is excluded." },
         {
           question: "Does the integral calculator show +C?",
           answer: "Yes. Indefinite integrals include the constant of integration and explain why it is needed."
@@ -442,8 +451,8 @@ export const coreCalculatorPages = {
   },
   "lcm-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online LCM Calculator",
-  description: "Free LCM calculator. Find the least common multiple of two or more numbers instantly with step-by-step prime factorization.",
+  title: "Least Common Multiple Calculator | Calculus Solver",
+  description: "Find the LCM of whole numbers and check it by division. Use shared prime factors to find a common cycle or denominator.",
   path: "/lcm-calculator",
   keywords: [
     "lcm calculator",
@@ -455,11 +464,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "LCM Calculator",
-      description: "Free LCM calculator. Find the least common multiple of two or more numbers instantly with step-by-step prime factorization.",
+      description: "Find the LCM of whole numbers and check it by division. Use shared prime factors to find a common cycle or denominator.",
       path: "/lcm-calculator",
       mode: "lcm",
       h1: "LCM Calculator",
-      subtitle: "Find the least common multiple of any set of integers. Enter your numbers and get the LCM with a clear prime-factorization breakdown.",
+      subtitle: "Find the LCM of whole numbers and check it by division. Use shared prime factors to find a common cycle or denominator.",
       exampleLatex: "\\\\mathrm{lcm}(4,\\\\ 6) = 12",
       howItWorks: [
         { step: "Enter numbers", description: "Type two or more integers separated by commas." },
@@ -467,6 +476,7 @@ export const coreCalculatorPages = {
       { step: "Combine factors", description: "The LCM is the product of the highest power of each prime." }
       ],
       faqs: [
+        { question: "Two reminders repeat every 12 and 18 minutes. When do they coincide?", answer: "If they start together, they next coincide in 36 minutes. The multiples of 12 begin 12, 24, 36. The multiples of 18 begin 18, 36. Their first shared positive multiple is 36." },
         {
           question: "Can it find the LCM of more than two numbers?",
           answer: "Yes. Enter as many numbers as you need, separated by commas, and the calculator finds the LCM of the entire set."
@@ -487,7 +497,7 @@ export const coreCalculatorPages = {
     metadata: {
   title: "Limit Calculator – Evaluate Limits with Steps | Calculus Solver",
   description:
-    "Evaluate limits with step-by-step solutions. Free online limit calculator for one-sided limits, two-sided limits, and limits at infinity.",
+    "Evaluate limits with step-by-step reasoning at a point or at infinity. Compare one-sided limits and distinguish removable holes from asymptotes.",
   path: "/limit-calculator",
   keywords: [
     "limit calculator",
@@ -501,12 +511,12 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Limit Calculator",
-      description: "Evaluate limits with step-by-step solutions. Free online limit calculator for one-sided limits, two-sided limits, and limits at infinity.",
+      description: "Evaluate limits with step-by-step reasoning at a point or at infinity. Compare one-sided limits and distinguish removable holes from asymptotes.",
       path: "/limit-calculator",
       mode: "limit",
       h1: "Limit Calculator with Steps",
       eyebrow: "Free limit calculator",
-      subtitle: "Evaluate limits with steps and see how the function behaves near the target. Enter an expression to evaluate one-sided limits, two-sided limits, and limits at infinity.",
+      subtitle: "Evaluate limits with steps at a point or at infinity. Check what happens from the left and the right before deciding whether a two-sided limit exists.",
       exampleLatex: "\\\\lim_{x \\\\to 0} \\\\frac{\\\\sin x}{x} = 1",
       howItWorks: [
         { step: "Enter the limit", description: "Type the function and the value x is approaching." },
@@ -514,6 +524,7 @@ export const coreCalculatorPages = {
         { step: "Get the result", description: "Receive the limit value or a clear statement that it does not exist." }
       ],
       faqs: [
+        { question: "Can a limit be different from the function value?", answer: "Yes. Give a function the value 7 at x = 0 and let it equal x² for every other x. As x approaches zero the values approach zero, even though f(0) is 7." },
         {
           question: "Can I compute one-sided limits?",
           answer: "Yes. Specify left or right in your input and the solver will compute the one-sided limit."
@@ -538,8 +549,8 @@ export const coreCalculatorPages = {
   },
   "log-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Logarithm Calculator",
-  description: "Free logarithm calculator. Compute log base 10, natural log (ln), and logarithms of any base with step-by-step solutions.",
+  title: "Logarithm Calculator for Common and Natural Logs | Calculus Solver",
+  description: "Evaluate logarithms by base, translate a log into a power, and check that the argument and base are valid for a real answer.",
   path: "/log-calculator",
   keywords: [
     "log calculator",
@@ -551,11 +562,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Logarithm Calculator",
-      description: "Free logarithm calculator. Compute log base 10, natural log (ln), and logarithms of any base with step-by-step solutions.",
+      description: "Evaluate logarithms by base, translate a log into a power, and check that the argument and base are valid for a real answer.",
       path: "/log-calculator",
       mode: "logarithms",
       h1: "Logarithm Calculator",
-      subtitle: "Evaluate logarithms in any base — common log (base 10), natural log (base e), and arbitrary bases — with change-of-base steps shown.",
+      subtitle: "Evaluate logarithms by base, translate a log into a power, and check that the argument and base are valid for a real answer.",
       exampleLatex: "\\\\log_{10}(1000) = 3",
       howItWorks: [
         { step: "Enter the value", description: "Type the number and optionally the base (default: base 10)." },
@@ -563,6 +574,7 @@ export const coreCalculatorPages = {
       { step: "Show the result", description: "Get the logarithm value with each step explained." }
       ],
       faqs: [
+        { question: "How can a logarithm come out negative?", answer: "A base greater than one needs a negative exponent to produce a number between zero and one. For example, log base 2 of 1/8 is −3 because 2 raised to −3 is 1/8." },
         {
           question: "What is the difference between log and ln?",
           answer: "log usually means base 10 (common logarithm), while ln means base e (natural logarithm). This calculator supports both."
@@ -581,8 +593,8 @@ export const coreCalculatorPages = {
   },
   "math-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Math Calculator",
-  description: "Free online math calculator. Evaluate arithmetic, algebraic, and trigonometric expressions with instant results and step-by-step work.",
+  title: "Math Expression Calculator with Order of Operations | Calculus Solver",
+  description: "Evaluate arithmetic expressions with brackets, powers, and roots. Compare grouped and ungrouped inputs and check the order of operations.",
   path: "/math-calculator",
   keywords: [
     "math calculator",
@@ -594,11 +606,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Math Calculator",
-      description: "Free online math calculator. Evaluate arithmetic, algebraic, and trigonometric expressions with instant results and step-by-step work.",
+      description: "Evaluate arithmetic expressions with brackets, powers, and roots. Compare grouped and ungrouped inputs and check the order of operations.",
       path: "/math-calculator",
       mode: "numeric",
       h1: "Math Calculator",
-      subtitle: "Evaluate any mathematical expression — arithmetic, exponents, roots, trigonometry, and more. Get an instant answer with a breakdown of each step.",
+      subtitle: "Evaluate arithmetic expressions with brackets, powers, and roots. Compare grouped and ungrouped inputs and check the order of operations.",
       exampleLatex: "2 + 3 \\\\times 4 = 14",
       howItWorks: [
         { step: "Type an expression", description: "Enter any valid math expression using +, −, ×, ÷, ^, and functions." },
@@ -606,6 +618,7 @@ export const coreCalculatorPages = {
       { step: "See the result", description: "Get the final value along with a step-by-step breakdown." }
       ],
       faqs: [
+        { question: "In 12 ÷ 3 × 2, which operation happens first?", answer: "Multiplication and division share a precedence level and are read left to right, so 12 ÷ 3 × 2 = 8. To divide by the product 3 × 2, enter 12/(3*2), which gives 2." },
         {
           question: "What functions are supported?",
           answer: "Sin, cos, tan, log, ln, sqrt, abs, factorial, and more — plus constants like π and e."
@@ -624,8 +637,8 @@ export const coreCalculatorPages = {
   },
   "matrix-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Matrix Calculator",
-  description: "Free matrix calculator. Compute determinants, inverses, products, sums, and transpose of matrices with step-by-step solutions.",
+  title: "Matrix Calculator for Products and Determinants | Calculus Solver",
+  description: "Work with matrix entries in row order. Check the dimensions before multiplying, and use the determinant to decide whether an inverse exists.",
   path: "/matrix-calculator",
   keywords: [
     "matrix calculator",
@@ -637,11 +650,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Matrix Calculator",
-      description: "Free matrix calculator. Compute determinants, inverses, products, sums, and transpose of matrices with step-by-step solutions.",
+      description: "Work with matrix entries in row order. Check the dimensions before multiplying, and use the determinant to decide whether an inverse exists.",
       path: "/matrix-calculator",
       mode: "matrix",
       h1: "Matrix Calculator",
-      subtitle: "Perform matrix operations — multiplication, determinant, inverse, transpose, and more — with clear step-by-step explanations.",
+      subtitle: "Work with matrix entries in row order. Check the dimensions before multiplying, and use the determinant to decide whether an inverse exists.",
       exampleLatex: "\\\\begin{pmatrix} 1 & 2 \\\\\\\\ 3 & 4 \\\\end{pmatrix}",
       howItWorks: [
         { step: "Enter matrices", description: "Type matrices row by row, separating entries with spaces or commas." },
@@ -649,6 +662,7 @@ export const coreCalculatorPages = {
       { step: "Get step-by-step work", description: "Each operation is shown with intermediate calculations." }
       ],
       faqs: [
+        { question: "Can two nonzero matrices have a zero product?", answer: "Yes. The diagonal matrices with entries (1, 0) and (0, 1) on their diagonals multiply to the zero matrix. Both matrices send part of the plane to zero." },
         {
           question: "What sizes of matrices are supported?",
           answer: "Any compatible dimensions — from 1×1 up to large square matrices for determinant and inverse."
@@ -667,8 +681,8 @@ export const coreCalculatorPages = {
   },
   "percentage-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Percentage Calculator",
-  description: "Free percentage calculator. Find a percent of a number, calculate percentage change, and convert between fractions and percentages.",
+  title: "Percentage Calculator for Shares and Percent Change | Calculus Solver",
+  description: "Find a percentage of an amount or the percent change between two values. Choose the correct reference amount before dividing.",
   path: "/percentage-calculator",
   keywords: [
     "percentage calculator",
@@ -680,11 +694,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Percentage Calculator",
-      description: "Free percentage calculator. Find a percent of a number, calculate percentage change, and convert between fractions and percentages.",
+      description: "Find a percentage of an amount or the percent change between two values. Choose the correct reference amount before dividing.",
       path: "/percentage-calculator",
       mode: "percentage",
       h1: "Percentage Calculator",
-      subtitle: "Calculate percentages, percentage change, and percent of a number. Handle increase, decrease, and ratio conversions instantly.",
+      subtitle: "Find a percentage of an amount or the percent change between two values. Choose the correct reference amount before dividing.",
       exampleLatex: "15\\\\% \\\\text{ of } 200 = 30",
       howItWorks: [
         { step: "Enter your values", description: "Type the percentage and the base number, or two values for a change." },
@@ -692,6 +706,7 @@ export const coreCalculatorPages = {
       { step: "Show the result", description: "Get the answer along with the formula used." }
       ],
       faqs: [
+        { question: "Why does a 20% rise followed by a 20% fall leave less than I started with?", answer: "Starting at 100, the increase gives 120. The decrease is 20% of 120, which is 24. The result is 96. The two percentages use different reference amounts." },
         {
           question: "Can it calculate percentage change between two values?",
           answer: "Yes. Enter the original and new values to get the percentage increase or decrease."
@@ -710,8 +725,8 @@ export const coreCalculatorPages = {
   },
   "probability-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Probability Calculator",
-  description: "Free probability calculator. Compute single and combined event probabilities, conditional probability, and expected value.",
+  title: "Probability Calculator for Event Outcomes | Calculus Solver",
+  description: "Calculate event probabilities from counts or fractions. Check when outcomes are equally likely and when multiplying probabilities requires independence.",
   path: "/probability-calculator",
   keywords: [
     "probability calculator",
@@ -723,11 +738,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Probability Calculator",
-      description: "Free probability calculator. Compute single and combined event probabilities, conditional probability, and expected value.",
+      description: "Calculate event probabilities from counts or fractions. Check when outcomes are equally likely and when multiplying probabilities requires independence.",
       path: "/probability-calculator",
       mode: "probability",
       h1: "Probability Calculator",
-      subtitle: "Calculate probabilities for single events, combined events (AND/OR), and conditional probability. Get clear step-by-step reasoning.",
+      subtitle: "Calculate event probabilities from counts or fractions. Check when outcomes are equally likely and when multiplying probabilities requires independence.",
       exampleLatex: "P(A \\\\cap B) = P(A) \\\\times P(B)",
       howItWorks: [
         { step: "Enter probabilities", description: "Provide the probability of each event as a decimal or fraction." },
@@ -735,6 +750,7 @@ export const coreCalculatorPages = {
       { step: "Apply probability rules", description: "We use the multiplication and addition rules correctly." }
       ],
       faqs: [
+        { question: "Does drawing without replacement change the second probability?", answer: "A bag with three red and two blue counters gives a 3/5 chance of red first. After one red is drawn, only two red remain out of four. The chance of two reds in order is (3/5)(2/4) = 3/10." },
         {
           question: "Can it handle dependent events?",
           answer: "Yes. For conditional probability, enter P(A) and P(B|A) and the calculator applies Bayes' rule."
@@ -753,9 +769,9 @@ export const coreCalculatorPages = {
   },
   "quadratic-solver": {
     metadata: {
-  title: "Calculus Solver – Free Online Quadratic Formula Calculator",
+  title: "Quadratic Formula Calculator for Roots | Calculus Solver",
   description:
-    "Free quadratic equation solver with step-by-step solutions. Solve ax² + bx + c = 0 by factoring, completing the square, or the quadratic formula.",
+    "Solve ax² + bx + c = 0 using the discriminant. See when roots are repeated, distinct, or complex and verify them by substitution.",
   path: "/quadratic-solver",
   keywords: [
     "quadratic solver",
@@ -768,11 +784,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Quadratic Formula Calculator",
-      description: "Free quadratic equation solver with step-by-step solutions.",
+      description: "Solve ax² + bx + c = 0 using the discriminant. See when roots are repeated, distinct, or complex and verify them by substitution.",
       path: "/quadratic-solver",
       mode: "equation",
       h1: "Quadratic Formula Calculator",
-      subtitle: "Solve any quadratic equation ax² + bx + c = 0 using factoring, completing the square, or the quadratic formula.",
+      subtitle: "Solve ax² + bx + c = 0 using the discriminant. See when roots are repeated, distinct, or complex and verify them by substitution.",
       exampleLatex: "x^2 - 5x + 6 = 0 \\\\Rightarrow x = \\\\frac{5 \\\\pm \\\\sqrt{1}}{2} \\\\Rightarrow x = 2 \\\\text{ or } x = 3",
       howItWorks: [
         { step: "Enter the quadratic", description: "Type ax² + bx + c = 0 in any form." },
@@ -780,6 +796,7 @@ export const coreCalculatorPages = {
         { step: "See the roots", description: "Get real or complex roots with verification." }
       ],
       faqs: [
+        { question: "What if the coefficient of x² is zero?", answer: "Then the equation is linear or constant, and the quadratic formula would divide by zero. For 0x² + 2x − 8 = 0, solve 2x − 8 = 0 to get x = 4." },
         {
           question: "Can it handle complex roots?",
           answer: "Yes. If the discriminant is negative, the solver returns complex roots in a + bi form."
@@ -798,8 +815,8 @@ export const coreCalculatorPages = {
   },
   "root-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Square Root Calculator",
-  description: "Free root calculator. Compute square roots, cube roots, and nth roots of any number with step-by-step solutions.",
+  title: "Square Root and Nth Root Calculator | Calculus Solver",
+  description: "Calculate square and higher roots. Distinguish a principal square root from the solutions of an equation and check the answer by raising it to a power.",
   path: "/root-calculator",
   keywords: [
     "root calculator",
@@ -811,11 +828,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Square Root Calculator",
-      description: "Free root calculator. Compute square roots, cube roots, and nth roots of any number with step-by-step solutions.",
+      description: "Calculate square and higher roots. Distinguish a principal square root from the solutions of an equation and check the answer by raising it to a power.",
       path: "/root-calculator",
       mode: "roots",
-      h1: "Square Root Calculator",
-      subtitle: "Find square roots, cube roots, and nth roots of any real number. Handle negative inputs for odd roots and simplify radicals.",
+      h1: "Square Root and Nth Root Calculator",
+      subtitle: "Calculate square and higher roots. Distinguish a principal square root from the solutions of an equation and check the answer by raising it to a power.",
       exampleLatex: "\\\\sqrt[3]{27} = 3",
       howItWorks: [
         { step: "Enter the number", description: "Type the value and optionally the root degree (default: square root)." },
@@ -823,6 +840,7 @@ export const coreCalculatorPages = {
       { step: "Simplify radicals", description: "When possible, the result is shown in simplified radical form." }
       ],
       faqs: [
+        { question: "Why is the square root of 49 just 7?", answer: "The radical symbol denotes the nonnegative principal square root. The equation x² = 49 is a different question and has two real solutions, 7 and −7." },
         {
           question: "Can it compute cube roots of negative numbers?",
           answer: "Yes. The cube root of a negative number is negative: ∛(-8) = -2."
@@ -841,8 +859,8 @@ export const coreCalculatorPages = {
   },
   "simplify-calculator": {
     metadata: {
-  title: "Calculus Solver – Free Online Simplify Calculator",
-  description: "Free simplify calculator. Reduce algebraic expressions, combine like terms, and simplify fractions step by step.",
+  title: "Algebraic Expression Simplifier with Steps | Calculus Solver",
+  description: "Simplify expressions by combining like terms and canceling common factors. Keep track of values excluded by the original denominator.",
   path: "/simplify-calculator",
   keywords: [
     "simplify calculator",
@@ -854,11 +872,11 @@ export const coreCalculatorPages = {
 },
     page: {
       title: "Simplify Calculator",
-      description: "Free simplify calculator. Reduce algebraic expressions, combine like terms, and simplify fractions step by step.",
+      description: "Simplify expressions by combining like terms and canceling common factors. Keep track of values excluded by the original denominator.",
       path: "/simplify-calculator",
       mode: "simplify",
       h1: "Simplify Calculator",
-      subtitle: "Simplify algebraic expressions by combining like terms, canceling common factors, and applying algebraic identities.",
+      subtitle: "Simplify expressions by combining like terms and canceling common factors. Keep track of values excluded by the original denominator.",
       exampleLatex: "\\\\frac{x^2 - 1}{x - 1} = x + 1",
       howItWorks: [
         { step: "Enter the expression", description: "Type the algebraic expression you want to simplify." },
@@ -866,6 +884,7 @@ export const coreCalculatorPages = {
       { step: "Show the result", description: "Get the simplified form with each step explained." }
       ],
       faqs: [
+        { question: "Can I cancel the x terms in (x + 2)/x?", answer: "Only a common factor of the entire numerator and denominator may be canceled. On x ≠ 0, divide each term by x to get 1 + 2/x. At x = 2 both forms equal 2." },
         {
           question: "Can it simplify rational expressions?",
           answer: "Yes. The calculator factors numerators and denominators and cancels common factors when possible."

@@ -1,4 +1,4 @@
-import { simplifyFraction } from "@/lib/fractions";
+import { gcd, simplifyFraction, toMixedNumber } from "@/lib/fractions";
 
 /** Exact decimal digits, with the first recurring remainder marking the cycle. Inputs are the bounded published positive fractions. */
 export function divisionTrace(n: number, d: number) {
@@ -38,6 +38,10 @@ export function FractionWorkedCheck({
   if (equivalent) {
     const target = f.denominator * 3,
       numerator = f.numerator * 3;
+    const quartersBelow = Math.floor(4 * n / d);
+    const common = (4 * d) / gcd(4, d);
+    const part = n * (common / d);
+    const lower = quartersBelow * (common / 4);
     return (
       <article className="reading-example mx-auto max-w-[820px] px-4 py-9 sm:px-6">
         <h2>
@@ -56,6 +60,12 @@ export function FractionWorkedCheck({
             ? `This value is a whole number. Any positive denominator works: for denominator 7, use numerator ${f.numerator * 7}.`
             : `What about a denominator of ${target + 1}? An equivalent fraction would need numerator ${f.numerator} × ${target + 1} ÷ ${f.denominator}. That is not a whole number. The allowable whole-number denominators are the multiples of ${f.denominator}.`}
         </p>
+        <h3>Where does {form} fall on a scale marked in quarters?</h3>
+        {part === lower ? (
+          <p>It lands exactly on a mark. Four times {form} gives {quartersBelow}, so the same length is {quartersBelow} quarters. On a strip marked in eighths, the count doubles to {2 * quartersBelow}; the endpoint stays in place.</p>
+        ) : (
+          <p>The neighboring marks are {quartersBelow}/4 and {quartersBelow + 1}/4. Put all three values over {common}: the marks have numerators {lower} and {lower + common / 4}, while {form} has numerator {part}. Starting at the lower mark, move another {part - lower}/{common} of a whole to reach {form}.</p>
+        )}
         <details className="mt-4">
           <summary className="cursor-pointer font-semibold">
             Try adding 1/{target} to {form}
@@ -113,6 +123,12 @@ export function FractionWorkedCheck({
           The division ends at <strong>{exact}</strong>. Multiplying by 100
           gives exactly <strong>{Number(((100 * n) / d).toFixed(12))}%</strong>.
         </p>
+      )}
+      <h3>What does {form} mean per hundred?</h3>
+      {trace.cycle ? (
+        <p>Multiplying the fraction by 100 gives an exact rate of {toMixedNumber(n * 100, d)} per 100. To use whole units instead, start with {d * 10} units. Dividing by {d} gives 10 units per part, so {form} of that amount is exactly {n * 10}. Keeping the fraction until the end avoids a rounding error.</p>
+      ) : (
+        <p>For a quantity of {d * 10} units, {n} parts out of every {d} come to {n * 10} units. The rate per hundred is {Number((100 * n / d).toFixed(12))}. Multiply the original quantity by that rate and divide by 100 to get the same {n * 10} units.</p>
       )}
     </article>
   );

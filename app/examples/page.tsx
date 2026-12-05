@@ -6,7 +6,7 @@ import { breadcrumbStructuredData, collectionPageStructuredData, createMetadata,
 import { TwoThirdsExample } from "@/components/fractions/two-thirds-example";
 import ExamplesClient from "./examples-client";
 
-const description = "Explore worked algebra and calculus problems. See why 2/3 equals 4/6 with a fraction strip, an equivalence check and a classroom example.";
+const description = "Work through derivatives, limits, equations and fraction problems. Check each method with a changed input or compare equivalent fractions on an interactive strip.";
 
 export const metadata = createMetadata({
   title: "Worked Math Examples | Calculus Solver",
@@ -26,7 +26,7 @@ export const metadata = createMetadata({
 export default function ExamplesPage(): React.JSX.Element {
   return (
     <>
-      <StructuredData data={webPageStructuredData({ name: "Worked Math Examples", description, path: "/examples", updatedAt: "2026-12-05" })} />
+      <StructuredData data={webPageStructuredData({ name: "Worked Math Examples", description, path: "/examples", updatedAt: "2026-12-06" })} />
       <StructuredData data={collectionPageStructuredData(examplesData.map((example) => ({ name: example.problem, path: `/examples/${example.id}`, description: `${example.difficulty} ${example.category.toLowerCase()} example with a worked solution.` })), { name: "Worked Math Examples", description, path: "/examples" })} />
       <StructuredData data={breadcrumbStructuredData([{ name: "Home", path: "/" }, { name: "Examples", path: "/examples" }])} />
       <Header />

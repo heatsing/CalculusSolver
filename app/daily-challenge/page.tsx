@@ -39,6 +39,8 @@ export default function DailyChallengePage(): React.JSX.Element {
         <ScientificDesk pageTitle="Practice solver"><SolverShellBoundary mode="auto" /></ScientificDesk>
       </section>
       <section className="reading-example mx-auto max-w-3xl px-4 py-8">
+        <h2>What should you try before revealing a hint?</h2>
+        <p>Write down the operation and one prediction. For a derivative, estimate the sign of the slope. For a definite integral, look for intervals where the curve is below zero. After submitting, compare the answer with that prediction. If they disagree, rewind to the first step that changes the sign.</p>
         <h2>A practice integral that takes two passes</h2>
         <p>For ∫ x² cos(x) dx, take x² as the part to differentiate. Its derivative drops to 2x, then to 2 on the next pass. That is what makes integration by parts a good fit here.</p>
         <ol className="list-decimal space-y-2 pl-6">
