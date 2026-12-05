@@ -61,3 +61,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+.reading-example { color: #33465e; font-size: 1rem; line-height: 1.8; }
+.reading-example h2, .reading-example h3 { color: #102a4a; font-weight: 700; line-height: 1.35; }
+.reading-example h2 { font-size: 1.75rem; }
+.reading-example h3 { margin-top: 1.8rem; font-size: 1.25rem; }
+.reading-example p { margin-top: .75rem; }
+.reading-example th, .reading-example td { border-bottom: 1px solid #dce5ef; padding: .4rem .65rem; }
+.reading-example a { color: #135ebd; text-decoration: underline; }

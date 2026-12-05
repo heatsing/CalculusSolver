@@ -1,12 +1,11 @@
+import { ScientificDesk } from "@/components/calculator/scientific-desk";
 import Link from "next/link";
 import {
   ArrowRight,
-  BookOpenCheck,
   CheckCircle2,
   FunctionSquare,
   GraduationCap,
   Infinity,
-  Keyboard,
   ListChecks,
   Sigma,
   Sparkles
@@ -128,111 +127,34 @@ export function CalculusHomePage(): React.JSX.Element {
             <HomeStartHere />
           </header>
 
-          <div id="calculator" className="mx-auto mt-8 max-w-[1080px] scroll-mt-24 overflow-hidden rounded-2xl border border-[#cfe0f6] bg-white shadow-[0_20px_60px_rgba(35,74,132,.14)]">
-            <div className="flex flex-col gap-2 border-b border-[#dbe5f4] bg-[#f8fbff] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0967ed] text-white">
-                  <Sigma className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 className="text-base font-bold text-[#071f4a]">Enter a Calculus Problem</h2>
-                  <p className="text-xs text-[#5f6f8d]">Type with your keyboard or use formula mode and math symbols.</p>
-                </div>
-              </div>
-              <p className="text-xs font-medium text-[#405577]">No account required</p>
-            </div>
-            <div className="px-3 pb-2 sm:px-6">
-              <SolverShellBoundary mode="auto" />
-            </div>
+          <div id="calculator" className="mx-auto mt-8 max-w-[1120px] scroll-mt-24">
+            <ScientificDesk pageTitle="Step-by-step solver"><SolverShellBoundary mode="auto" /></ScientificDesk>
           </div>
 
-          <div className="mx-auto mt-6 grid max-w-[1080px] border-y border-[#d7e2f0] py-4 sm:grid-cols-3">
-            {[
-              [Keyboard, "Flexible Math Input", "Keyboard, symbols, and function notation"],
-              [ListChecks, "Step-by-Step Solution", "Rules and transformations in order"],
-              [BookOpenCheck, "Learning Guidance", "Explanations, checks, and practice"]
-            ].map(([Icon, title, text], index) => {
-              const FeatureIcon = Icon as typeof Keyboard;
-              return (
-                <div key={title as string} className={`flex items-center gap-3 px-4 py-2 ${index > 0 ? "sm:border-l sm:border-[#d7e2f0]" : ""}`}>
-                  <FeatureIcon className="h-5 w-5 shrink-0 text-[#0967ed]" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <h2 className="text-sm font-bold text-[#071f4a]">{title as string}</h2>
-                    <p className="mt-0.5 text-xs leading-5 text-[#5f6f8d]">{text as string}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
         </section>
-
-        <section className="border-y border-[#dfe9f6] bg-white/80">
-          <div className="mx-auto grid max-w-[1120px] gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_.9fr] lg:items-center lg:px-8">
-            <div>
-              <SectionHeading
-                eyebrow="Understand the Tool"
-                title="What Is Calculus Solver?"
-                description="Calculus Solver is an online learning tool for students, teachers, and independent learners who need to solve a calculus problem and understand the method—not only copy a final answer."
-              />
-              <p className="mt-5 text-sm leading-7 text-[#405577]">
-                It recognizes derivatives, integrals, limits, equations, and common function notation. Each supported problem is interpreted, calculated, and presented with ordered steps so you can check homework, review a rule, or learn how one line changes into the next.
-              </p>
-            </div>
-            <div className="border-l-4 border-[#0967ed] bg-[#f4f8fd] px-6 py-5 sm:px-8 sm:py-7">
-              <h3 className="text-lg font-bold text-[#071f4a]">Learning Benefits</h3>
-              <ul className="mt-5 space-y-4">
-                {[
-                  "See which calculus rule applies to the problem.",
-                  "Compare your own work with an ordered solution.",
-                  "Review the explanation behind each transformation.",
-                  "Generate similar practice after solving a problem."
-                ].map((item) => (
-                  <li key={item} className="flex gap-3 text-sm leading-6 text-[#405577]">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0967ed]" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="From Input to Explanation"
-            title="How Does Calculus Solver Work?"
-            description="The solver combines problem recognition, mathematical processing, and explanation generation in one workflow."
-          />
-          <div className="mt-8 grid gap-7 md:grid-cols-3 md:gap-0">
-            {[
-              ["Recognize the Input", "The solver reads your notation and identifies the operation, variable, bounds, and expression."],
-              ["Process the Mathematics", "A symbolic math engine computes supported operations and independently checks results where possible."],
-              ["Generate the Solution", "The answer is organized into readable steps with rules, explanations, verification, and a graph when available."]
-            ].map(([title, text], index) => (
-              <article key={title} className={`py-2 md:px-7 ${index > 0 ? "md:border-l md:border-[#d7e2f0]" : "md:pl-0"}`}>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf3ff] text-sm font-bold text-[#0967ed]">{index + 1}</span>
-                <h3 className="mt-5 text-lg font-bold text-[#071f4a]">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#5f6f8d]">{text}</p>
-              </article>
-            ))}
-          </div>
-          <section aria-labelledby="home-how-to-title" className="mt-10 grid gap-5 border-t border-[#d7e2f0] pt-7 lg:grid-cols-[.7fr_1.3fr] lg:items-start">
+        <section className="reading-example mx-auto max-w-[820px] px-4 py-10 sm:px-6">
+          <h2>Which calculator fits your problem?</h2>
+          <p>If you need the value of an expression, use the scientific keypad. For <code>sin(30)</code>, select DEG first. If your problem asks for a rule, an antiderivative or the value of a limit, enter the whole question in the step-by-step solver beside the keypad.</p>
+          <h3>One function, two different answers</h3>
+          <p>Take the height function <code>h(t) = t² + 2t</code>. At t = 3, the height is 15. The rate of change at that instant is 8. To find the height, enter <code>3^2 + 2*3</code> on the keypad. For the rate, differentiate first to get 2t + 2, then substitute 3. Writing down which quantity you need saves a perfectly good calculation of the wrong thing.</p>
+          <p><Link className="text-blue-700 underline" href="/calcsolver">Open the basic keypad or a math worksheet</Link> when you want to keep several calculations together.</p>
+          <section aria-labelledby="home-how-to-title" className="mt-10 grid gap-5 border-t border-[#d7e2f0] pt-7 lg:items-start">
             <div><p className="text-sm font-medium text-[#0967ed]">Using the solver</p><h2 id="home-how-to-title" className="mt-2 text-2xl font-bold text-[#071f4a]">How to Use Calculus Solver</h2></div>
-            <ol className="grid gap-4 sm:grid-cols-3">
+            <ol className="grid gap-4">
               {["Enter the complete problem", "Choose Solve Problem", "Check the method and final answer"].map((text, index) => <li key={text} className="flex gap-3 text-sm leading-6 text-[#526785]"><span className="font-bold text-[#0967ed]">{index + 1}.</span><span>{text}</span></li>)}
             </ol>
           </section>
         </section>
 
-        <section className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-[840px] px-4 py-14 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Supported Topics"
             title="What Can Calculus Solver Help With?"
             description="Choose a focused calculator when you already know the topic, or enter the complete problem in the solver above."
           />
-          <div className="mt-8 grid border-t border-[#d7e2f0] md:grid-cols-2">
-            {helpTopics.map((topic, index) => (
-              <Link key={topic.title} href={topic.href} className={`group grid min-h-32 grid-cols-[2.5rem_1fr_auto] gap-4 border-b border-[#d7e2f0] py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0967ed] md:px-6 ${index % 2 === 0 ? "md:pl-0" : "md:border-l"}`}>
+          <div className="mt-8 grid border-t border-[#d7e2f0]">
+            {helpTopics.map((topic) => (
+              <Link key={topic.title} href={topic.href} className="group grid min-h-32 grid-cols-[2.5rem_1fr_auto] gap-4 border-b border-[#d7e2f0] py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0967ed] md:px-6">
                 <span className="flex h-10 w-10 items-center justify-center bg-[#edf5ff] text-[#0967ed]">
                   <topic.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
@@ -247,7 +169,7 @@ export function CalculusHomePage(): React.JSX.Element {
         </section>
 
         <section className="border-y border-[#dfe9f6] bg-white/75">
-          <div className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[840px] px-4 py-14 sm:px-6 lg:px-8">
             <SectionHeading
               eyebrow="Worked Notation"
               title="Example Calculus Problems"
@@ -255,7 +177,7 @@ export function CalculusHomePage(): React.JSX.Element {
             />
             <div className="mt-8 divide-y divide-[#d7e2f0] border-y border-[#d7e2f0]">
               {examples.map((example) => (
-                <article key={example.type} className="grid gap-5 py-6 md:grid-cols-[10rem_1fr_auto] md:items-center">
+                <article key={example.type} className="grid gap-5 py-6 md:items-center">
                   <div>
                     <p className="text-sm font-semibold text-[#0967ed]">{example.type}</p>
                     <p className="mt-1 text-xs text-[#637392]">Worked example</p>
@@ -273,7 +195,7 @@ export function CalculusHomePage(): React.JSX.Element {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-[840px] px-4 py-14 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
               eyebrow="Build a Study Habit"
@@ -290,7 +212,7 @@ export function CalculusHomePage(): React.JSX.Element {
         </section>
 
         <section className="border-y border-[#dfe9f6] bg-white/80">
-          <div className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[840px] px-4 py-14 sm:px-6 lg:px-8">
             <SectionHeading
               eyebrow="Choose the Right Learning Tool"
               title="Calculus Solver vs. Calculator"
@@ -323,7 +245,7 @@ export function CalculusHomePage(): React.JSX.Element {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-[840px] px-4 py-14 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Input Help"
             title="Common Calculus Input Problems"
@@ -335,7 +257,7 @@ export function CalculusHomePage(): React.JSX.Element {
               ["Unsupported Expressions", "Break a very long problem into smaller operations, or open a focused calculator for bounds, systems, matrices, or special notation."],
               ["Incorrect Mathematical Notation", "Include the variable, integral bounds, or limit point. For example: limit sin(x)/x as x approaches 0."]
             ].map(([title, text], index) => (
-              <article key={title} className="grid gap-3 py-5 sm:grid-cols-[3rem_14rem_1fr] sm:items-start">
+              <article key={title} className="grid gap-3 py-5 sm:items-start">
                 <span className="font-serif text-2xl text-[#8aa6ce]">0{index + 1}</span>
                 <h3 className="text-base font-bold text-[#071f4a]">{title}</h3>
                 <p className="text-sm leading-7 text-[#5f6f8d]">{text}</p>
@@ -345,16 +267,16 @@ export function CalculusHomePage(): React.JSX.Element {
         </section>
 
         <section className="border-y border-[#dfe9f6] bg-white/75">
-          <div className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[840px] px-4 py-14 sm:px-6 lg:px-8">
             <SectionHeading
               eyebrow="Continue Solving"
               title="Related Calculators"
               description="Use a dedicated tool for a more focused input format and topic-specific examples."
             />
-            <div className="mt-8 grid gap-9 lg:grid-cols-[1.2fr_.8fr]">
-              <div className="grid border-t border-[#d7e2f0] sm:grid-cols-2">
-                {relatedCalculators.map((calculator, index) => (
-                  <Link key={calculator.href} href={calculator.href} className={`group flex min-h-16 items-center justify-between border-b border-[#d7e2f0] py-4 text-sm font-bold text-[#071f4a] hover:text-[#0967ed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0967ed] sm:px-5 ${index % 2 === 0 ? "sm:pl-0" : "sm:border-l"}`}>
+            <div className="mt-8 grid gap-9">
+              <div className="grid border-t border-[#d7e2f0]">
+                {relatedCalculators.map((calculator) => (
+                  <Link key={calculator.href} href={calculator.href} className="group flex min-h-16 items-center justify-between border-b border-[#d7e2f0] py-4 text-sm font-bold text-[#071f4a] hover:text-[#0967ed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0967ed] sm:px-5">
                     {calculator.label}
                     <ArrowRight className="h-4 w-4 text-[#0967ed] transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
@@ -376,8 +298,8 @@ export function CalculusHomePage(): React.JSX.Element {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 lg:px-8">
-          <div className="grid gap-7 lg:grid-cols-[.55fr_1.45fr]">
+        <section className="mx-auto max-w-[840px] px-4 py-14 sm:px-6 lg:px-8">
+          <div className="grid gap-7">
             <SectionHeading eyebrow="Questions & Answers" title="Frequently Asked Questions" />
             <div className="divide-y divide-[#d9e5f4] border-y border-[#d9e5f4]">
               {generalFaqs.map((faq) => (

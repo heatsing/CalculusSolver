@@ -69,3 +69,24 @@ test.describe("Unified calculator pages", () => {
     }
   });
 });
+
+test("CalcSolver executes a worksheet offline and computes a matrix determinant", async ({ page, context }) => {
+  await page.goto("/calcsolver");
+  const expr = page.getByLabel("Basic expression");
+  await expr.fill("2+3*4");
+  await expr.press("Enter");
+  await expect(page.getByLabel("Basic result")).toHaveText("14");
+  await page.getByRole("switch", { name: "Code Mode" }).click();
+  await context.setOffline(true);
+  try {
+    await page.getByRole("button", { name: "Run expressions" }).click();
+    await expect(page.getByLabel("Worksheet results")).toContainText("13");
+  } finally {
+    await context.setOffline(false);
+  }
+  await page.getByRole("button", { name: "Scientific", exact: true }).click();
+  await page.getByRole("button", { name: "SHIFT", exact: true }).click();
+  await page.getByRole("button", { name: "MATRIX", exact: true }).click();
+  await page.getByRole("button", { name: "Calculate", exact: true }).click();
+  await expect(page.locator("#res-value")).toHaveText("-2");
+});

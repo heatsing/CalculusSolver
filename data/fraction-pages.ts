@@ -84,10 +84,11 @@ export function fractionPageMetadata(family: FractionFamily, candidate: Fraction
   const simplified = simplifyFraction(n, d);
   const decimal = formatFractionDecimal(n, d);
   const percent = formatPercent(fractionToPercent(n, d));
+  const percentText = decimal.includes("…") ? "approximately " + percent : percent;
   if (family === "percent-decimal") {
     return {
       title: `${fraction} as a Percent and Decimal | Calculus Solver`,
-      description: `Convert ${fraction} to ${percent} and ${decimal}. See the division and percent steps, the simplified fraction, and equivalent fraction examples.`,
+      description: `Convert ${fraction} to ${percentText} and ${decimal}. See the division and percent steps, the simplified fraction, and equivalent fraction examples.`,
       path: `/${percentDecimalSlug(candidate)}`,
       h1: `${fraction} as a Percent and Decimal`
     };

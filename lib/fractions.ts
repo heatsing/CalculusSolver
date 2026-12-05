@@ -49,11 +49,19 @@ export function formatDecimal(value: number, places = 8): string {
   return value.toFixed(places).replace(/0+$/, "").replace(/\.$/, "");
 }
 
+/** An ellipsis must follow actual expansion digits, never a rounded-up final digit. */
 export function formatFractionDecimal(numerator: number, denominator: number): string {
   const value = fractionToDecimal(numerator, denominator);
-  return hasTerminatingDecimal(numerator, denominator)
-    ? formatDecimal(value, 12)
-    : `${formatDecimal(value, 6)}…`;
+  if (hasTerminatingDecimal(numerator, denominator)) return formatDecimal(value, 12);
+  const a = Math.abs(numerator), b = Math.abs(denominator);
+  let remainder = a % b;
+  let digits = "";
+  for (let i = 0; i < 6; i++) {
+    remainder *= 10;
+    digits += String(Math.floor(remainder / b));
+    remainder %= b;
+  }
+  return (value < 0 ? "-" : "") + Math.floor(a / b) + "." + digits + "…";
 }
 
 export function formatPercent(value: number): string {

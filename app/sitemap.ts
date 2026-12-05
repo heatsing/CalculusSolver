@@ -4,14 +4,14 @@ import { guides } from "@/data/guides";
 import { exampleDetails } from "@/data/example-details";
 import { equivalentFractionSlug, indexableFractionCandidates, percentDecimalSlug } from "@/data/fraction-pages";
 
-const homepageLastModified = "2026-10-11";
+const mathContentRevision = "2026-12-05";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://calculussolver.net";
-  const coreRoutes = ["/", "/calculus-calculator", "/daily-challenge", "/examples", "/calculators", "/guides", "/about", "/percent-and-decimal", "/equivalent-fractions"];
+  const coreRoutes = ["/", "/calcsolver", "/calculus-calculator", "/daily-challenge", "/examples", "/calculators", "/guides", "/about", "/percent-and-decimal", "/equivalent-fractions"];
   const coreEntries: MetadataRoute.Sitemap = coreRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: route === "/" ? new Date(homepageLastModified) : route === "/daily-challenge" ? new Date() : new Date("2026-08-10"),
+    lastModified: route === "/daily-challenge" ? new Date() : new Date(route === "/about" ? "2026-08-10" : mathContentRevision),
     changeFrequency: route === "/daily-challenge" ? "daily" : "weekly",
     priority: route === "/" ? 1 : route === "/daily-challenge" ? 0.9 : 0.8
   }));
@@ -40,13 +40,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fractionEntries: MetadataRoute.Sitemap = indexableFractionCandidates.flatMap((candidate) => [
     {
       url: `${baseUrl}/${percentDecimalSlug(candidate)}`,
-      lastModified: new Date("2026-08-22"),
+      lastModified: new Date(mathContentRevision),
       changeFrequency: "monthly" as const,
       priority: candidate.priority === "A" ? 0.75 : 0.65
     },
     {
       url: `${baseUrl}/${equivalentFractionSlug(candidate)}`,
-      lastModified: new Date("2026-08-22"),
+      lastModified: new Date(mathContentRevision),
       changeFrequency: "monthly" as const,
       priority: candidate.priority === "A" ? 0.75 : 0.65
     }

@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 test.describe("Daily Challenge", () => {
   test("page loads and shows the challenge", async ({ page }) => {
     await page.goto("/daily-challenge");
-    await expect(page.getByRole("heading", { name: /Calculus Solve Problems/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Daily Calculus Challenge", level: 1 })).toBeVisible();
     await expect(page.getByText(/Daily Challenge.*Day/)).toBeVisible({ timeout: 10000 });
     await expect(page.locator("#daily-guess-input")).toBeVisible();
   });

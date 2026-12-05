@@ -1,3 +1,5 @@
+import { FractionWorkedCheck } from "./fraction-worked-check";
+import { ScientificDesk } from "@/components/calculator/scientific-desk";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { FractionConverter } from "@/components/fractions/fraction-converter";
@@ -33,7 +35,7 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
   const percent = formatPercent(fractionToPercent(n, d));
   const equivalents = generateEquivalentFractions(n, d, 6);
   const terminating = hasTerminatingDecimal(n, d);
-  const decimalDisplay = terminating ? decimal : `approximately ${decimal.replace("…", "")}`;
+  const decimalDisplay = terminating ? decimal : `approximately ${Number((n / d).toFixed(6))}`;
   const percentDisplay = terminating ? percent : `approximately ${percent}`;
   const profile = buildValueContext(candidate);
   const meta = fractionPageMetadata(family, candidate);
@@ -55,19 +57,19 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
       faqPageStructuredData(faq)
     ]} />
     <Header />
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="border-b border-[#dfe9f6] bg-white">
         <div className="mx-auto max-w-[1120px] px-4 py-10 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-sm text-[#5f6f8d]"><Link href="/" className="hover:text-[#0967ed]">Home</Link><span className="mx-2">/</span><Link href={hub} className="hover:text-[#0967ed]">{hubName}</Link><span className="mx-2">/</span><span>{fraction}</span></nav>
           <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">{meta.h1}</h1>
           <div className="mt-6 border-l-4 border-[#0967ed] bg-[#f2f7fe] px-5 py-4 sm:px-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Direct answer</p><p className="mt-2 text-xl font-bold leading-8">{directAnswer}</p></div>
-          <div className="mt-8"><FractionConverter initialNumerator={n} initialDenominator={d} /></div>
+          <div className="mt-8"><ScientificDesk pageTitle="Fraction converter"><FractionConverter initialNumerator={n} initialDenominator={d} /></ScientificDesk></div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
         {isEquivalent ? (
-          <div className="grid gap-10 lg:grid-cols-[1.3fr_.7fr] lg:gap-14">
+          <div className="grid gap-10 lg:gap-14">
             <article>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Equivalent-fraction method</p>
               <h2 className="mt-2 text-2xl font-bold">How to Find Fractions Equivalent to {fraction}</h2>
@@ -80,9 +82,11 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
         )}
       </section>
 
+      <FractionWorkedCheck n={n} d={d} equivalent={isEquivalent} />
+
       {isEquivalent ? (
         <section className="border-y border-[#dfe9f6] bg-white">
-          <div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Scale and verify</p>
             <h2 className="mt-2 text-2xl font-bold">Equivalent Fraction Table for {fraction}</h2>
             <p className="mt-3 max-w-3xl leading-7 text-[#5f6f8d]">Multiply the numerator and denominator by the same non-zero whole number. The written numbers change, but the ratio stays equal.</p>
@@ -91,13 +95,13 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
         </section>
       ) : (
         <section className="border-y border-[#dfe9f6] bg-white">
-          <div className="mx-auto grid max-w-[1120px] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <div className="mx-auto grid max-w-[820px] gap-10 px-4 py-12 sm:px-6 lg:gap-16 lg:px-8">
             <article>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Read the decimal</p>
               <h2 className="mt-2 text-2xl font-bold">Why the Decimal {terminating ? "Terminates" : "Repeats"}</h2>
               <p className="mt-4 leading-7 text-[#405577]">After reducing {fraction} to {simplifiedText}, its denominator {terminating ? "contains no prime factors other than 2 or 5. That is why the division ends after a finite number of decimal places." : "contains a prime factor other than 2 or 5. The division therefore continues in a repeating pattern, so the displayed decimal and percent are rounded approximations."}</p>
             </article>
-            <article className="border-t border-[#d9e5f4] pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <article className="border-t border-[#d9e5f4] pt-6">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Check the scale</p>
               <h2 className="mt-2 text-2xl font-bold">Decimal and Percent Describe the Same Value</h2>
               <p className="mt-4 leading-7 text-[#405577]">A percent measures parts per hundred. Moving from the decimal to the percent changes the scale by a factor of 100; it does not change the underlying proportion represented by {fraction}.</p>
@@ -107,14 +111,14 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
         </section>
       )}
 
-      <section className="mx-auto grid max-w-[1120px] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:gap-16 lg:px-8">
+      <section className="mx-auto grid max-w-[820px] gap-10 px-4 py-12 sm:px-6 lg:gap-16 lg:px-8">
         <article><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Use the result</p><h2 className="mt-2 text-2xl font-bold">Where {fraction} Appears</h2><p className="mt-4 leading-7 text-[#405577]">{profile.use}</p><p className="mt-4 border-l-2 border-[#a9c7f2] pl-4 text-sm leading-6 text-[#405577]"><strong className="text-[#071f4a]">Learning tip:</strong> {profile.tip}</p></article>
-        <article className="border-t border-[#d9e5f4] pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"><h2 className="text-2xl font-bold">{isEquivalent ? "Other Forms of the Same Value" : "Conversion Summary"}</h2><dl className="mt-4 divide-y divide-[#e7eef8]">{[["Fraction", fraction], ["Simplified fraction", simplifiedText], ["Decimal", decimalDisplay], ["Percent", percentDisplay]].map(([label, value]) => <div key={label} className="flex items-center justify-between gap-4 py-3"><dt className="text-[#5f6f8d]">{label}</dt><dd className="text-right font-bold">{value}</dd></div>)}</dl>{isEquivalent && <Link href={crossLink} className="mt-5 inline-flex items-center gap-2 font-bold text-[#0967ed]">{crossLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}</article>
+        <article className="border-t border-[#d9e5f4] pt-6"><h2 className="text-2xl font-bold">{isEquivalent ?"Other Forms of the Same Value" :"Conversion Summary"}</h2><dl className="mt-4 divide-y divide-[#e7eef8]">{[["Fraction", fraction], ["Simplified fraction", simplifiedText], ["Decimal", decimalDisplay], ["Percent", percentDisplay]].map(([label, value]) => <div key={label} className="flex items-center justify-between gap-4 py-3"><dt className="text-[#5f6f8d]">{label}</dt><dd className="text-right font-bold">{value}</dd></div>)}</dl>{isEquivalent && <Link href={crossLink} className="mt-5 inline-flex items-center gap-2 font-bold text-[#0967ed]">{crossLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}</article>
       </section>
 
-      <section className="border-y border-[#dfe9f6] bg-white"><div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Related Fraction Guides</h2><div className="mt-6 grid border-y border-[#d9e5f4] sm:grid-cols-2 lg:grid-cols-3">{related.map((item) => { const href = isEquivalent ? `/${equivalentFractionSlug(item)}` : `/${percentDecimalSlug(item)}`; return <Link key={href} href={href} className="flex items-center justify-between border-b border-[#d9e5f4] px-4 py-4 font-semibold hover:bg-[#f8fbff] hover:text-[#0967ed] sm:border-r">{item.numerator}/{item.denominator} {isEquivalent ? "equivalents" : "as percent"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>; })}</div></div></section>
+      <section className="border-y border-[#dfe9f6] bg-white"><div className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Related Fraction Guides</h2><div className="mt-6 grid border-y border-[#d9e5f4]">{related.map((item) => { const href = isEquivalent ? `/${equivalentFractionSlug(item)}` : `/${percentDecimalSlug(item)}`; return <Link key={href} href={href} className="flex items-center justify-between border-b border-[#d9e5f4] px-4 py-4 font-semibold hover:bg-[#f8fbff] hover:text-[#0967ed]">{item.numerator}/{item.denominator} {isEquivalent ?"equivalents" :"as percent"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>; })}</div></div></section>
 
-      <section className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Frequently Asked Questions</h2><div className="mt-6 divide-y divide-[#d9e5f4] border-y border-[#d9e5f4]">{faq.map((item) => <details key={item.question} className="py-4"><summary className="cursor-pointer font-bold">{item.question}</summary><p className="mt-3 max-w-4xl leading-7 text-[#5f6f8d]">{item.answer}</p></details>)}</div></section>
+      <section className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Frequently Asked Questions</h2><div className="mt-6 divide-y divide-[#d9e5f4] border-y border-[#d9e5f4]">{faq.map((item) => <details key={item.question} className="py-4"><summary className="cursor-pointer font-bold">{item.question}</summary><p className="mt-3 max-w-4xl leading-7 text-[#5f6f8d]">{item.answer}</p></details>)}</div></section>
     </main>
     <Footer />
   </div>;
@@ -177,14 +181,14 @@ function EquivalentSteps({ n, d, equivalents }: { n: number; d: number; equivale
 }
 
 function PercentCalculation({ n, d, fraction, decimal, percent, terminating }: { n: number; d: number; fraction: string; decimal: string; percent: string; terminating: boolean }): React.JSX.Element {
-  const decimalEquation = terminating ? `${n} ÷ ${d} = ${decimal}` : `${n} ÷ ${d} ≈ ${decimal.replace("…", "")}`;
+  const decimalEquation = terminating ? `${n} ÷ ${d} = ${decimal}` : `${n} ÷ ${d} ≈ ${Number((n / d).toFixed(6))}`;
   const percentEquation = terminating ? `${decimal} × 100 = ${percent}` : `(${n} ÷ ${d}) × 100 ≈ ${percent}`;
   const stages = [
     { label: "Start with division", value: `${fraction} = ${n} ÷ ${d}`, note: "A fraction bar means divide the numerator by the denominator." },
-    { label: "Write the decimal", value: decimalEquation, note: terminating ? "The reduced denominator allows the division to end." : "The decimal repeats, so the displayed value is rounded." },
+    { label: "Write the decimal", value: decimalEquation, note: terminating ? "The reduced denominator allows the division to end." : "The digits shown start the repeating decimal." },
     { label: "Convert to percent", value: percentEquation, note: "Multiplying by 100 expresses the same proportion per hundred." }
   ];
-  return <article><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Fraction → decimal → percent</p><h2 className="mt-2 text-2xl font-bold">Convert {fraction} in Three Calculations</h2><div className="mt-7 grid border-y border-[#d9e5f4] md:grid-cols-3">{stages.map((stage, index) => <section key={stage.label} className="border-b border-[#d9e5f4] py-6 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0 md:last:pr-0"><p className="text-xs font-bold uppercase tracking-[0.12em] text-[#5f6f8d]">Step {index + 1}</p><h3 className="mt-2 font-bold">{stage.label}</h3><p className="mt-4 font-mono text-lg font-bold text-[#0967ed]">{stage.value}</p><p className="mt-3 text-sm leading-6 text-[#5f6f8d]">{stage.note}</p></section>)}</div></article>;
+  return <article><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Fraction → decimal → percent</p><h2 className="mt-2 text-2xl font-bold">Convert {fraction} in Three Calculations</h2><div className="mt-7 grid border-y border-[#d9e5f4]">{stages.map((stage, index) => <section key={stage.label} className="border-b border-[#d9e5f4] py-6 md:border-b-0 md:px-6"><p className="text-xs font-bold uppercase tracking-[0.12em] text-[#5f6f8d]">Step {index + 1}</p><h3 className="mt-2 font-bold">{stage.label}</h3><p className="mt-4 font-mono text-lg font-bold text-[#0967ed]">{stage.value}</p><p className="mt-3 text-sm leading-6 text-[#5f6f8d]">{stage.note}</p></section>)}</div></article>;
 }
 
 function FractionFacts({ fraction, simplifiedText, n, d, terminating }: { fraction: string; simplifiedText: string; n: number; d: number; terminating: boolean }): React.JSX.Element {
@@ -193,7 +197,7 @@ function FractionFacts({ fraction, simplifiedText, n, d, terminating }: { fracti
     ["Decimal type", terminating ? "Terminating" : "Repeating", terminating ? "The reduced denominator contains only factors of 2 and/or 5." : "The reduced denominator contains another prime factor."],
     ...(n > d ? [["Mixed number", toMixedNumber(n, d), "The same value written as wholes plus a proper fraction."]] : [])
   ];
-  return <aside className="border-t border-[#d9e5f4] pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0" aria-label={`Facts about ${fraction}`}><h2 className="text-lg font-bold">At a glance</h2><dl className="mt-3 divide-y divide-[#e7eef8]">{facts.map(([title, value, detail]) => <div key={title} className="py-4"><dt className="text-xs font-bold uppercase tracking-wider text-[#5f6f8d]">{title}</dt><dd className="mt-1 text-xl font-bold text-[#0967ed]">{value}</dd><dd className="mt-1 text-sm leading-6 text-[#5f6f8d]">{detail}</dd></div>)}</dl></aside>;
+  return <aside className="border-t border-[#d9e5f4] pt-6" aria-label={`Facts about ${fraction}`}><h2 className="text-lg font-bold">At a glance</h2><dl className="mt-3 divide-y divide-[#e7eef8]">{facts.map(([title, value, detail]) => <div key={title} className="py-4"><dt className="text-xs font-bold uppercase tracking-wider text-[#5f6f8d]">{title}</dt><dd className="mt-1 text-xl font-bold text-[#0967ed]">{value}</dd><dd className="mt-1 text-sm leading-6 text-[#5f6f8d]">{detail}</dd></div>)}</dl></aside>;
 }
 
 function buildFaq(family: FractionFamily, item: FractionCandidate, decimal: string, percent: string, simplified: string, firstEquivalent: { numerator: number; denominator: number }) {

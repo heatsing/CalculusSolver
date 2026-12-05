@@ -1,3 +1,4 @@
+import { ScientificDesk } from "@/components/calculator/scientific-desk";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FractionConverter } from "@/components/fractions/fraction-converter";
@@ -26,12 +27,12 @@ export function FractionHubPage({ family }: { family: FractionFamily }): React.J
 
   return <div className="min-h-screen bg-[#f8fbff] text-[#071f4a]">
     <Header />
-    <main>
-      <section className="border-b border-[#dfe9f6] bg-white"><div className="mx-auto grid max-w-[1120px] gap-9 px-4 py-12 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:px-8"><div><p className="text-sm font-medium text-[#0967ed]">Fraction tools</p><h1 className="mt-3 text-4xl font-bold tracking-[-.035em] sm:text-5xl">{title}</h1><p className="mt-4 max-w-xl text-lg leading-8 text-[#526785]">{description}</p><p className="mt-5 max-w-xl text-sm leading-7 text-[#637392]">Start with the converter, then open a guide when you want to see why the conversion or equivalence works.</p></div><div><FractionConverter /></div></div></section>
-      <section className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Common {title} Guides</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-[#637392]">These benchmark fractions appear often in percentages, measurement, probability, and classroom work.</p><div className="mt-6 grid border-t border-[#d7e2f0] sm:grid-cols-2 lg:grid-cols-3">{popular.map((item, index) => <Link key={hrefFor(item)} href={hrefFor(item)} className={`flex items-center justify-between border-b border-[#d7e2f0] py-4 font-semibold hover:text-[#0967ed] ${index % 2 !== 0 ? "sm:border-l sm:pl-5" : ""} ${index % 3 !== 0 ? "lg:border-l lg:pl-5" : "lg:border-l-0 lg:pl-0"}`}><span>{equivalent ? `Equivalent to ${item.numerator}/${item.denominator}` : `${item.numerator}/${item.denominator} as a percent`}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>)}</div></section>
+    <main id="main-content" tabIndex={-1}>
+      <section className="border-b border-[#dfe9f6] bg-white"><div className="mx-auto grid max-w-[1120px] gap-9 px-4 py-12 sm:px-6 lg:px-8"><div><p className="text-sm font-medium text-[#0967ed]">Fraction tools</p><h1 className="mt-3 text-4xl font-bold tracking-[-.035em] sm:text-5xl">{title}</h1><p className="mt-4 max-w-xl text-lg leading-8 text-[#526785]">{description}</p><p className="mt-5 max-w-xl text-sm leading-7 text-[#637392]">Start with the converter, then open a guide when you want to see why the conversion or equivalence works.</p></div><div><ScientificDesk pageTitle="Fraction converter"><FractionConverter /></ScientificDesk></div></div></section>
+      <section className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Common {title} Guides</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-[#637392]">These benchmark fractions appear often in percentages, measurement, probability, and classroom work.</p><div className="mt-6 grid border-t border-[#d7e2f0]">{popular.map((item, index) => <Link key={hrefFor(item)} href={hrefFor(item)} className={`flex items-center justify-between border-b border-[#d7e2f0] py-4 font-semibold hover:text-[#0967ed] ${index % 2 !== 0 ?"" :""} ${index % 3 !== 0 ?"" :""}`}><span>{equivalent ? `Equivalent to ${item.numerator}/${item.denominator}` : `${item.numerator}/${item.denominator} as a percent`}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>)}</div></section>
       <section className="border-y border-[#dfe9f6] bg-white">
         <div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-[.65fr_1.35fr]">
+          <div className="grid gap-6">
             <div>
               <p className="text-sm font-medium text-[#0967ed]">Full index</p>
               <h2 className="mt-2 text-2xl font-bold">Browse by Denominator</h2>
@@ -51,7 +52,7 @@ export function FractionHubPage({ family }: { family: FractionFamily }): React.J
                     </summary>
                     <div className="mt-5 divide-y divide-[#e4ebf5] border-t border-[#e4ebf5]">
                       {entries.map(([denominator, items]) => (
-                        <div key={denominator} className="grid gap-3 py-4 sm:grid-cols-[10rem_1fr] sm:items-start">
+                        <div key={denominator} className="grid gap-3 py-4 sm:items-start">
                           <p className="text-sm font-semibold text-[#203b67]">Denominator {denominator}</p>
                           <div className="flex flex-wrap gap-x-4 gap-y-2">
                             {items.map((item) => <Link key={hrefFor(item)} href={hrefFor(item)} className="border-b border-[#b8cdec] pb-0.5 text-sm font-semibold text-[#526785] hover:border-[#0967ed] hover:text-[#0967ed]">{item.numerator}/{item.denominator}</Link>)}
@@ -66,7 +67,7 @@ export function FractionHubPage({ family }: { family: FractionFamily }): React.J
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8"><div className="grid gap-8 border-t border-[#d7e2f0] pt-9 md:grid-cols-[1.2fr_.8fr]"><article><p className="text-sm font-medium text-[#0967ed]">Method</p><h2 className="mt-2 text-xl font-bold">How the math works</h2><p className="mt-3 leading-7 text-[#526785]">{equivalent ? "Equivalent fractions represent the same ratio. Multiply or divide the numerator and denominator by the same non-zero number, then verify equality with cross-products." : "A fraction is division. Divide the numerator by the denominator for the decimal, then multiply by 100 and add the percent sign for the percentage."}</p></article><article className="border-l-4 border-[#0967ed] bg-[#f3f7fc] px-6 py-5"><h2 className="text-lg font-bold">Related fraction tool</h2><p className="mt-2 text-sm leading-6 text-[#526785]">Move between equivalent forms and percent-decimal forms without losing the original fraction context.</p><Link href={equivalent ? "/percent-and-decimal" : "/equivalent-fractions"} className="mt-4 inline-flex items-center gap-2 font-bold text-[#0967ed]">{equivalent ? "Percent and Decimal" : "Equivalent Fractions"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article></div></section>
+      <section className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8"><div className="grid gap-8 border-t border-[#d7e2f0] pt-9"><article><p className="text-sm font-medium text-[#0967ed]">Method</p><h2 className="mt-2 text-xl font-bold">How the math works</h2><p className="mt-3 leading-7 text-[#526785]">{equivalent ?"Equivalent fractions represent the same ratio. Multiply or divide the numerator and denominator by the same non-zero number, then verify equality with cross-products." :"A fraction is division. Divide the numerator by the denominator for the decimal, then multiply by 100 and add the percent sign for the percentage."}</p></article><article className="border-l-4 border-[#0967ed] bg-[#f3f7fc] px-6 py-5"><h2 className="text-lg font-bold">Related fraction tool</h2><p className="mt-2 text-sm leading-6 text-[#526785]">Move between equivalent forms and percent-decimal forms without losing the original fraction context.</p><Link href={equivalent ?"/percent-and-decimal" :"/equivalent-fractions"} className="mt-4 inline-flex items-center gap-2 font-bold text-[#0967ed]">{equivalent ?"Percent and Decimal" :"Equivalent Fractions"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article></div></section>
     </main>
     <Footer />
   </div>;

@@ -13,7 +13,7 @@ const schemas = [
     name: "Free Calculus Solver with Steps",
     description: "Calculus Solver – Solve Your Problems Quickly.",
     path: "/",
-    updatedAt: "2026-08-10"
+    updatedAt: "2026-12-05"
   }),
   mathSolverStructuredData(),
   softwareApplicationStructuredData(),

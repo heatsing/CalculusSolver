@@ -67,9 +67,9 @@ export function CalculatorBenefits(): React.JSX.Element {
 
   return (
     <section aria-label="Calculator details" className="mx-auto max-w-[980px] border-y border-[#d7e2f0] py-4">
-      <div className="grid gap-3 sm:grid-cols-3 sm:gap-0">
+      <div className="grid gap-3">
       {items.map(([title, text], index) => (
-        <div key={title} className={`flex gap-3 px-1 py-1 sm:px-5 ${index > 0 ? "sm:border-l sm:border-[#d7e2f0]" : ""}`}>
+        <div key={title} className={`flex gap-3 px-1 py-1 sm:px-5 ${index > 0 ?" sm:border-[#d7e2f0]" :""}`}>
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0967ed]" aria-hidden="true" />
           <div><p className="text-sm font-semibold text-[#0a234f]">{title}</p><p className="mt-0.5 text-xs leading-5 text-[#637392]">{text}</p></div>
         </div>
@@ -82,7 +82,7 @@ export function CalculatorBenefits(): React.JSX.Element {
 export function CalculatorHowTo({ title, steps }: { title: string; steps: CalculatorStep[] }): React.JSX.Element {
   return (
     <section className={`${calculatorSection} mt-8`}>
-      <div className="grid gap-7 lg:grid-cols-[minmax(220px,.65fr)_minmax(0,1.8fr)]">
+      <div className="grid gap-7">
         <div>
           <p className="text-sm font-semibold text-[#0967ed]">Quick start</p>
           <h2 className="mt-2 text-2xl font-bold">How to Use the {title}</h2>
@@ -90,7 +90,7 @@ export function CalculatorHowTo({ title, steps }: { title: string; steps: Calcul
         </div>
         <ol className="divide-y divide-[#d7e2f0] border-y border-[#d7e2f0]">
         {steps.map((item, index) => (
-          <li key={item.step} className="grid gap-2 py-4 sm:grid-cols-[2.5rem_12rem_1fr] sm:items-start">
+          <li key={item.step} className="grid gap-2 py-4 sm:items-start">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e8f2ff] text-sm font-bold text-[#0967ed]">{index + 1}</span>
             <h3 className="font-bold">{item.step}</h3>
             <p className="text-sm leading-6 text-[#637392]">{item.description}</p>
@@ -106,7 +106,7 @@ export function CalculatorExample({ latex }: { latex: string }): React.JSX.Eleme
   const normalizedLatex = latex.replace(/\\\\/g, "\\");
   return (
     <section className={`${calculatorSection}`}>
-      <div className="grid gap-6 lg:grid-cols-[220px_1fr] lg:items-center">
+      <div className="grid gap-6 lg:items-center">
         <div><p className="text-sm font-semibold text-[#0967ed]">Worked notation</p><h2 className="mt-2 text-2xl font-bold">Example</h2></div>
         <div className="overflow-x-auto border-l-4 border-[#0967ed] bg-[#f3f7fc] px-6 py-7 text-center text-xl">
         <StaticMath latex={normalizedLatex} display="block" />
@@ -119,7 +119,7 @@ export function CalculatorExample({ latex }: { latex: string }): React.JSX.Eleme
 export function CalculatorLearningContent({ title, content }: { title: string; content: CalculatorEducationalContent }): React.JSX.Element {
   return (
     <section className={calculatorSection}>
-      <div className="grid gap-8 lg:grid-cols-[1fr_.9fr]">
+      <div className="grid gap-8">
         <div>
           <h2 className="text-2xl font-bold">What the {title} Helps You Understand</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-[#526785]">{content.concept}</p>
@@ -133,12 +133,12 @@ export function CalculatorLearningContent({ title, content }: { title: string; c
           </ul>
         </div>
       </div>
-      <div className="mt-8 grid gap-8 border-t border-[#d7e2f0] pt-7 md:grid-cols-2">
-        <div className="md:pr-6">
+      <div className="mt-8 grid gap-8 border-t border-[#d7e2f0] pt-7">
+        <div className="">
           <h3 className="font-bold">Input tips</h3>
           <ul className="mt-3 space-y-2 text-sm leading-6 text-[#637392]">{content.inputTips.map((tip) => <li key={tip} className="flex gap-3"><span className="text-[#0967ed]" aria-hidden="true">→</span><span>{tip}</span></li>)}</ul>
         </div>
-        <div className="md:border-l md:border-[#d7e2f0] md:pl-7">
+        <div className="md:border-[#d7e2f0]">
           <h3 className="font-bold">Common mistakes to avoid</h3>
           <ul className="mt-3 space-y-2 text-sm leading-6 text-[#637392]">{content.commonMistakes.map((mistake) => <li key={mistake} className="flex gap-3"><span className="text-amber-700" aria-hidden="true">!</span><span>{mistake}</span></li>)}</ul>
         </div>
@@ -151,7 +151,7 @@ export function CalculatorDeepLearningContent({ title, content }: { title: strin
   return (
     <>
       <section className={calculatorSection}>
-        <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
+        <div className="grid gap-8">
           <div>
             <p className="text-sm font-semibold text-[#0967ed]">Method notes</p>
             <h2 className="mt-2 text-2xl font-bold">How the {title} Works</h2>
@@ -176,7 +176,7 @@ export function CalculatorDeepLearningContent({ title, content }: { title: strin
         <p className="mt-3 max-w-3xl text-sm leading-7 text-[#637392]">Compare the method and intermediate steps with your own work before checking the final expression.</p>
         <div className="mt-6 divide-y divide-[#d7e2f0] border-y border-[#d7e2f0]">
           {content.workedExamples.map((example) => (
-            <article key={example.title} className="grid gap-5 py-6 lg:grid-cols-[.8fr_1.2fr] lg:gap-10">
+            <article key={example.title} className="grid gap-5 py-6 lg:gap-10">
               <div>
                 <p className="text-sm font-semibold text-[#0967ed]">{example.title}</p>
                 <h3 className="mt-2 text-lg font-bold leading-7">{example.problem}</h3>
@@ -186,7 +186,7 @@ export function CalculatorDeepLearningContent({ title, content }: { title: strin
                 <ol className="space-y-2 text-sm leading-6 text-[#526785]">
                   {example.steps.map((step, index) => <li key={step} className="grid grid-cols-[1.5rem_1fr] gap-3"><span className="font-semibold text-[#0967ed]">{index + 1}.</span><span>{step}</span></li>)}
                 </ol>
-                <div className="mt-4 flex flex-col gap-3 border-l-4 border-[#0967ed] bg-[#f3f7fc] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs font-bold uppercase tracking-wide text-[#203b67]">Final answer</p><div className="overflow-x-auto"><StaticMath latex={example.answer} display="block" /></div></div>
+                <div className="mt-4 flex flex-col gap-3 border-l-4 border-[#0967ed] bg-[#f3f7fc] px-4 py-3"><p className="text-xs font-bold uppercase tracking-wide text-[#203b67]">Final answer</p><div className="overflow-x-auto"><StaticMath latex={example.answer} display="block" /></div></div>
               </div>
             </article>
           ))}
@@ -194,7 +194,7 @@ export function CalculatorDeepLearningContent({ title, content }: { title: strin
       </section>
 
       <section className={calculatorSection}>
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-5">
           <div><p className="text-sm font-semibold text-[#0967ed]">Continue learning</p><h2 className="mt-2 text-2xl font-bold">Learn This Topic</h2></div>
           <div className="flex flex-wrap gap-x-6 gap-y-3">
             {content.relatedLearning.map((item) => <Link key={item.href} href={item.href} className="group inline-flex items-center gap-2 border-b border-[#9fc0ea] pb-1 font-semibold text-[#203b67] hover:border-[#0967ed] hover:text-[#0967ed]"><span>{item.label}</span><ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" /></Link>)}
@@ -207,13 +207,13 @@ export function CalculatorDeepLearningContent({ title, content }: { title: strin
 
 export function CalculatorTopicLinks({ links }: { links: readonly { label: string; href: string }[] }): React.JSX.Element | null {
   if (links.length === 0) return null;
-  return <section className={calculatorSection}><div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-sm font-semibold text-[#0967ed]">Continue learning</p><h2 className="mt-2 text-2xl font-bold">Learn This Topic</h2></div><div className="flex flex-wrap gap-x-6 gap-y-3">{links.map((item) => <Link key={item.href} href={item.href} className="group inline-flex items-center gap-2 border-b border-[#9fc0ea] pb-1 font-semibold text-[#203b67] hover:border-[#0967ed] hover:text-[#0967ed]"><span>{item.label}</span><ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" /></Link>)}</div></div></section>;
+  return <section className={calculatorSection}><div className="flex flex-col gap-5"><div><p className="text-sm font-semibold text-[#0967ed]">Continue learning</p><h2 className="mt-2 text-2xl font-bold">Learn This Topic</h2></div><div className="flex flex-wrap gap-x-6 gap-y-3">{links.map((item) => <Link key={item.href} href={item.href} className="group inline-flex items-center gap-2 border-b border-[#9fc0ea] pb-1 font-semibold text-[#203b67] hover:border-[#0967ed] hover:text-[#0967ed]"><span>{item.label}</span><ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" /></Link>)}</div></div></section>;
 }
 
 export function CalculatorFaqs({ faqs }: { faqs: CalculatorFaq[] }): React.JSX.Element {
   return (
     <section className={calculatorSection}>
-      <div className="grid gap-6 lg:grid-cols-[.55fr_1.45fr]">
+      <div className="grid gap-6">
         <div><p className="text-sm font-semibold text-[#0967ed]">Before you calculate</p><h2 className="mt-2 text-2xl font-bold">Frequently Asked Questions</h2></div>
         <div className="divide-y divide-[#d7e2f0] border-y border-[#d7e2f0]">
         {faqs.map((faq) => (
@@ -232,9 +232,9 @@ export function CalculatorRelatedTools({ tools }: { tools: readonly CalculatorTo
   return (
     <section className={calculatorSection}>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-sm font-semibold text-[#0967ed]">Related tools</p><h2 className="mt-2 text-2xl font-bold">More Calculators</h2></div><Link href="/calculators" className="inline-flex items-center gap-2 text-sm font-bold text-[#0967ed] hover:underline">Browse all calculators <ArrowRight className="h-4 w-4" /></Link></div>
-      <div className="mt-6 grid border-t border-[#d7e2f0] sm:grid-cols-2">
+      <div className="mt-6 grid border-t border-[#d7e2f0]">
         {tools.map((tool) => (
-          <Link key={tool.href} href={tool.href} className="group flex min-h-16 items-center justify-between border-b border-[#d7e2f0] px-1 py-4 text-base font-semibold text-[#0a234f] hover:text-[#0967ed] sm:odd:pr-6 sm:even:border-l sm:even:pl-6">
+          <Link key={tool.href} href={tool.href} className="group flex min-h-16 items-center justify-between border-b border-[#d7e2f0] px-1 py-4 text-base font-semibold text-[#0a234f] hover:text-[#0967ed]">
             <span>{tool.label}</span><ArrowRight className="h-5 w-5 shrink-0 text-[#0967ed] transition-transform group-hover:translate-x-1" />
           </Link>
         ))}

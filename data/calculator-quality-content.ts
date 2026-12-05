@@ -29,7 +29,7 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     limitations: ["Piecewise functions and implicit equations may require a more explicit input format.", "A simplified symbolic answer can look different from an equivalent textbook form."],
     workedExamples: [
       { title: "Power rule", problem: "Differentiate x^4 - 3x^2 + 2", method: "Differentiate each term.", steps: ["Apply d(x^n)/dx = n x^(n-1) to each power.", "The derivative of the constant 2 is 0.", "Combine the resulting terms."], answer: "4x^3-6x" },
-      { title: "Product rule", problem: "Differentiate x^2 sin(x)", method: "Use (uv)' = u'v + uv'.", steps: ["Let u=x^2 and v=sin(x).", "Compute u'=2x and v'=cos(x).", "Substitute into the product rule."], answer: "2x\sin(x)+x^2\cos(x)" },
+      { title: "Product rule", problem: "Differentiate x^2 sin(x)", method: "Use (uv)' = u'v + uv'.", steps: ["Let u=x^2 and v=sin(x).", "Compute u'=2x and v'=cos(x).", "Substitute into the product rule."], answer: "2x\\sin(x)+x^2\\cos(x)" },
       { title: "Chain rule", problem: "Differentiate e^(3x^2)", method: "Differentiate the outer exponential and then the inner exponent.", steps: ["Set u=3x^2.", "The outer derivative is e^u and du/dx=6x.", "Multiply the outer and inner derivatives."], answer: "6xe^{3x^2}" }
     ],
     relatedLearning: [{ label: "Derivative rules guide", href: "/guides/derivative-rules" }, { label: "Derivative examples", href: "/examples/derivative-polynomial" }, { label: "Second derivative example", href: "/examples/second-derivative" }, { label: "Calculus Calculator", href: "/calculus-calculator" }],
@@ -42,7 +42,7 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     limitations: ["Some elementary-looking integrals have no elementary antiderivative.", "Always distinguish an indefinite integral from one with numeric bounds."],
     workedExamples: [
       { title: "Reverse power rule", problem: "Integrate 3x^2 - 4x", method: "Increase each exponent by one and divide by the new exponent.", steps: ["Integrate 3x^2 to obtain x^3.", "Integrate -4x to obtain -2x^2.", "Add the constant of integration."], answer: "x^3-2x^2+C" },
-      { title: "Substitution", problem: "Integrate 2x cos(x^2)", method: "Use u=x^2.", steps: ["Let u=x^2, so du=2x dx.", "Rewrite the integral as the integral of cos(u).", "Integrate and substitute x^2 back for u."], answer: "\sin(x^2)+C" },
+      { title: "Substitution", problem: "Integrate 2x cos(x^2)", method: "Use u=x^2.", steps: ["Let u=x^2, so du=2x dx.", "Rewrite the integral as the integral of cos(u).", "Integrate and substitute x^2 back for u."], answer: "\\sin(x^2)+C" },
       { title: "Integration by parts", problem: "Integrate x e^x", method: "Use integration by parts with u=x.", steps: ["Choose u=x and dv=e^x dx.", "Then du=dx and v=e^x.", "Apply uv minus the integral of v du."], answer: "e^x(x-1)+C" }
     ],
     relatedLearning: [{ label: "Integration basics guide", href: "/guides/integration-basics" }, { label: "Integration by parts example", href: "/examples/integral-by-parts" }, { label: "Definite integral example", href: "/examples/definite-integral" }],
@@ -54,7 +54,7 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     supportedProblems: ["Exact polynomial and elementary-function integrals", "Finite lower and upper bounds", "Signed accumulation over a closed interval"],
     limitations: ["An improper integral requires a limit and may diverge.", "Discontinuities inside the interval must be handled as separate improper integrals."],
     workedExamples: [
-      { title: "Polynomial interval", problem: "Evaluate integral from 0 to 2 of x^2 dx", method: "Use the Fundamental Theorem of Calculus.", steps: ["An antiderivative is x^3/3.", "Evaluate it at 2 and at 0.", "Subtract the lower endpoint value."], answer: "\frac{8}{3}" },
+      { title: "Polynomial interval", problem: "Evaluate integral from 0 to 2 of x^2 dx", method: "Use the Fundamental Theorem of Calculus.", steps: ["An antiderivative is x^3/3.", "Evaluate it at 2 and at 0.", "Subtract the lower endpoint value."], answer: "\\frac{8}{3}" },
       { title: "Trigonometric interval", problem: "Evaluate integral from 0 to pi of sin(x) dx", method: "Use -cos(x) as an antiderivative.", steps: ["Find F(x)=-cos(x).", "Compute F(pi)=1 and F(0)=-1.", "Subtract to obtain 2."], answer: "2" },
       { title: "Reversed bounds", problem: "Evaluate integral from 3 to 1 of 2x dx", method: "Keep the bound order when applying F(b)-F(a).", steps: ["An antiderivative is x^2.", "Compute F(1)-F(3).", "The reversed interval makes the result negative."], answer: "-8" }
     ],
@@ -80,9 +80,9 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     supportedProblems: ["Vertical asymptotes of rational functions", "Horizontal asymptotes from end behavior", "Slant asymptotes from polynomial division"],
     limitations: ["A denominator zero is not automatically an asymptote if its factor cancels.", "Non-rational functions may need separate limit analysis."],
     workedExamples: [
-      { title: "Vertical asymptote", problem: "Find asymptotes of 1/(x-2)", method: "Set the uncanceled denominator equal to zero.", steps: ["The denominator vanishes at x=2.", "No numerator factor cancels x-2.", "The function grows without bound near x=2."], answer: "x=2,\ y=0" },
+      { title: "Vertical asymptote", problem: "Find asymptotes of 1/(x-2)", method: "Set the uncanceled denominator equal to zero.", steps: ["The denominator vanishes at x=2.", "No numerator factor cancels x-2.", "The function grows without bound near x=2."], answer: "x=2,\\ y=0" },
       { title: "Horizontal asymptote", problem: "Find the horizontal asymptote of (2x+1)/(x-3)", method: "Compare equal polynomial degrees.", steps: ["Both numerator and denominator have degree 1.", "Use the ratio of leading coefficients 2/1.", "The end behavior approaches y=2."], answer: "y=2" },
-      { title: "Hole versus asymptote", problem: "Analyze (x^2-1)/(x-1)", method: "Factor and cancel before classifying denominator zeros.", steps: ["Factor the numerator as (x-1)(x+1).", "Cancel x-1 for x not equal to 1.", "The missing point is a hole at (1,2), not a vertical asymptote."], answer: "\text{hole at }(1,2)" }
+      { title: "Hole versus asymptote", problem: "Analyze (x^2-1)/(x-1)", method: "Factor and cancel before classifying denominator zeros.", steps: ["Factor the numerator as (x-1)(x+1).", "Cancel x-1 for x not equal to 1.", "The missing point is a hole at (1,2), not a vertical asymptote."], answer: "\\text{hole at }(1,2)" }
     ],
     relatedLearning: [{ label: "Understanding limits guide", href: "/guides/understanding-limits" }, { label: "Limit Calculator", href: "/limit-calculator" }, { label: "Graphing functions guide", href: "/guides/graphing-functions" }],
     additionalFaqs: [{ question: "Is every denominator zero a vertical asymptote?", answer: "No. First factor and simplify; a canceled factor creates a removable hole instead." }, { question: "Can a graph cross a horizontal asymptote?", answer: "Yes. A horizontal asymptote describes end behavior and does not prevent crossings at finite x-values." }]
@@ -93,9 +93,9 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     supportedProblems: ["Two-variable and common multivariable scalar functions", "Symbolic first partial derivatives", "Gradient evaluation at specified points"],
     limitations: ["The gradient applies to scalar-valued functions, not directly to vector fields.", "A zero gradient marks a critical point but does not by itself classify it."],
     workedExamples: [
-      { title: "Polynomial gradient", problem: "Find the gradient of x^2+y^2", method: "Differentiate with respect to each variable separately.", steps: ["Holding y constant gives f_x=2x.", "Holding x constant gives f_y=2y.", "Place both partials in a vector."], answer: "\nabla f=\langle2x,2y\rangle" },
-      { title: "Mixed term", problem: "Find the gradient of xy+y^2", method: "Treat the other variable as constant in each partial.", steps: ["With respect to x, xy differentiates to y.", "With respect to y, xy+y^2 differentiates to x+2y.", "Assemble the ordered components."], answer: "\langle y,x+2y\rangle" },
-      { title: "Evaluate at a point", problem: "Evaluate grad(x^2+y^2) at (1,-2)", method: "Find the symbolic gradient before substituting.", steps: ["The gradient is <2x,2y>.", "Substitute x=1 and y=-2.", "Evaluate each component."], answer: "\langle2,-4\rangle" }
+      { title: "Polynomial gradient", problem: "Find the gradient of x^2+y^2", method: "Differentiate with respect to each variable separately.", steps: ["Holding y constant gives f_x=2x.", "Holding x constant gives f_y=2y.", "Place both partials in a vector."], answer: "\\nabla f=\\langle2x,2y\\rangle" },
+      { title: "Mixed term", problem: "Find the gradient of xy+y^2", method: "Treat the other variable as constant in each partial.", steps: ["With respect to x, xy differentiates to y.", "With respect to y, xy+y^2 differentiates to x+2y.", "Assemble the ordered components."], answer: "\\langle y,x+2y\\rangle" },
+      { title: "Evaluate at a point", problem: "Evaluate grad(x^2+y^2) at (1,-2)", method: "Find the symbolic gradient before substituting.", steps: ["The gradient is <2x,2y>.", "Substitute x=1 and y=-2.", "Evaluate each component."], answer: "\\langle2,-4\\rangle" }
     ],
     relatedLearning: [{ label: "Multivariable calculus guide", href: "/guides/gradients-and-multivariable-calculus" }, { label: "Derivative Calculator", href: "/derivative-calculator" }, { label: "Graphing Calculator", href: "/graphing-calculator" }],
     additionalFaqs: [{ question: "Why is a gradient a vector?", answer: "It stores one partial derivative for each input direction, so both magnitude and direction matter." }, { question: "What does a zero gradient mean?", answer: "It identifies a critical point; additional tests are needed to determine whether it is a minimum, maximum, or saddle point." }]
@@ -106,9 +106,9 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     supportedProblems: ["Polynomial, rational, trigonometric, exponential, and logarithmic graphs", "Adjustable real-variable viewing windows", "Visual inspection of roots, turning points, and discontinuities"],
     limitations: ["A finite plot window cannot prove global behavior.", "Near asymptotes, connected sample points can look misleading unless domain breaks are considered."],
     workedExamples: [
-      { title: "Quadratic graph", problem: "Graph y=x^2-4x+3", method: "Use factoring and completing the square to predict key points.", steps: ["Factor to find x-intercepts 1 and 3.", "Rewrite as (x-2)^2-1 for vertex (2,-1).", "Plot an upward-opening symmetric parabola."], answer: "\text{vertex }(2,-1),\ x=1,3" },
-      { title: "Reciprocal graph", problem: "Graph y=1/x", method: "Identify domain and asymptotes before plotting.", steps: ["x=0 is excluded from the domain.", "Both axes are asymptotes.", "Plot branches in quadrants I and III."], answer: "x=0,\ y=0\text{ asymptotes}" },
-      { title: "Sine transformation", problem: "Graph y=2 sin(x)", method: "Scale the parent sine graph vertically.", steps: ["The period remains 2pi.", "The amplitude changes from 1 to 2.", "Zeros remain at integer multiples of pi."], answer: "\text{amplitude }2,\ \text{period }2\pi" }
+      { title: "Quadratic graph", problem: "Graph y=x^2-4x+3", method: "Use factoring and completing the square to predict key points.", steps: ["Factor to find x-intercepts 1 and 3.", "Rewrite as (x-2)^2-1 for vertex (2,-1).", "Plot an upward-opening symmetric parabola."], answer: "\\text{vertex }(2,-1),\\ x=1,3" },
+      { title: "Reciprocal graph", problem: "Graph y=1/x", method: "Identify domain and asymptotes before plotting.", steps: ["x=0 is excluded from the domain.", "Both axes are asymptotes.", "Plot branches in quadrants I and III."], answer: "x=0,\\ y=0\\text{ asymptotes}" },
+      { title: "Sine transformation", problem: "Graph y=2 sin(x)", method: "Scale the parent sine graph vertically.", steps: ["The period remains 2pi.", "The amplitude changes from 1 to 2.", "Zeros remain at integer multiples of pi."], answer: "\\text{amplitude }2,\\ \\text{period }2\\pi" }
     ],
     relatedLearning: [{ label: "Graphing functions guide", href: "/guides/graphing-functions" }, { label: "Parabola example", href: "/examples/graph-parabola" }, { label: "Asymptote Calculator", href: "/asymptote-calculator" }],
     additionalFaqs: [{ question: "Why can a graphing window be misleading?", answer: "A narrow window may hide intercepts, turning points, or end behavior; inspect the formula and adjust the range." }, { question: "Does a graph prove the exact roots?", answer: "No. A graph estimates their location; use an equation solver for exact or verified numerical roots." }]
@@ -121,7 +121,7 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     workedExamples: [
       { title: "Linear equation", problem: "Solve 2x+5=17", method: "Undo operations while keeping both sides equal.", steps: ["Subtract 5 from both sides.", "Divide both sides by 2.", "Substitute x=6 into the original equation to verify."], answer: "x=6" },
       { title: "Factor a quadratic", problem: "Factor x^2-9", method: "Recognize a difference of squares.", steps: ["Write 9 as 3^2.", "Apply a^2-b^2=(a-b)(a+b).", "Expand the factors to check."], answer: "(x-3)(x+3)" },
-      { title: "Simplify a rational expression", problem: "Simplify (x^2-1)/(x-1)", method: "Factor before canceling.", steps: ["Factor x^2-1 as (x-1)(x+1).", "Cancel the common factor when x is not 1.", "Keep the original restriction x not equal to 1."], answer: "x+1,\quad x\ne1" }
+      { title: "Simplify a rational expression", problem: "Simplify (x^2-1)/(x-1)", method: "Factor before canceling.", steps: ["Factor x^2-1 as (x-1)(x+1).", "Cancel the common factor when x is not 1.", "Keep the original restriction x not equal to 1."], answer: "x+1,\\quad x\\ne1" }
     ],
     relatedLearning: [{ label: "Solving equations guide", href: "/guides/solving-equations" }, { label: "Factoring guide", href: "/guides/factoring-polynomials" }, { label: "Algebra examples", href: "/examples/linear-equation" }],
     additionalFaqs: [{ question: "What is the difference between solve and simplify?", answer: "Solving finds values that make an equation true; simplifying rewrites an expression in an equivalent, usually shorter form." }, { question: "How are algebra answers checked?", answer: "When possible, each proposed solution is substituted into the original equation rather than only checking a transformed form." }]
@@ -133,7 +133,7 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     limitations: ["Squaring or clearing denominators can introduce candidates that must be rejected.", "Some transcendental equations require numerical approximations."],
     workedExamples: [
       { title: "One-step isolation", problem: "Solve 3x-7=11", method: "Use inverse operations.", steps: ["Add 7 to both sides to get 3x=18.", "Divide both sides by 3.", "Check that 3(6)-7 equals 11."], answer: "x=6" },
-      { title: "Quadratic roots", problem: "Solve x^2-5x+6=0", method: "Factor the quadratic.", steps: ["Find two numbers with product 6 and sum -5.", "Write (x-2)(x-3)=0.", "Apply the zero-product property."], answer: "x=2\text{ or }x=3" },
+      { title: "Quadratic roots", problem: "Solve x^2-5x+6=0", method: "Factor the quadratic.", steps: ["Find two numbers with product 6 and sum -5.", "Write (x-2)(x-3)=0.", "Apply the zero-product property."], answer: "x=2\\text{ or }x=3" },
       { title: "Rational restriction", problem: "Solve (x+1)/(x-2)=2", method: "Record the denominator restriction before clearing it.", steps: ["Require x not equal to 2.", "Multiply by x-2 to get x+1=2x-4.", "Solve x=5 and verify it is allowed."], answer: "x=5" }
     ],
     relatedLearning: [{ label: "Solving equations guide", href: "/guides/solving-equations" }, { label: "Linear equation example", href: "/examples/linear-equation" }, { label: "Quadratic equation example", href: "/examples/quadratic-equation" }],
@@ -147,7 +147,7 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     workedExamples: [
       { title: "Factorable quadratic", problem: "Solve x^2-5x+6=0", method: "Factor using product and sum.", steps: ["Find -2 and -3 because their product is 6 and sum is -5.", "Write (x-2)(x-3)=0.", "Set each factor equal to zero."], answer: "x=2,3" },
       { title: "Repeated root", problem: "Solve x^2-6x+9=0", method: "Recognize a perfect-square trinomial.", steps: ["The expression factors as (x-3)^2.", "Set x-3 equal to zero.", "The discriminant is zero, confirming one repeated root."], answer: "x=3" },
-      { title: "Complex roots", problem: "Solve x^2+4=0", method: "Isolate x^2 and use i^2=-1.", steps: ["Move 4 to obtain x^2=-4.", "Take both square roots.", "Write sqrt(-4) as 2i."], answer: "x=\pm2i" }
+      { title: "Complex roots", problem: "Solve x^2+4=0", method: "Isolate x^2 and use i^2=-1.", steps: ["Move 4 to obtain x^2=-4.", "Take both square roots.", "Write sqrt(-4) as 2i."], answer: "x=\\pm2i" }
     ],
     relatedLearning: [{ label: "Solving equations guide", href: "/guides/solving-equations" }, { label: "Quadratic example", href: "/examples/quadratic-equation" }, { label: "Factoring Calculator", href: "/factoring-calculator" }],
     additionalFaqs: [{ question: "What does the discriminant tell me?", answer: "A positive discriminant gives two real roots, zero gives one repeated real root, and a negative value gives two complex roots." }, { question: "Why does the quadratic formula always work?", answer: "It comes from completing the square on the general equation ax^2+bx+c=0, so it applies to every quadratic with a nonzero a." }]
@@ -173,7 +173,7 @@ export const calculatorQualityContent: Readonly<Record<string, CalculatorQuality
     workedExamples: [
       { title: "Combine like terms", problem: "Simplify 3x+2x-4", method: "Add coefficients of terms with the same variable part.", steps: ["Identify 3x and 2x as like terms.", "Add their coefficients to get 5x.", "Keep the constant -4."], answer: "5x-4" },
       { title: "Distribute and combine", problem: "Simplify 2(x+3)-x", method: "Distribute before combining like terms.", steps: ["Multiply 2 by both terms in parentheses.", "Rewrite as 2x+6-x.", "Combine the x terms."], answer: "x+6" },
-      { title: "Rational expression", problem: "Simplify (x^2-1)/(x-1)", method: "Factor numerator and cancel a common factor.", steps: ["Factor the numerator as (x-1)(x+1).", "Cancel x-1 when it is nonzero.", "State the original restriction x not equal to 1."], answer: "x+1,\quad x\ne1" }
+      { title: "Rational expression", problem: "Simplify (x^2-1)/(x-1)", method: "Factor numerator and cancel a common factor.", steps: ["Factor the numerator as (x-1)(x+1).", "Cancel x-1 when it is nonzero.", "State the original restriction x not equal to 1."], answer: "x+1,\\quad x\\ne1" }
     ],
     relatedLearning: [{ label: "Simplifying expressions guide", href: "/guides/simplifying-expressions" }, { label: "Rational-expression example", href: "/examples/simplify-rational" }, { label: "Factoring Calculator", href: "/factoring-calculator" }],
     additionalFaqs: [{ question: "Can two different-looking answers both be correct?", answer: "Yes. Expanding, factoring, and applying identities can produce equivalent forms; evaluate or transform them to compare." }, { question: "Why must denominator restrictions remain?", answer: "Simplification cannot make an input valid at a value where the original expression was undefined." }]

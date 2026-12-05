@@ -61,7 +61,7 @@ export default async function ExamplePage({ params }: ExamplePageProps): Promise
             <h2 className="text-2xl font-bold">Step-by-step solution</h2>
             <ol className="mt-6 space-y-5">
               {example.steps.map((step, index) => (
-                <li key={step.title} className="grid gap-3 sm:grid-cols-[40px_1fr]">
+                <li key={step.title} className="grid gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0967ed] text-sm font-bold text-white">{index + 1}</span>
                   <div><h3 className="font-bold">{step.title}</h3><p className="mt-1 text-base leading-7 text-[#526785]">{step.explanation}</p>{step.math && <div className="mt-3 overflow-x-auto rounded-lg bg-[#f8fbff] p-4"><StaticMath latex={step.math} display="block" /></div>}</div>
                 </li>
@@ -80,12 +80,12 @@ export default async function ExamplePage({ params }: ExamplePageProps): Promise
             <p className="mt-3 leading-7 text-amber-950">{example.commonMistake}</p>
           </section>
 
-          <section className="mt-7 grid gap-4 sm:grid-cols-2">
+          <section className="mt-7 grid gap-4">
             <Link href={`${example.calculator.href}?q=${encodeURIComponent(example.input)}`} className="group rounded-2xl border border-[#82aff5] bg-white p-6 shadow-sm hover:border-[#0967ed]"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#0967ed]">Try the tool</p><h2 className="mt-2 flex items-center justify-between text-xl font-bold">{example.calculator.label}<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></h2></Link>
             <Link href={example.guide.href} className="group rounded-2xl border border-[#dbe6f6] bg-white p-6 shadow-sm hover:border-[#82aff5]"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#0967ed]">Learn the concept</p><h2 className="mt-2 flex items-center justify-between text-xl font-bold">{example.guide.label}<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></h2></Link>
           </section>
 
-          {related.length > 0 && <section className="mt-7 rounded-2xl border border-[#dbe6f6] bg-white p-6 shadow-sm sm:p-8"><h2 className="text-2xl font-bold">Related {example.category} Examples</h2><div className="mt-5 grid gap-3 sm:grid-cols-2">{related.map((item) => <Link key={item.slug} href={`/examples/${item.slug}`} className="group flex items-center justify-between rounded-xl border border-[#dbe6f6] p-4 font-semibold text-[#203b67] hover:border-[#82aff5]"><span>{item.title}</span><ArrowRight className="h-4 w-4 shrink-0 text-[#0967ed] transition-transform group-hover:translate-x-1" /></Link>)}</div></section>}
+          {related.length > 0 && <section className="mt-7 rounded-2xl border border-[#dbe6f6] bg-white p-6 shadow-sm sm:p-8"><h2 className="text-2xl font-bold">Related {example.category} Examples</h2><div className="mt-5 grid gap-3">{related.map((item) => <Link key={item.slug} href={`/examples/${item.slug}`} className="group flex items-center justify-between rounded-xl border border-[#dbe6f6] p-4 font-semibold text-[#203b67] hover:border-[#82aff5]"><span>{item.title}</span><ArrowRight className="h-4 w-4 shrink-0 text-[#0967ed] transition-transform group-hover:translate-x-1" /></Link>)}</div></section>}
         </article>
       </main>
       <Footer />

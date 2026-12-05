@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Free Calculus Solver with Steps | Derivatives & Integrals",
-  description: "Calculus Solver – Solve Your Problems Quickly.",
+  description: "Differentiate a function, evaluate an integral or check a limit with worked steps. Use the scientific keypad for numerical calculations and graphs.",
   path: "/",
   keywords: [
     "calculus solver",

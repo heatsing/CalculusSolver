@@ -35,7 +35,7 @@ export const guides: readonly Guide[] = [
     description: "Learn the four differentiation rules that solve most introductory derivative problems, with a complete worked example.",
     difficulty: "Beginner",
     readingMinutes: 8,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Derivative Calculator", href: "/derivative-calculator" },
     objectives: ["Differentiate powers and sums", "Recognize product and quotient structures", "Apply the chain rule to composite functions"],
     sections: [
@@ -54,7 +54,7 @@ export const guides: readonly Guide[] = [
     description: "Understand antiderivatives, constants of integration, and how definite integrals measure signed accumulation.",
     difficulty: "Beginner",
     readingMinutes: 9,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Integral Calculator", href: "/integral-calculator" },
     objectives: ["Reverse the power rule", "Include the constant of integration", "Evaluate a definite integral with the Fundamental Theorem"],
     sections: [
@@ -73,7 +73,7 @@ export const guides: readonly Guide[] = [
     description: "Evaluate limits with substitution, algebraic simplification, one-sided reasoning, and standard trigonometric limits.",
     difficulty: "Beginner",
     readingMinutes: 8,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Limit Calculator", href: "/limit-calculator" },
     objectives: ["Try direct substitution first", "Simplify 0/0 forms", "Distinguish one-sided and two-sided limits"],
     sections: [
@@ -92,7 +92,7 @@ export const guides: readonly Guide[] = [
     description: "Build a reliable graph from domain, intercepts, transformations, symmetry, and end behavior before plotting points.",
     difficulty: "Beginner",
     readingMinutes: 7,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Graphing Calculator", href: "/graphing-calculator" },
     objectives: ["Find intercepts and domain restrictions", "Read transformations from a formula", "Check end behavior and symmetry"],
     sections: [
@@ -111,7 +111,7 @@ export const guides: readonly Guide[] = [
     description: "Distinguish sequences from series, recognize geometric and p-series, and choose a first convergence test.",
     difficulty: "Intermediate",
     readingMinutes: 10,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Calculus Calculator", href: "/calculus-calculator" },
     objectives: ["Separate sequence and series questions", "Sum a convergent geometric series", "Use the nth-term and p-series tests"],
     sections: [
@@ -130,7 +130,7 @@ export const guides: readonly Guide[] = [
     description: "Compute partial derivatives, assemble the gradient vector, and interpret the direction of fastest increase.",
     difficulty: "Intermediate",
     readingMinutes: 9,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Gradient Calculator", href: "/gradient-calculator" },
     objectives: ["Hold other variables constant in a partial derivative", "Build a gradient vector", "Interpret gradient direction and magnitude"],
     sections: [
@@ -149,7 +149,7 @@ export const guides: readonly Guide[] = [
     description: "Use inverse operations, factoring, and the quadratic formula while checking every proposed solution.",
     difficulty: "Beginner",
     readingMinutes: 9,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Equation Solver", href: "/equation-solver" },
     objectives: ["Isolate a variable with equivalent operations", "Choose a quadratic method", "Check solutions in the original equation"],
     sections: [
@@ -168,7 +168,7 @@ export const guides: readonly Guide[] = [
     description: "Factor out the GCF, recognize standard identities, and break quadratic trinomials into linear factors.",
     difficulty: "Beginner",
     readingMinutes: 8,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Factoring Calculator", href: "/factoring-calculator" },
     objectives: ["Extract the greatest common factor", "Recognize a difference of squares", "Factor monic quadratic trinomials"],
     sections: [
@@ -187,7 +187,7 @@ export const guides: readonly Guide[] = [
     description: "Combine like terms, distribute carefully, cancel factors legally, and state restrictions on rational expressions.",
     difficulty: "Beginner",
     readingMinutes: 7,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Simplify Calculator", href: "/simplify-calculator" },
     objectives: ["Identify like terms", "Use distribution and factoring", "Preserve domain restrictions when canceling"],
     sections: [
@@ -206,7 +206,7 @@ export const guides: readonly Guide[] = [
     description: "Learn matrix dimensions, addition, multiplication, determinants, and the conditions required for an inverse.",
     difficulty: "Intermediate",
     readingMinutes: 10,
-    updatedAt: "2026-07-12",
+    updatedAt: "2026-12-05",
     calculator: { label: "Matrix Calculator", href: "/matrix-calculator" },
     objectives: ["Check matrix dimension compatibility", "Multiply rows by columns", "Interpret determinants and inverses"],
     sections: [

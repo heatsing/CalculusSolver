@@ -9,10 +9,11 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const categories: ExampleCategory[] = ["All", "Algebra", "Derivatives", "Integrals", "Limits", "Graphs"];
+type BrowserCategory = ExampleCategory | "Fractions";
+const categories: BrowserCategory[] = ["All", "Fractions", "Algebra", "Derivatives", "Integrals", "Limits", "Graphs"];
 
 export default function ExamplesClient(): React.JSX.Element {
-  const [activeCategory, setActiveCategory] = React.useState<ExampleCategory>("All");
+  const [activeCategory, setActiveCategory] = React.useState<BrowserCategory>("All");
   const [search, setSearch] = React.useState("");
   const [visibleCount, setVisibleCount] = React.useState(6);
 
@@ -27,13 +28,15 @@ export default function ExamplesClient(): React.JSX.Element {
     });
   }, [activeCategory, search]);
 
+  const showFraction = (activeCategory === "All" || activeCategory === "Fractions") &&
+    ["2/3", "What fractions are equivalent to 2/3?", "Equivalent fractions", "4/6", "two thirds"].some(text => text.toLowerCase().includes(search.trim().toLowerCase()));
   const visible = filtered.slice(0, visibleCount);
 
   return (
     <>
       <h1 className="text-4xl font-bold tracking-tight text-heading sm:text-5xl">Examples</h1>
       <p className="mt-4 max-w-2xl text-lg text-body">
-        Browse example problems across algebra, derivatives, integrals, limits, and graphs.
+        Find a worked problem below, or start with <a href="#two-thirds" className="text-blue-700 underline">why 2/3 and 4/6 cover the same part of a whole</a>.
       </p>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -70,7 +73,8 @@ export default function ExamplesClient(): React.JSX.Element {
         </div>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-4">
+        {showFraction && <a href="#two-thirds" className="rounded-card border border-border bg-white p-5 shadow-sm hover:border-blue-500"><span className="text-sm font-semibold text-blue-700">Fractions</span><p className="mt-2 font-semibold">What fractions are equivalent to 2/3?</p><p className="mt-1 text-sm text-slate-600">Split a strip into sixths, ninths or twelfths and check the result.</p></a>}
         {visible.map((example) => (
           <Link
             key={example.id}
@@ -104,7 +108,7 @@ export default function ExamplesClient(): React.JSX.Element {
         </div>
       )}
 
-      {filtered.length === 0 && (
+      {filtered.length === 0 && !showFraction && (
         <p className="mt-10 text-center text-body">No examples match your search.</p>
       )}
     </>

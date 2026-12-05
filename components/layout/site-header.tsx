@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { DeskLauncher } from "@/components/calculator/desk-launcher";
 import { Menu } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/s
 
 export const siteNavLinks = [
   { label: "Calculus Solver", href: "/" },
+  { label: "CalcSolver", href: "/calcsolver" },
   { label: "Calculus Calculator", href: "/calculus-calculator" },
   { label: "Derivative Calculator", href: "/derivative-calculator" },
   { label: "Integral Calculator", href: "/integral-calculator" },
@@ -44,8 +46,9 @@ export function SiteHeader(): React.JSX.Element {
             );
           })}
         </nav>
+        <DeskLauncher />
         <Sheet>
-          <SheetTrigger asChild className="ml-auto lg:hidden">
+          <SheetTrigger asChild className="lg:hidden">
             <Button variant="ghost" size="icon" aria-label="Open menu">
               <Menu className="h-5 w-5" aria-hidden="true" />
             </Button>

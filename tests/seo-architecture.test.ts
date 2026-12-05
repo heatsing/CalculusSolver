@@ -72,6 +72,7 @@ describe("programmatic SEO architecture", () => {
       expect(sitemapPaths.has(`/examples/${example.slug}`)).toBe(true);
     }
     expect(sitemapPaths.has("/calculus-calculator")).toBe(true);
+    expect(sitemapPaths.has("/calcsolver")).toBe(true);
     expect(sitemapPaths.has("/daily-challenge")).toBe(true);
     expect(sitemapPaths.has("/percent-and-decimal")).toBe(true);
     expect(sitemapPaths.has("/equivalent-fractions")).toBe(true);
@@ -93,7 +94,7 @@ describe("programmatic SEO architecture", () => {
       expect(sitemapPaths.has(`/${equivalentFractionSlug(candidate)}`)).toBe(expectedInSitemap);
     }
     const homeEntry = sitemap().find((entry) => new URL(entry.url).pathname === "/");
-    expect(homeEntry?.lastModified && new Date(homeEntry.lastModified).toISOString().startsWith("2026-10-11")).toBe(true);
+    expect(homeEntry?.lastModified && new Date(homeEntry.lastModified).toISOString().startsWith("2026-12-05")).toBe(true);
     expect(sitemapPaths.has("/contact")).toBe(false);
     expect(sitemapPaths.has("/privacy")).toBe(false);
     expect(sitemapPaths.has("/terms")).toBe(false);
@@ -151,11 +152,11 @@ describe("programmatic SEO architecture", () => {
       expect(href.startsWith("/")).toBe(true);
       if (href !== "/calculus-calculator") expect(getCalculatorPage(href.slice(1))).toBeTruthy();
     }
-    expect(limit.updatedAt).toBe("2026-10-05");
+    expect(limit.updatedAt).toBe("2026-12-05");
     const limitEntry = sitemap().find((entry) => new URL(entry.url).pathname === "/limit-calculator");
     const derivativeEntry = sitemap().find((entry) => new URL(entry.url).pathname === "/derivative-calculator");
-    expect(limitEntry?.lastModified && new Date(limitEntry.lastModified).toISOString().startsWith("2026-10-05")).toBe(true);
-    expect(derivativeEntry?.lastModified && new Date(derivativeEntry.lastModified).toISOString().startsWith("2026-08-10")).toBe(true);
+    expect(limitEntry?.lastModified && new Date(limitEntry.lastModified).toISOString().startsWith("2026-12-05")).toBe(true);
+    expect(derivativeEntry?.lastModified && new Date(derivativeEntry.lastModified).toISOString().startsWith(getCalculatorPage("derivative-calculator")!.updatedAt)).toBe(true);
   });
 
   it("generates parseable, route-consistent structured data", () => {

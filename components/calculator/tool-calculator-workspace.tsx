@@ -27,7 +27,7 @@ export function ToolCalculatorWorkspace({ title, mode }: { title: string; mode: 
   const { state, solve, reset } = useSolver();
 
   React.useEffect(() => {
-    setInput(profile.initial);
+    setInput(new URLSearchParams(window.location.search).get("q")?.slice(0, 2000) || profile.initial);
     reset();
   // `reset` is intentionally omitted because the hook returns a new function each render.
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -107,12 +107,13 @@ export function ToolCalculatorWorkspace({ title, mode }: { title: string; mode: 
 
         <div className="mt-3 flex min-h-9 items-center gap-2 overflow-x-auto pb-1"><span className="shrink-0 rounded-lg border border-[#a65300] bg-[#a65300] px-3 py-2 text-xs font-bold text-white">{profile.label}</span>{profile.parameter && <span id={`tool-hint-${mode}`} className="shrink-0 rounded-lg border border-[#36536d] bg-[#203a50] px-3 py-2 text-xs font-bold text-blue-100">{profile.parameter}</span>}</div>
 
-        <div className="mt-3 grid grid-cols-5 gap-1.5 min-[360px]:grid-cols-6 sm:gap-2" aria-label={`${profile.label} keypad`}>
+        <button type="submit" aria-label="Calculate result" disabled={state.status === "loading"} className="mt-3 rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">Calculate with steps</button>
+        <details className="mt-3"><summary className="cursor-pointer text-sm font-semibold text-blue-100">Topic keypad</summary><div className="mt-3 grid grid-cols-5 gap-1.5 min-[360px]:grid-cols-6 sm:gap-2" aria-label={`${profile.label} keypad`}>
           <button type="button" onClick={clear} aria-label="Clear expression" className="min-h-11 rounded-lg border border-[#b91c1c] bg-[#dc2626] px-1 font-mono text-xs font-semibold text-white shadow-[0_2px_3px_rgba(0,0,0,.28)] hover:bg-[#ef4444] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-12 sm:text-sm">C</button>
           <button type="button" onClick={backspace} aria-label="Delete previous character" className="min-h-11 rounded-lg border border-[#36536d] bg-[#29465e] px-1 text-white shadow-[0_2px_3px_rgba(0,0,0,.28)] hover:bg-[#355873] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-12"><Delete className="mx-auto h-4 w-4" /></button>
           {keys.map((item, index) => <button key={`${item.label}-${item.value}-${index}`} type="button" aria-label={item.ariaLabel ?? item.label} onClick={() => applyKey(item)} disabled={state.status === "loading"} className={`min-h-11 rounded-lg border px-1 font-mono text-[11px] font-semibold shadow-[0_2px_3px_rgba(0,0,0,.28)] transition active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 sm:min-h-12 sm:text-sm ${toneClasses[item.tone ?? "function"]}`}>{item.label}</button>)}
-          <button type="submit" disabled={!input.trim() || state.status === "loading"} aria-label="Calculate result" className="min-h-11 rounded-lg border border-[#a65300] bg-[#a65300] px-1 font-mono text-sm font-bold text-white shadow-[0_2px_3px_rgba(0,0,0,.28)] hover:bg-[#b85d00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 sm:min-h-12">{state.status === "loading" ? <Loader2 className="mx-auto h-4 w-4 animate-spin motion-reduce:animate-none" /> : "="}</button>
-        </div>
+          <button type="submit" disabled={!input.trim() || state.status === "loading"} aria-label="Keypad equals" className="min-h-11 rounded-lg border border-[#a65300] bg-[#a65300] px-1 font-mono text-sm font-bold text-white shadow-[0_2px_3px_rgba(0,0,0,.28)] hover:bg-[#b85d00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 sm:min-h-12">{state.status === "loading" ? <Loader2 className="mx-auto h-4 w-4 animate-spin motion-reduce:animate-none" /> : "="}</button>
+        </div></details>
       </form>
 
       <div className="mx-auto mt-4 flex max-w-[780px] flex-wrap items-center justify-center gap-2">{profile.examples.map((example) => <button key={example} type="button" onClick={() => { setInput(example); reset(); requestAnimationFrame(() => inputRef.current?.focus()); }} className="rounded-full border border-[#c5d8ef] bg-white px-4 py-2 font-mono text-xs font-semibold text-[#314567] hover:border-[#0967ed] hover:text-[#0967ed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0967ed]">{example}</button>)}<button type="button" onClick={() => { setInput(profile.initial); reset(); }} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#c5d8ef] bg-white px-4 text-xs font-semibold text-[#637392] hover:border-[#0967ed] hover:text-[#0967ed]"><RotateCcw className="h-3.5 w-3.5" />Reset</button></div>

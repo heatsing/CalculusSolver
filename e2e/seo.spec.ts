@@ -8,6 +8,7 @@ const routes = [
   "/",
   "/daily-challenge",
   ...allCalculatorTools.map((tool) => tool.href),
+  "/calcsolver",
   "/examples",
   "/calculators",
   "/guides",
@@ -84,7 +85,7 @@ test.describe("SEO crawler", () => {
 
     await expect(page).toHaveTitle("Free Calculus Solver with Steps | Derivatives & Integrals");
     expect(await getMetaContent(page, "description")).toBe(
-      "Calculus Solver – Solve Your Problems Quickly."
+      "Differentiate a function, evaluate an integral or check a limit with worked steps. Use the scientific keypad for numerical calculations and graphs."
     );
   });
 

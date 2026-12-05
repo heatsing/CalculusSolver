@@ -176,6 +176,11 @@ export function ScientificCalculusCalculator({ variant = "calculus" }: { variant
   const [loading, setLoading] = React.useState(false);
   const inputRef = React.useRef<HTMLTextAreaElement>(null);
 
+  React.useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("q");
+    if (query) setInput(query.slice(0, 2000));
+  }, [variant]);
+
   function updateInput(next: string, nextOperation = operation): void {
     setInput(next); setOperation(nextOperation); setResult(null); setError("");
     requestAnimationFrame(() => inputRef.current?.focus());
@@ -259,9 +264,10 @@ export function ScientificCalculusCalculator({ variant = "calculus" }: { variant
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1" aria-label="Calculation type">
           {operationTabs.map(([label, value]) => <button key={value} type="button" aria-pressed={operation === value} onClick={() => { setOperation(value); setResult(null); setError(""); }} className={`min-h-9 shrink-0 rounded-lg border px-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${operation === value ? "border-[#a65300] bg-[#a65300] text-white" : "border-[#36536d] bg-[#203a50] text-blue-100 hover:bg-[#294963]"}`}>{label}</button>)}
         </div>
-        <div className="mt-3 grid grid-cols-5 gap-1.5 min-[360px]:grid-cols-6 sm:gap-2">
-          {allKeys.map((key, index) => <button key={`${key.label}-${index}`} type="button" aria-label={key.ariaLabel ?? key.label} onClick={() => key.action ? runKeyAction(key.action) : key.value && insert(key.value)} disabled={loading} className={`min-h-11 rounded-lg border px-1 font-mono text-xs font-semibold shadow-[0_2px_3px_rgba(0,0,0,.28)] transition active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 sm:min-h-12 sm:text-sm ${toneClasses[key.tone ?? "function"]}`}>{key.label === "⌫" ? <Delete className="mx-auto h-4 w-4" /> : key.label}</button>)}
-        </div>
+        <button type="button" aria-label="Calculate result" onClick={() => void calculate()} disabled={loading} className="mt-3 rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">{loading ? "Calculating…" : "Calculate with steps"}</button>
+        <details className="mt-3"><summary className="cursor-pointer text-sm font-semibold text-blue-100">Topic keypad</summary><div className="mt-3 grid grid-cols-5 gap-1.5 min-[360px]:grid-cols-6 sm:gap-2">
+          {allKeys.map((key, index) => <button key={`${key.label}-${index}`} type="button" aria-label={key.action === "calculate" ? "Keypad equals" : key.ariaLabel ?? key.label} onClick={() => key.action ? runKeyAction(key.action) : key.value && insert(key.value)} disabled={loading} className={`min-h-11 rounded-lg border px-1 font-mono text-xs font-semibold shadow-[0_2px_3px_rgba(0,0,0,.28)] transition active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 sm:min-h-12 sm:text-sm ${toneClasses[key.tone ?? "function"]}`}>{key.label === "⌫" ? <Delete className="mx-auto h-4 w-4" /> : key.label}</button>)}
+        </div></details>
       </div>
       <div className="mx-auto mt-4 flex max-w-[780px] flex-wrap items-center justify-center gap-2">
         {preset.examples.map((example) => <button key={example.label} type="button" onClick={() => updateInput(example.input, example.operation)} className="rounded-full border border-[#c5d8ef] bg-white px-4 py-2 text-xs font-semibold text-[#314567] hover:border-[#0967ed] hover:text-[#0967ed]">{example.label}</button>)}

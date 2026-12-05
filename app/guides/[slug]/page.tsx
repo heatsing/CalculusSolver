@@ -1,3 +1,4 @@
+import { guidePractice } from "@/data/guide-practice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -39,6 +40,7 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
   const guide = getGuide(slug);
   if (!guide) notFound();
 
+  const practice = guidePractice[slug];
   const related = guides.filter((item) => item.category === guide.category && item.slug !== guide.slug).slice(0, 3);
   const path = `/guides/${guide.slug}`;
   const relatedExamples = exampleDetails.filter((item) => item.guide.href === path).slice(0, 3);
@@ -51,7 +53,7 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
       <main id="main-content" tabIndex={-1} className="focus-visible:outline-none">
         <article>
           <header className="border-b border-[#dbe6f6] bg-white">
-            <div className="mx-auto max-w-[1080px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+            <div className="mx-auto max-w-[820px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
               <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-[#637392]">
                 <Link href="/" className="hover:text-[#0967ed]">Home</Link><span aria-hidden="true">/</span>
                 <Link href="/guides" className="hover:text-[#0967ed]">Guides</Link><span aria-hidden="true">/</span>
@@ -69,11 +71,11 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
             </div>
           </header>
 
-          <div className="mx-auto grid max-w-[1080px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-8">
+          <div className="mx-auto grid max-w-[820px] gap-8 px-4 py-10 sm:px-6 lg:px-8">
             <div className="min-w-0 space-y-8">
               <section className="rounded-2xl border border-[#dbe6f6] bg-white p-6 shadow-sm">
                 <h2 className="text-2xl font-bold">What you will learn</h2>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-5 grid gap-3">
                   {guide.objectives.map((objective) => <li key={objective} className="flex gap-3 text-sm leading-6 text-[#526785]"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#0967ed]" /><span>{objective}</span></li>)}
                 </ul>
               </section>
@@ -96,6 +98,8 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
                 <div className="mt-6 overflow-x-auto rounded-xl bg-[#edf6ff] p-5 text-lg"><p className="mb-2 text-sm font-bold text-[#203b67]">Answer</p><MathDisplay latex={guide.example.answer} display="block" showCopy={false} /></div>
               </section>
 
+              {practice && <section className="rounded-2xl border border-[#dbe6f6] bg-white p-6 sm:p-8"><h2 className="text-xl font-bold">{practice[0]}</h2><details className="mt-4"><summary className="cursor-pointer font-semibold text-blue-700">Check your reasoning</summary><p className="mt-3 leading-7">{practice[1]}</p></details></section>}
+
               <section className="rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
                 <h2 className="flex items-center gap-3 text-2xl font-bold"><AlertTriangle className="h-6 w-6 text-amber-700" />Common mistakes</h2>
                 <ul className="mt-5 space-y-3 text-base leading-7 text-amber-950">{guide.mistakes.map((mistake) => <li key={mistake} className="flex gap-3"><span aria-hidden="true">•</span><span>{mistake}</span></li>)}</ul>
@@ -107,7 +111,7 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
               </section>
             </div>
 
-            <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            <aside className="space-y-5 lg:self-start">
               <section className="rounded-2xl border border-[#dbe6f6] bg-white p-5 shadow-sm">
                 <h2 className="text-lg font-bold">In this guide</h2>
                 <ol className="mt-4 space-y-3 text-sm text-[#526785]">{guide.sections.map((section, index) => <li key={section.heading}><a href={`#section-${index + 1}`} className="hover:text-[#0967ed]">{index + 1}. {section.heading}</a></li>)}<li><a href="#worked-example" className="hover:text-[#0967ed]">Worked example</a></li></ol>
