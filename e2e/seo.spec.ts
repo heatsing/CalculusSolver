@@ -77,7 +77,7 @@ test.describe("SEO crawler", () => {
 
     await expect(page).toHaveTitle("Free Calculus Solver with Steps | Derivatives & Integrals");
     expect(await getMetaContent(page, "description")).toBe(
-      "Differentiate a function, evaluate an integral or check a limit with worked steps. Use the scientific keypad for numerical calculations and graphs."
+      "Free Calculus Solver, Scientific Calculator | CalculusSolver.net"
     );
   });
 
@@ -93,7 +93,7 @@ test.describe("SEO crawler", () => {
 
       expect(title.trim().length, `Empty title on ${route}`).toBeGreaterThan(0);
       expect(description?.trim().length ?? 0, `Empty description on ${route}`).toBeGreaterThan(0);
-      expect(description, `Domain-style brand found in description on ${route}`).not.toMatch(/CalculusSolver\.net/i);
+      if (route !== "/") expect(description, `Domain-style brand found in description on ${route}`).not.toMatch(/CalculusSolver\.net/i);
 
       const key = `${title}::${description}`;
       expect(seen.has(key), `Duplicate title/description on ${route} (already on ${seen.get(key)})`).toBe(false);

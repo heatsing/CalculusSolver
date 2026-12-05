@@ -8,11 +8,21 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { MathDisplay } from "@/components/math/math-display";
 import { StructuredData } from "@/components/seo/structured-data";
-import { getGuide, guides } from "@/data/guides";
+import { getGuide, guides, type GuideFigure } from "@/data/guides";
 import { exampleDetails } from "@/data/example-details";
 import { breadcrumbStructuredData, createMetadata, learningResourceStructuredData } from "@/lib/seo";
 
 type GuidePageProps = { params: Promise<{ slug: string }> };
+
+function LessonFigure({ figure }: { figure: GuideFigure }): React.JSX.Element {
+  return (
+    <figure className="mt-5">
+      <Image src={figure.src} width={1105} height={586} alt={figure.alt}
+        className="h-auto w-full rounded-lg" unoptimized />
+      <figcaption className="mt-2 text-sm leading-6 text-[#435a74]">{figure.caption}</figcaption>
+    </figure>
+  );
+}
 
 // Unknown slugs must 404 before the root loading shell is sent. Calling
 // notFound() after params resolve still prerenders that shell as HTTP 200.
@@ -77,7 +87,7 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
                   <ul className="space-y-2 text-[#234e7a]">
                     {guide.sections.map((section) => <li key={section.anchor}><a className="underline underline-offset-2" href={"#" + section.anchor}>{section.heading}</a></li>)}
                     <li><a className="underline underline-offset-2" href="#worked-example">Worked example and answer check</a></li>
-                    <li><a className="underline underline-offset-2" href="#practice">Practice question</a></li>
+                    <li><a className="underline underline-offset-2" href="#practice">Practice problems and solutions</a></li>
                   </ul>
                 </nav>
               </details>
@@ -85,8 +95,25 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
               {guide.sections.map((section) => (
                 <section key={section.heading} id={section.anchor} className="scroll-mt-24">
                   <h2 className="mt-2 text-2xl font-bold">{section.heading}</h2>
-                  <div className="mt-4 space-y-4 text-base leading-8 text-[#526785]">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-                  {section.formula && <div className="mt-6 overflow-x-auto rounded-xl border border-[#dbe6f6] bg-[#f8fbff] p-5 text-lg"><MathDisplay latex={section.formula} display="block" showCopy={false} /></div>}
+                  <div className="mt-3 space-y-3 text-base leading-7 text-[#374e66]">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+                  {section.formula && <div className="mt-3 overflow-x-auto border-l-2 border-[#adc4d5] bg-[#f8fbff] px-3 py-1 text-lg"><MathDisplay latex={section.formula} display="block" showCopy={false} /></div>}
+                  {section.table && (
+                    <div className="mt-4 overflow-x-auto">
+                      <table className="w-full border-collapse text-left text-sm leading-6">
+                        <caption className="pb-2 text-left font-semibold">{section.table.caption}</caption>
+                        <thead className="bg-[#eef4f9]">
+                          <tr>{section.table.columns.map((column) => <th scope="col" key={column} className="px-2 py-2">{column}</th>)}</tr>
+                        </thead>
+                        <tbody>{section.table.rows.map(([label, ...cells]) => (
+                          <tr key={label} className="border-b border-[#d5e0e9]">
+                            <th scope="row" className="px-2 py-2 font-medium">{label}</th>
+                            {cells.map((cell, index) => <td key={index} className="px-2 py-2">{cell}</td>)}
+                          </tr>
+                        ))}</tbody>
+                      </table>
+                    </div>
+                  )}
+                  {section.figure && <LessonFigure figure={section.figure} />}
                 </section>
               ))}
 
@@ -97,18 +124,33 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
                   {guide.example.steps.map((step) => <li key={step} className="pl-1">{step}</li>)}
                 </ol>
                 <div className="mt-6 overflow-x-auto rounded-xl bg-[#edf6ff] p-5 text-lg"><p className="mb-2 text-sm font-bold text-[#203b67]">Answer</p><MathDisplay latex={guide.example.answer} display="block" showCopy={false} /></div>
-                {guide.example.figure && (
-                  <figure className="mt-6">
-                    <Image src={guide.example.figure.src} width={1105} height={586} alt={guide.example.figure.alt}
-                      className="h-auto w-full rounded-lg" unoptimized />
-                    <figcaption className="mt-2 text-sm leading-6 text-[#435a74]">{guide.example.figure.caption}</figcaption>
-                  </figure>
-                )}
+                {guide.example.figure && <LessonFigure figure={guide.example.figure} />}
                 <h3 className="mt-5 text-lg font-bold">Check the answer</h3>
                 <p className="mt-1 leading-7 text-[#364d68]">{guide.example.check}</p>
               </section>
 
-              {practice && <section id="practice" className="rounded-2xl border border-[#dbe6f6] bg-white p-6 sm:p-8"><h2 className="text-xl font-bold">{practice[0]}</h2><details className="mt-4"><summary className="cursor-pointer font-semibold text-blue-700">Check your reasoning</summary><p className="mt-3 leading-7">{practice[1]}</p></details></section>}
+              {practice && (
+                <section id="practice" className="scroll-mt-24 border-y border-[#c7d5e3] py-6" aria-labelledby="practice-title">
+                  <h2 id="practice-title" className="text-2xl font-bold">Practice problems and solutions</h2>
+                  <ol className="mt-3 divide-y divide-[#dae3eb]">
+                    {practice.map((exercise, index) => (
+                      <li key={exercise.question} className="py-4">
+                        <h3 className="text-lg font-semibold">{index + 1}. {exercise.question}</h3>
+                        {exercise.hint && (
+                          <details className="mt-2">
+                            <summary className="cursor-pointer font-medium text-[#0757b5]">Hint</summary>
+                            <p className="mt-1 leading-7">{exercise.hint}</p>
+                          </details>
+                        )}
+                        <details className="mt-2">
+                          <summary className="cursor-pointer font-medium text-[#0757b5]">Show solution</summary>
+                          <p className="mt-1 leading-7">{exercise.answer}</p>
+                        </details>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
 
               <section className="rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
                 <h2 className="flex items-center gap-3 text-2xl font-bold">Common mistakes</h2>

@@ -23,7 +23,7 @@ export function createMetadata({
   indexable = true
 }: CreateMetadataOptions): Metadata {
   const url = absoluteUrl(path);
-  const normalizedDescription = description.replace(/CalculusSolver\.net/gi, "Calculus Solver");
+  const normalizedDescription = path === "/" ? description : description.replace(/CalculusSolver\.net/gi, "Calculus Solver");
   const pageTitle = title.toLowerCase().includes("calculus solver")
     ? { absolute: title }
     : title;

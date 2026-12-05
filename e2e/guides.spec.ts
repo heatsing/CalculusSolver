@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { guides } from "@/data/guides";
+import { guidePractice } from "@/data/guide-practice";
 
 test.describe("Learning guides", () => {
   test("guides index links to every real guide and calculator", async ({ page }) => {
@@ -29,6 +30,14 @@ test.describe("Learning guides", () => {
         await expect(page.locator("#" + section.anchor)).toBeAttached();
       }
       await expect(page.getByRole("heading", { name: "Check the answer" })).toBeVisible();
+      const problems = page.locator("#practice li");
+      const exercises = guidePractice[guide.slug];
+      await expect(problems).toHaveCount(exercises.length);
+      const lastProblem = problems.last();
+      await lastProblem.getByText("Hint", { exact: true }).click();
+      await expect(lastProblem.getByText(exercises[exercises.length - 1].hint!, { exact: true })).toBeVisible();
+      await lastProblem.getByText("Show solution", { exact: true }).click();
+      await expect(lastProblem.getByText(exercises[exercises.length - 1].answer, { exact: true })).toBeVisible();
       await expect(page.getByRole("link", { name: guide.reference.title })).toHaveAttribute("href", guide.reference.href);
       await expect(page.locator("#worked-example").getByText("Worked example", { exact: true })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Common mistakes" })).toBeVisible();
