@@ -76,11 +76,18 @@ test("CalcSolver executes a worksheet offline and computes a matrix determinant"
   await expr.fill("2+3*4");
   await expr.press("Enter");
   await expect(page.getByLabel("Basic result")).toHaveText("14");
+  await page.getByRole("button", { name: /15% of 80/ }).click();
+  await expect(expr).toBeFocused();
+  await expr.press("Enter");
+  await expect(page.getByLabel("Basic result")).toHaveText("12");
   await page.getByRole("switch", { name: "Code Mode" }).click();
   await context.setOffline(true);
   try {
     await page.getByRole("button", { name: "Run expressions" }).click();
     await expect(page.getByLabel("Worksheet results")).toContainText("13");
+    await page.getByRole("button", { name: /Floor area in square metres/ }).click();
+    await page.getByRole("button", { name: "Run expressions" }).click();
+    await expect(page.getByLabel("Worksheet results")).toContainText("15.12");
   } finally {
     await context.setOffline(false);
   }

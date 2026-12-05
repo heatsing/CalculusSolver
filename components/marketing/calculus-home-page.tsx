@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ScientificDesk } from "@/components/calculator/scientific-desk";
-import { Footer } from "@/components/layout/footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { CalculatorLanding } from "./calculator-landing";
 import { SolverShellBoundary } from "@/components/solver/solver-shell-boundary";
 import { generalFaqs } from "@/data/faqs";
 import styles from "./calculus-home-page.module.css";
@@ -10,17 +9,12 @@ const limitProblem = "lim x->3 (x^2-9)/(x-3)";
 
 export function CalculusHomePage(): React.JSX.Element {
   return (
-    <div className="min-h-screen bg-[#f8fbff] text-[#071f4a]">
-      <SiteHeader />
-      <main id="main-content" tabIndex={-1} className="calculus-home-main focus-visible:outline-none">
-        <section className="mx-auto max-w-[1240px] px-4 pt-6 sm:px-6 sm:pt-9 lg:px-8" aria-labelledby="home-title">
-          <h1 id="home-title" className="text-center text-4xl font-bold tracking-[-0.04em] sm:text-5xl">Calculus Solver</h1>
-          <div id="calculator" className="mx-auto mt-3 max-w-[1120px] scroll-mt-20">
-            <ScientificDesk pageTitle="Step-by-step solver"><SolverShellBoundary mode="auto" /></ScientificDesk>
-          </div>
-        </section>
-
-        <article className={styles.guide} aria-label="Using Calculus Solver">
+    <CalculatorLanding
+      title="Calculus Solver"
+      titleId="home-title"
+      guideLabel="Using Calculus Solver"
+      workspace={<ScientificDesk pageTitle="Step-by-step solver"><SolverShellBoundary mode="auto" /></ScientificDesk>}
+    >
           <section>
             <h2>What is Calculus Solver?</h2>
             <p>Calculus Solver is a free online tool for working through derivatives, integrals, and limits. Enter a problem to see the answer and the steps used to reach it.</p>
@@ -106,9 +100,6 @@ export function CalculusHomePage(): React.JSX.Element {
               </details>
             ))}
           </section>
-        </article>
-      </main>
-      <Footer />
-    </div>
+    </CalculatorLanding>
   );
 }
