@@ -3,6 +3,8 @@ import * as MathPlot from "./plot";
 import { extraTools, computeTool } from "./instruments";
 import { template } from "./template";
 
+const quickVariables = ["a", "b", "c", "d", "z", "f", "x", "y", "m", "t"];
+
 export function mountDesk(host, pageTitle) {
   const root = host.shadowRoot || host.attachShadow({ mode: "open" });
   root.innerHTML = template;
@@ -14,6 +16,7 @@ export function mountDesk(host, pageTitle) {
     surface: "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
     integral: "M17 4c-1-2-4-2-5 1l-3 14c-.6 3-3.5 3-5 1",
     units: "M3 16L16 3l5 5L8 21z M12 7l3 3 M8 11l2 2",
+    variables: "M5 4C1 8 1 16 5 20M19 4c4 4 4 12 0 16M8 9l7 7m0-7-7 7",
     history: "M3 11a9 9 0 1 1 2 7 M3 4v7h7 M12 7v5l4 2",
     more: "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z",
     keyboard:
@@ -35,6 +38,7 @@ export function mountDesk(host, pageTitle) {
     surface: ["3D", "3D surface", "SURFACE PLOTTER", "z"],
     integral: ["Integral", "Definite integral", "DEFINITE INTEGRAL", "∫"],
     units: ["Units", "Unit converter", "UNIT CONVERTER", "↔"],
+    variables: ["Variables", "Variables", "VARIABLES", "(x)"],
     history: ["History", "Calculation history", "CALCULATION HISTORY", "≡"],
     more: ["Tools", "All tools", "MATH TOOLS", "±"],
   };
@@ -62,7 +66,7 @@ export function mountDesk(host, pageTitle) {
       localStorage.getItem("calculus-solver:scientific:v1") || "{}",
     );
     if (["RAD", "DEG", "GRAD"].includes(saved.angle)) state.angle = saved.angle;
-    for (const name of ["a", "b", "c", "d", "reg_e", "f", "x", "y"]) {
+    for (const name of ["a", "b", "c", "d", "reg_e", "f", "x", "y", "z", "t"]) {
       if (Number.isFinite(saved.registers?.[name]))
         state.registers[name] = saved.registers[name];
     }
@@ -86,6 +90,8 @@ export function mountDesk(host, pageTitle) {
     $("deg").setAttribute("aria-pressed", state.angle === "DEG");
     $("lcd-angle").textContent = state.angle;
     $("lcd-mem").hidden = state.m === 0;
+    const memoryField = $("variable-m");
+    if (memoryField && root.activeElement !== memoryField) memoryField.value = String(state.m);
     $("format").textContent = $("lcd-fmt").textContent = [
       "NORM",
       "FRAC",
@@ -183,6 +189,7 @@ export function mountDesk(host, pageTitle) {
     if (key === "page") body.innerHTML = "<slot></slot>";
     if (key === "integral") integralForm();
     if (key === "units") unitsForm();
+    if (key === "variables") variablesForm();
     if (key === "history") historyForm();
     if (key === "more") extraForm();
     if (scroll && window.matchMedia("(max-width:700px)").matches)
@@ -423,7 +430,7 @@ export function mountDesk(host, pageTitle) {
             ["Avogadro constant (mol⁻¹)", 6.02214076e23],
             ["Planck constant (J·s)", 6.62607015e-34],
           ]
-        : ["A", "B", "C", "D", "E", "F", "X", "Y", "M"].map((name) => [
+        : ["A", "B", "C", "D", "E", "F", "X", "Y", "Z", "T", "M"].map((name) => [
             name,
             name === "M"
               ? state.m
@@ -1007,6 +1014,83 @@ export function mountDesk(host, pageTitle) {
     };
     populate();
     convert();
+  }
+  function variablesForm() {
+    body.innerHTML = '<p class="var-help">Enter a number or formula, then press Enter to save. Use + to insert a saved variable into the keypad.</p><div class="var-list"></div><p class="var-status" role="status" aria-live="polite"></p>';
+    const list = body.querySelector(".var-list");
+    const status = body.querySelector(".var-status");
+    for (const name of quickVariables) {
+      const row = document.createElement("div");
+      row.className = "var-row";
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      const add = document.createElement("button");
+      input.id = "variable-" + name;
+      label.htmlFor = input.id;
+      label.textContent = name + " =";
+      input.setAttribute("aria-label", "Value for " + name);
+      input.maxLength = 300;
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.setAttribute("autocapitalize", "off");
+      const value = () => name === "m" ? state.m : state.registers[name];
+      const valueText = () => String(value() ?? "");
+      input.value = valueText();
+      add.type = "button";
+      add.className = "var-add";
+      add.setAttribute("aria-label", "Insert " + name + " into expression");
+      add.title = "Insert " + name;
+      add.innerHTML = '<span aria-hidden="true">+</span>';
+
+      function commit() {
+        const draft = input.value.trim();
+        if (draft === valueText()) return true;
+        try {
+          const next = draft ? compile(draft)(state) : undefined;
+          if (name === "m") state.m = next ?? 0;
+          else if (next === undefined) delete state.registers[name];
+          else state.registers[name] = next;
+          input.value = valueText();
+          input.removeAttribute("aria-invalid");
+          finished = false;
+          save();
+          refreshModes();
+          status.textContent = input.value ? name + " = " + input.value : name + " cleared.";
+          return true;
+        } catch (error) {
+          input.setAttribute("aria-invalid", "true");
+          status.textContent = name + ": " + error.message;
+          return false;
+        }
+      }
+      input.onchange = commit;
+      input.oninput = () => { input.removeAttribute("aria-invalid"); status.textContent = ""; };
+      input.onkeydown = (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          commit();
+        } else if (event.key === "Escape") {
+          input.value = valueText();
+          input.removeAttribute("aria-invalid");
+          status.textContent = "";
+        }
+      };
+      add.onclick = () => {
+        if (!commit() || value() === undefined) {
+          if (value() === undefined && !input.value.trim()) status.textContent = "Enter a value for " + name + " first.";
+          input.focus();
+          return;
+        }
+        if (!powered) {
+          status.textContent = "Press ON to use the keypad.";
+          return;
+        }
+        insert(name);
+        status.textContent = "Inserted " + name + " into the keypad.";
+      };
+      row.append(label, input, add);
+      list.append(row);
+    }
   }
   function historyForm() {
     body.replaceChildren();

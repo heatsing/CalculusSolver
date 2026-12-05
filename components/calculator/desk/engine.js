@@ -25,7 +25,7 @@ function lex(input) {
   if (!source.trim()) fail("Enter an expression.");
   if (source.length > 360) fail("The expression is too long.");
   const pattern =
-    /\s+|(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|asinh|acosh|atanh|asin|acos|atan|sinh?|cosh?|tanh?|sqrt|cbrt|abs|floor|ceil|round|reg_e|logb|root|ncr|npr|exp|log|ln|ans|pi|[a-fxym]|[(),+*/!%^\-]/gy;
+    /\s+|(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|asinh|acosh|atanh|asin|acos|atan|sinh?|cosh?|tanh?|sqrt|cbrt|abs|floor|ceil|round|reg_e|logb|root|ncr|npr|exp|log|ln|ans|pi|[a-fxyzmt]|[(),+*/!%^\-]/gy;
   const tokens = [];
   for (let i = 0; i < source.length; ) {
     pattern.lastIndex = i;
@@ -132,7 +132,7 @@ function compile(source, variables = []) {
     if (symbol === "e") return () => Math.E;
     if (["ans", "m", ...variables].includes(symbol))
       return (state) => checked(state[symbol] ?? 0);
-    if (/^[a-fxy]$/.test(symbol) || symbol === "reg_e")
+    if (/^[a-fxyzt]$/.test(symbol) || symbol === "reg_e")
       return (state) =>
         checked(
           state.registers?.[symbol] ??

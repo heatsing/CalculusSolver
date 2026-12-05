@@ -10,6 +10,13 @@ describe("scientific keypad", () => {
   it.each([["2+3×4",14],["-2^2",-4],["2^-3",0.125],["5!",120],["npr(5,2)",20],["ncr(5,2)",10],["logb(81,3)",4],["root(-8,3)",-2],["sin(30)",0.5],["2(3+4)",14],["3E-2",0.03],["E+e",5+Math.E]] as const)("evaluates %s",(input,result)=>{
     expect(compile(input)({angle:"DEG",registers:{reg_e:5}})).toBeCloseTo(result,10);
   });
+  it("resolves the quick variables while preserving graph coordinates, memory and Euler’s number", () => {
+    const state = { x: 2, y: 3, m: 4, registers: { x: 100, y: 50, z: 3, t: 5, reg_e: 8 } };
+    expect(compile("2z + t + m + x + y")(state)).toBe(165);
+    expect(compile("t*x + z*y", ["x", "y"])(state)).toBe(19);
+    expect(compile("tanh(0) + E + e")(state)).toBeCloseTo(8 + Math.E);
+    expect(() => compile("z + 1")({})).toThrow("Store a value");
+  });
   it("rejects invalid real operations",()=>{
     for(const expr of ["1/0","sqrt(-1)","tan(90)","logb(8,1)","ncr(2,3)","2..3"]) expect(()=>compile(expr)({angle:"DEG"})).toThrow();
   });

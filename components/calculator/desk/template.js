@@ -19,6 +19,7 @@ export const template = `
 <dialog id="manual"><div class="modal-head"><h2>Using the keypad</h2><button aria-label="Close keypad help" id="close" class="icon-btn">×</button></div>
 <p>Type an expression or use the keys. Press Enter or = to calculate. Use DEL to edit and AC to clear the display.</p>
 <dl><dt>Secondary functions</dt><dd>SHIFT selects the caption above a key. ALPHA selects a letter. Use STO or RCL and pick a register to store or recall a value.</dd>
+<dt>Variables</dt><dd>Open Variables, enter a value and press Enter. Use the + beside a variable to insert its name at the keypad cursor. Graphs vary x (and y in 3D) while other saved variables stay constant.</dd>
 <dt>Angles and display</dt><dd>RAD, DEG and GRAD apply to keypad, graphs and numerical calculus. S⇔D switches fractions and decimals. ENG uses powers of ten in multiples of three.</dd>
 <dt>Navigation</dt><dd>Left and right move the cursor. Up and down recall earlier calculations. Use MODE for the full instrument list and setup.</dd>
 <dt>Graphs</dt><dd>Use x in a curve, or x and y in a surface. Drag to rotate a surface. The Integral panel uses numerical integration.</dd></dl></dialog>`;

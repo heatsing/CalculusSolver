@@ -1,4 +1,3 @@
-import { ScientificDesk } from "@/components/calculator/scientific-desk";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FractionConverter } from "@/components/fractions/fraction-converter";
@@ -28,7 +27,7 @@ export function FractionHubPage({ family }: { family: FractionFamily }): React.J
   return <div className="min-h-screen bg-[#f8fbff] text-[#071f4a]">
     <Header />
     <main id="main-content" tabIndex={-1}>
-      <section className="border-b border-[#dfe9f6] bg-white"><div className="mx-auto grid max-w-[1120px] gap-9 px-4 py-12 sm:px-6 lg:px-8"><div><p className="text-sm font-medium text-[#0967ed]">Fraction tools</p><h1 className="mt-3 text-4xl font-bold tracking-[-.035em] sm:text-5xl">{title}</h1><p className="mt-4 max-w-xl text-lg leading-8 text-[#526785]">{description}</p><p className="mt-5 max-w-xl text-sm leading-7 text-[#637392]">Start with the converter, then open a guide when you want to see why the conversion or equivalence works.</p></div><div><ScientificDesk pageTitle="Fraction converter"><FractionConverter /></ScientificDesk></div></div></section>
+      <section className="border-b border-[#dfe9f6] bg-white"><div className="mx-auto grid max-w-[1120px] gap-9 px-4 py-12 sm:px-6 lg:px-8"><div><p className="text-sm font-medium text-[#0967ed]">Fraction tools</p><h1 className="mt-3 text-4xl font-bold tracking-[-.035em] sm:text-5xl">{title}</h1><p className="mt-4 max-w-xl text-lg leading-8 text-[#526785]">{description}</p><p className="mt-5 max-w-xl text-sm leading-7 text-[#637392]">Start with the converter, then open a guide when you want to see why the conversion or equivalence works.</p></div><div className="w-full max-w-[820px]"><FractionConverter /></div></div></section>
       <section className="reading-example mx-auto max-w-[820px] px-4 py-8 sm:px-6">
         {equivalent ? (
           <><h2>Which denominators can you use?</h2><p>Start with 6/8 and reduce it to 3/4. For a denominator of 20, multiply both terms by 5 to get 15/20. A denominator of 10 would need a numerator of 7.5, so it cannot give the same value with a whole-number numerator. In lowest terms the denominator tells you which multiples work.</p><p><Link href="/what-is-equivalent-to-6-8-fraction">See the equivalent fractions for 6/8</Link> and compare a denominator you choose with the table.</p></>

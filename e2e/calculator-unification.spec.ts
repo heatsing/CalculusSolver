@@ -10,6 +10,8 @@ test.describe("Unified calculator pages", () => {
 
     for (const route of calculatorRoutes) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
+      await expect(page.locator("main [data-scientific-desk]"), `Duplicate scientific keypad on ${route}`).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "Calculate result", exact: true })).toHaveCount(1);
       if (route === "/derivative-calculator") {
         await expect(page, `Incorrect title format on ${route}`).toHaveTitle(/^Derivative Calculator – Find Derivatives with Steps \| Calculus Solver$/);
         await expect(page.getByText("Free derivative calculator", { exact: true }), `Missing intent-matched hero on ${route}`).toBeVisible();
@@ -96,6 +98,26 @@ test("CalcSolver executes a worksheet offline and computes a matrix determinant"
   await page.getByRole("button", { name: "MATRIX", exact: true }).click();
   await page.getByRole("button", { name: "Calculate", exact: true }).click();
   await expect(page.locator("#res-value")).toHaveText("-2");
+});
+
+test("Variables stores a formula and inserts the saved value by name", async ({ page }) => {
+  await page.goto("/");
+  const toolbar = page.getByRole("navigation", { name: "Scientific tool panels" });
+  await toolbar.getByRole("button", { name: "Variables", exact: true }).click();
+  const field = page.getByRole("textbox", { name: "Value for t", exact: true });
+  await page.getByRole("button", { name: "Insert t into expression" }).click();
+  await expect(field).toBeFocused();
+  await field.fill("2+3");
+  await field.press("Enter");
+  await expect(field).toHaveValue("5");
+  await page.getByRole("button", { name: "Insert t into expression" }).click();
+  const expression = page.getByRole("textbox", { name: "Scientific expression" });
+  await expect(expression).toHaveValue("t");
+  await expression.press("Enter");
+  await expect(page.getByLabel("Scientific result")).toHaveText("5");
+  await page.reload();
+  await toolbar.getByRole("button", { name: "Variables", exact: true }).click();
+  await expect(field).toHaveValue("5");
 });
 
 test("server-rendered controls wait for JavaScript before accepting input", async ({ browser, baseURL }) => {

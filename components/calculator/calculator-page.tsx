@@ -1,5 +1,4 @@
 import { calculatorChecks } from "@/data/calculator-checks";
-import { ScientificDesk } from "@/components/calculator/scientific-desk";
 import { ToolCalculatorWorkspace } from "@/components/calculator/tool-calculator-workspace";
 import { ScientificCalculusCalculator } from "@/components/calculator/scientific-calculus-calculator";
 import { StructuredData } from "@/components/seo/structured-data";
@@ -58,11 +57,9 @@ export function CalculatorPage({ title, description, path, mode, h1, subtitle, e
       <CalculatorHeader />
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1160px] px-4 py-9 focus-visible:outline-none sm:px-6 sm:py-11 lg:px-8">
         <CalculatorHero h1={h1} subtitle={subtitle} eyebrow={eyebrow} relatedLinks={heroRelatedTools} />
-        <ScientificDesk pageTitle={title}>
         {path === "/derivative-calculator" || path === "/integral-calculator" || path === "/limit-calculator"
           ? <ScientificCalculusCalculator variant={path === "/derivative-calculator" ? "derivative" : path === "/integral-calculator" ? "integral" : "limit"} />
           : <ToolCalculatorWorkspace title={title} mode={mode} />}
-        </ScientificDesk>
         {check && <section className="reading-example mx-auto max-w-3xl py-8"><h2>{check[0]}</h2><p>Try <code>{check[1]}</code> in the solver.</p><p>{check[2]}</p><p>{check[3]}</p></section>}
         <CalculatorHowTo title={title} steps={howItWorks} />
         {!qualityContent && <CalculatorExample latex={exampleLatex} />}

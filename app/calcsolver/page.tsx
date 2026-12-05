@@ -152,7 +152,7 @@ export default function CalcSolverPage() {
               <strong>Scientific.</strong> Select DEG for degrees, RAD for
               radians or GRAD for gradians. SHIFT opens the second function
               printed above a key. Use ALPHA and STO to work with named
-              values.
+              values. Open Variables to save <code>a = 3</code>, then enter <code>2a</code> on the keypad to get 6.
             </li>
           </ol>
         </section>

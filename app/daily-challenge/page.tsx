@@ -1,4 +1,3 @@
-import { ScientificDesk } from "@/components/calculator/scientific-desk";
 import Link from "next/link";
 import { DailyChallengeGame } from "@/components/daily-challenge/daily-challenge-game";
 import { EditorialFooter, EditorialHeader } from "@/components/marketing/solver-landing-page";
@@ -34,10 +33,10 @@ export default function DailyChallengePage(): React.JSX.Element {
         <p className="mt-3 leading-7">Try today’s problem on paper, then enter your answer below. If you get stuck, reveal a hint and try the next step yourself.</p>
       </header>
       <section className="mx-auto max-w-3xl px-4 py-5"><DailyChallengeGame initial={{ challenge, dateKey, dayNumber }} /></section>
-      <section className="mx-auto max-w-[1140px] px-4 py-6">
-        <h2 className="mb-3 font-serif text-2xl">Check your working</h2>
-        <ScientificDesk pageTitle="Practice solver"><SolverShellBoundary mode="auto" /></ScientificDesk>
-      </section>
+      <details className="mx-auto max-w-3xl px-4 py-4">
+        <summary className="cursor-pointer text-lg font-semibold text-[#0757b5]">Check your working with the solver</summary>
+        <div className="mt-4"><SolverShellBoundary mode="auto" /></div>
+      </details>
       <section className="reading-example mx-auto max-w-3xl px-4 py-8">
         <h2>What should you try before revealing a hint?</h2>
         <p>Write down the operation and one prediction. For a derivative, estimate the sign of the slope. For a definite integral, look for intervals where the curve is below zero. After submitting, compare the answer with that prediction. If they disagree, rewind to the first step that changes the sign.</p>

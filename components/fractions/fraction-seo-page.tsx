@@ -1,5 +1,4 @@
 import { FractionWorkedCheck } from "./fraction-worked-check";
-import { ScientificDesk } from "@/components/calculator/scientific-desk";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { FractionConverter } from "@/components/fractions/fraction-converter";
@@ -63,7 +62,7 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
           <nav aria-label="Breadcrumb" className="text-sm text-[#5f6f8d]"><Link href="/" className="hover:text-[#0967ed]">Home</Link><span className="mx-2">/</span><Link href={hub} className="hover:text-[#0967ed]">{hubName}</Link><span className="mx-2">/</span><span>{fraction}</span></nav>
           <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">{meta.h1}</h1>
           <div className="mt-6 border-l-4 border-[#0967ed] bg-[#f2f7fe] px-5 py-4 sm:px-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Direct answer</p><p className="mt-2 text-xl font-bold leading-8">{directAnswer}</p></div>
-          <div className="mt-8"><ScientificDesk pageTitle="Fraction converter"><FractionConverter initialNumerator={n} initialDenominator={d} /></ScientificDesk></div>
+          <div className="mt-8 w-full max-w-[820px]"><FractionConverter initialNumerator={n} initialDenominator={d} /></div>
         </div>
       </section>
 
