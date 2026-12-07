@@ -29,6 +29,7 @@ function naturalToExpression(input: string): string {
 
 function resolveOperation(input: string, requested: string): CalcKind {
   if (requested !== "auto") return requested as CalcKind;
+  if (/^\s*defint\(/i.test(input)) return "integral";
   if (/\b(?:sum|series|summation)\b|∑/i.test(input)) return "series";
   const detected = detectOperation(input);
   return (["derivative", "integral", "limit"] as string[]).includes(detected)
@@ -54,7 +55,7 @@ function buildMachineInput(input: string, operation: CalcKind): { machineInput: 
     return { machineInput: `derivative(${target},x)`, graphExpression: target };
   }
   if (operation === "integral") {
-    if (/^integrate\(/i.test(normalized)) return { machineInput: normalized, graphExpression: null };
+    if (/^(?:integrate|defint)\(/i.test(normalized)) return { machineInput: normalized, graphExpression: null };
     const target = stripOperationWords(normalized).replace(/^integrate\s*/i, "");
     const bounded = target.match(/^(.+?)\s+from\s+([^\s]+)\s+to\s+([^\s]+)$/i);
     if (bounded) return { machineInput: `definiteIntegral(${bounded[1]},x,${bounded[2]},${bounded[3]})`, graphExpression: bounded[1] };
@@ -81,6 +82,13 @@ function buildSteps(operation: CalcKind, input: string, answer: string, normaliz
       `Identify the function f(x) = x^${exponent}.`,
       "Apply the power rule: d/dx[x^n] = n*x^(n-1).",
       `Substitute n = ${exponent} and simplify to ${answer}.`
+    ];
+  }
+  if (operation === "integral" && /^(?:definiteIntegral|defint)\(/i.test(normalized)) {
+    return [
+      "Identify the integrand and the two bounds.",
+      "Check the integrand's domain over the interval. If an endpoint is improper, use a one-sided limit.",
+      `The definite integral is ${answer}.`
     ];
   }
   if (operation === "integral" && /^integrate\(sin\(x\),x\)$/.test(normalized)) {
@@ -140,7 +148,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     if (!result.ok) return NextResponse.json({ error: result.error ?? "Could not calculate this expression." }, { status: 422 });
 
     const graphable = graphExpression && /^(?:x(?:\^\d+)?|sin\(x\)|cos\(x\)|1\/x)$/i.test(graphExpression.replace(/\s+/g, ""));
-    const isIndefiniteIntegral = result.kind === "integral" && !/^definiteIntegral\(/i.test(machineInput);
+    const isIndefiniteIntegral = result.kind === "integral" && !/^(?:definiteIntegral|defint)\(/i.test(machineInput);
     const answer = isIndefiniteIntegral ? `${result.value} + C` : result.value;
     const latex = isIndefiniteIntegral ? `${result.latex ?? result.value} + C` : (result.latex ?? result.value);
     return NextResponse.json({

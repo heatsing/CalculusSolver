@@ -1,3 +1,4 @@
+import { boundedIntegralInput, definiteIntegralDomainError } from "@/lib/definite-integral-domain";
 import { normalizeInput, toMachineExpression } from "@/lib/math-parser";
 import type { SolverMachine, SolverResultResponse } from "@/lib/solver-schema";
 import type { VerificationStatus } from "@/types/solver";
@@ -616,11 +617,13 @@ export async function computeLocalAnswer(input: string, operation: string, varia
   }
 
   if (operation === "integral") {
-    const definite = text.match(/^(?:integrate|find the integral of|integral of|evaluate the definite integral)\s+(.+?)\s+from\s+([^\s]+)\s+to\s+([^\s]+)\s*$/i);
+    const definite = text.match(boundedIntegralInput);
     if (definite) {
       const expression = safeNormalize(definite[1]);
       const lower = safeNormalize(definite[2]);
       const upper = safeNormalize(definite[3]);
+      const domainError = definiteIntegralDomainError(expression, variable, lower, upper);
+      if (domainError) throw new Error(domainError);
       return nerdamer(`defint(${expression},${lower},${upper},${variable})`).toString();
     }
   }

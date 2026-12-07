@@ -11,6 +11,13 @@ async function solve(input: string, mode: "auto" | "calculus" | "algebra") {
 }
 
 describe("data-driven calculator API", () => {
+  it("rejects the known divergent definite integral before computing a finite result", async () => {
+    const response = await solve("Evaluate the definite integral 1/x^2 from -1 to 1", "calculus");
+    expect(response.status).toBe(422);
+    expect(response.body.error?.message).toMatch(/diverges/i);
+    expect(response.body.result).toBeUndefined();
+  });
+
   it.each([
     ["Factor x^2 - 5*x + 6", "algebra", /\(-2\+x\).*\(-3\+x\)/],
     ["Solve x^2 - 5*x + 6 = 0", "algebra", /2.*3|3.*2/],

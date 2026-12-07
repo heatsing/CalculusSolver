@@ -17,6 +17,7 @@ import { evaluate, format as mathjsFormat } from "mathjs";
 import type nerdamerType from "nerdamer";
 import { toMachineExpression, normalizeInput } from "./math-parser";
 import { assertMathInputComplexity } from "./math-security";
+import { definiteIntegralDomainError } from "./definite-integral-domain";
 
 let nerdamerModule: typeof nerdamerType | null = null;
 
@@ -185,11 +186,18 @@ export async function evaluateExpression(input: string): Promise<CalcResult> {
     }
   }
 
-  const definiteArg = extractCallArg(expr, "definiteIntegral");
+  const rawDefint = extractCallArg(expr, "defint");
+  const definiteArg = rawDefint ?? extractCallArg(expr, "definiteIntegral");
   if (definiteArg !== null) {
     try {
-      const [target, variable = "x", lower, upper] = splitTopLevelArgs(definiteArg);
-      if (!target || !lower || !upper) throw new Error("Definite integral requires an expression and two bounds");
+      const parts = splitTopLevelArgs(definiteArg);
+      const [target, variable, lower, upper] = rawDefint === null
+        ? parts : [parts[0], parts[3] ?? "x", parts[1], parts[2]];
+      if (parts.length > 4 || !target || !lower || !upper || !/^[a-zA-Z]$/.test(variable ?? "")) {
+        throw new Error("Definite integral requires an expression, a variable, and two bounds");
+      }
+      const domainError = definiteIntegralDomainError(target, variable, lower, upper);
+      if (domainError) return { ok: false, value: "", error: domainError };
       const nerdamer = await loadNerdamer();
       const result = nerdamer(`defint(${target},${lower},${upper},${variable})`);
       return { ok: true, kind: "integral", value: result.toString(), latex: safeToTeX(result) };

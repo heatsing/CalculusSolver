@@ -1,3 +1,4 @@
+import { boundedIntegralInput, definiteIntegralDomainError } from "@/lib/definite-integral-domain";
 import { NextResponse } from "next/server";
 import { buildDeepSeekMessages, buildRepairMessages, callDeepSeek, estimateDeepSeekCost } from "@/lib/deepseek";
 import { parseSolverAiResponse } from "@/lib/ai-response";
@@ -198,6 +199,15 @@ export async function POST(request: Request): Promise<NextResponse> {
     });
     if (!complexity.ok) {
       return createErrorResponse("INPUT_TOO_COMPLEX", complexity.message, requestId, 422);
+    }
+
+    if (detectedOperation === "integral") {
+      const bounded = normalizeInput(input).match(boundedIntegralInput);
+      if (bounded) {
+        const [, target, lower, upper] = bounded;
+        const error = definiteIntegralDomainError(target, detectPrimaryVariable(input), lower, upper);
+        if (error) return createErrorResponse("INTEGRAL_DOMAIN", error, requestId, 422);
+      }
     }
 
     const cacheKey = `${mode}:${input.trim()}`;
