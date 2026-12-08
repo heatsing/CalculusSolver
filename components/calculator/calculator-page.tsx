@@ -1,3 +1,4 @@
+import { FractionExampleLinks } from "@/components/fractions/fraction-example-links";
 import { calculatorChecks } from "@/data/calculator-checks";
 import ClientComp from "./ClientComp";
 import { StructuredData } from "@/components/seo/structured-data";
@@ -73,6 +74,8 @@ export function CalculatorPage({ title, description, path, mode, h1, subtitle, d
         </section>
         <CalculatorHowTo title={title} steps={howItWorks} />
         <CalculatorFeatures features={features} />
+        {path === "/fraction-calculator" && <FractionExampleLinks family="equivalent-fractions" />}
+        {path === "/percentage-calculator" && <FractionExampleLinks family="percent-decimal" />}
         {check && <section className="reading-example mx-auto max-w-3xl py-8"><h2>{check[0]}</h2><p>Try <code>{check[1]}</code> in the solver.</p><p>{check[2]}</p><p>{check[3]}</p></section>}
         {!qualityContent && <CalculatorExample latex={exampleLatex} />}
         {qualityContent && <CalculatorDeepLearningContent title={title} content={qualityContent} />}

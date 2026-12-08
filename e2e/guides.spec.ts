@@ -82,7 +82,7 @@ test.describe("Learning guides", () => {
     }));
     expect(types).toContain("CollectionPage");
 
-    const sitemap = await page.request.get("/sitemap.xml");
+    const sitemap = await page.request.get("/sitemap-learning.xml");
     const xml = await sitemap.text();
     for (const guide of guides) expect(xml).toContain(`/guides/${guide.slug}`);
   });

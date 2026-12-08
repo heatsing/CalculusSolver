@@ -10,7 +10,22 @@ if (!fs.existsSync(sitemapPath)) {
 }
 
 const sitemapXml = fs.readFileSync(sitemapPath, "utf8");
-const urls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+const locations = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+const maps = locations(sitemapXml).map((url) => new URL(url));
+if (!sitemapXml.includes("<sitemapindex") || maps.length !== 4 || new Set(maps.map((map) => map.pathname)).size !== 4) {
+  throw new Error("Expected four distinct child sitemaps.");
+}
+const urls = maps.flatMap((map) => {
+  if (map.origin !== maps[0].origin || !/^\/sitemap-(tools|learning|equivalents|percentages)\.xml$/.test(map.pathname)) {
+    throw new Error(`Unexpected sitemap reference ${map.href}`);
+  }
+  const body = fs.readFileSync(path.join(appDir, map.pathname.slice(1) + ".body"), "utf8");
+  const entries = locations(body);
+  if (!body.includes("<urlset") || !entries.length || entries.some((url) => new URL(url).origin !== map.origin)) {
+    throw new Error(`Invalid child sitemap ${map.pathname}`);
+  }
+  return entries;
+});
 const fractionCandidates = JSON.parse(fs.readFileSync(path.resolve("data/fraction-page-candidates.json"), "utf8"));
 const indexableFractionCount = fractionCandidates.filter((candidate) => candidate.priority !== "C").length;
 if (!urls.length || new Set(urls).size !== urls.length) throw new Error("Sitemap is empty or contains duplicate URLs.");
@@ -159,7 +174,19 @@ for (const filePath of htmlFiles) {
     const target = match[1].split(/[?#]/)[0].replace(/\/$/, "") || "/";
     if (target.startsWith("/api/") || target.startsWith("/_next/")) continue;
     if (sitemapRoutes.has(target)) targets.add(target);
+    if (route === "/calcsolver" && /(?:-fraction$|-as-a-percent-and-decimal$)/.test(target) && !sitemapRoutes.has(target)) {
+      failures.push(`CalcSolver recommends an excluded fraction page: ${target}`);
+    }
     if (!generatedRoutes.has(target)) failures.push(`${route}: broken internal link to ${target}`);
+  }
+}
+
+for (const value of ["1-6", "5-4", "9-10"]) {
+  for (const source of ["/calcsolver", "/fraction-calculator", "/equivalent-fractions"]) {
+    if (!links.get(source)?.has(`/what-is-equivalent-to-${value}-fraction`)) failures.push(`${source}: missing equivalent example ${value}`);
+  }
+  for (const source of ["/calcsolver", "/percentage-calculator", "/percent-and-decimal"]) {
+    if (!links.get(source)?.has(`/${value}-as-a-percent-and-decimal`)) failures.push(`${source}: missing percentage example ${value}`);
   }
 }
 

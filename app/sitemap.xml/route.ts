@@ -1,14 +1,10 @@
-import { getServerSideSitemap } from "next-sitemap";
-import sitemap from "@/lib/sitemap";
+import { getServerSideSitemapIndex } from "next-sitemap";
+import { siteUrl } from "@/lib/seo";
+import { sitemapGroups } from "@/lib/sitemap";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const entries = sitemap().map(({ url, lastModified, changeFrequency, priority }) => ({
-    loc: url,
-    lastmod: lastModified ? new Date(lastModified).toISOString() : undefined,
-    changefreq: changeFrequency,
-    priority
-  }));
-  return getServerSideSitemap(entries, { "Content-Type": "application/xml; charset=utf-8" });
+  const maps = Object.keys(sitemapGroups()).map((group) => `${siteUrl}/sitemap-${group}.xml`);
+  return getServerSideSitemapIndex(maps, { "Content-Type": "application/xml; charset=utf-8" });
 }

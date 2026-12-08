@@ -130,7 +130,18 @@ test.describe("SEO crawler", () => {
     const response = await page.request.get("/sitemap.xml");
     expect(response.status()).toBe(200);
     const xml = await response.text();
-    const locations = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((match) => match[1]);
+    expect(xml).toContain("<sitemapindex");
+    const extract = (body: string) => Array.from(body.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]);
+    const maps = extract(xml);
+    expect(maps).toHaveLength(4);
+    const locations: string[] = [];
+    for (const map of maps) {
+      const child = await page.request.get(new URL(map).pathname);
+      expect(child.status()).toBe(200);
+      const body = await child.text();
+      expect(body).toContain("<urlset");
+      locations.push(...extract(body));
+    }
 
     expect(locations.length).toBeGreaterThan(0);
     expect(new Set(locations).size, "Duplicate URLs in sitemap").toBe(locations.length);

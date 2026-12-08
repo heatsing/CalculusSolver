@@ -3,15 +3,18 @@ import { siteUrl } from "@/lib/seo";
 import { calculatorPages } from "@/data/calculator-pages";
 import { guides } from "@/data/guides";
 import { exampleDetails } from "@/data/example-details";
-import { equivalentFractionSlug, indexableFractionCandidates, percentDecimalSlug } from "@/data/fraction-pages";
+import { fractionExamplesRevision } from "@/data/fraction-examples";
+import { equivalentFractionSlug, fractionRevision, indexableFractionCandidates, percentDecimalSlug } from "@/data/fraction-pages";
 
 const mathContentRevision = "2026-12-08";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const revisedPages = new Set(["/calcsolver", "/percent-and-decimal", "/equivalent-fractions"]);
+
+export function sitemapGroups() {
   const coreRoutes = ["/", "/calcsolver", "/calculus-calculator", "/daily-challenge", "/examples", "/calculators", "/guides", "/about", "/percent-and-decimal", "/equivalent-fractions"];
   const coreEntries: MetadataRoute.Sitemap = coreRoutes.map((route) => ({
     url: `${siteUrl}${route}`,
-    lastModified: route === "/daily-challenge" ? undefined : new Date(route === "/about" || route === "/guides" ? "2026-12-06" : mathContentRevision),
+    lastModified: route === "/daily-challenge" ? undefined : new Date(revisedPages.has(route) ? fractionExamplesRevision : route === "/about" || route === "/guides" ? "2026-12-06" : mathContentRevision),
     changeFrequency: route === "/daily-challenge" ? "daily" : "weekly",
     priority: route === "/" ? 1 : route === "/daily-challenge" ? 0.9 : 0.8
   }));
@@ -37,20 +40,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // The inventory is frozen upstream; only its A/B quality tier is submitted for indexing.
-  const fractionEntries: MetadataRoute.Sitemap = indexableFractionCandidates.flatMap((candidate) => [
-    {
-      url: `${siteUrl}/${percentDecimalSlug(candidate)}`,
-      lastModified: new Date(mathContentRevision),
-      changeFrequency: "monthly" as const,
+  function fractionEntries(equivalent: boolean): MetadataRoute.Sitemap {
+    const slug = equivalent ? equivalentFractionSlug : percentDecimalSlug;
+    return indexableFractionCandidates.map((candidate) => ({
+      url: `${siteUrl}/${slug(candidate)}`,
+      lastModified: new Date(fractionRevision(equivalent ? "equivalent-fractions" : "percent-decimal", candidate)),
+      changeFrequency: "monthly",
       priority: candidate.priority === "A" ? 0.75 : 0.65
-    },
-    {
-      url: `${siteUrl}/${equivalentFractionSlug(candidate)}`,
-      lastModified: new Date(mathContentRevision),
-      changeFrequency: "monthly" as const,
-      priority: candidate.priority === "A" ? 0.75 : 0.65
-    }
-  ]);
+    }));
+  }
 
-  return [...coreEntries, ...calculatorEntries, ...guideEntries, ...exampleEntries, ...fractionEntries];
+  return {
+    tools: [...coreEntries, ...calculatorEntries],
+    learning: [...guideEntries, ...exampleEntries],
+    equivalents: fractionEntries(true),
+    percentages: fractionEntries(false)
+  };
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return Object.values(sitemapGroups()).flat();
 }

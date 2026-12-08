@@ -1,3 +1,4 @@
+import { fractionExamples } from "@/data/fraction-examples";
 import { fractionLessons } from "@/data/fraction-lessons";
 import { FractionStrips } from "./fraction-strips";
 import { FractionWorkedCheck } from "./fraction-worked-check";
@@ -10,6 +11,7 @@ import { StructuredData } from "@/components/seo/structured-data";
 import {
   equivalentFractionSlug,
   fractionPageMetadata,
+  fractionRevision,
   percentDecimalSlug,
   relatedFractionCandidates,
   type FractionCandidate,
@@ -41,6 +43,7 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
 
   const meta = fractionPageMetadata(family, candidate);
   const isEquivalent = family === "equivalent-fractions";
+  const example = fractionExamples[family][fraction];
   const lesson = fractionLessons[fraction]?.[isEquivalent ? "equivalent" : "percent"];
   const profile = lesson
     ? { title: lesson[0], use: lesson[1], tip: lesson[2] }
@@ -52,12 +55,13 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
   const directAnswer = isEquivalent
     ? `${equivalents[0].numerator}/${equivalents[0].denominator}, ${equivalents[1].numerator}/${equivalents[1].denominator}, and ${equivalents[2].numerator}/${equivalents[2].denominator} are equivalent to ${fraction}.`
     : `${fraction} is ${decimalDisplay} as a decimal and ${percentDisplay} as a percentage.`;
-  const faq = buildFaq(family, candidate, decimalDisplay, percentDisplay, simplifiedText, equivalents[0]);
+  const standardFaq = buildFaq(family, candidate, decimalDisplay, percentDisplay, simplifiedText, equivalents[0]);
+  const faq = example ? [...standardFaq.slice(0, 3), ...example.questions] : standardFaq;
   const related = relatedFractionCandidates(candidate);
 
   return <div className="min-h-screen bg-[#f8fbff] text-[#071f4a]">
     <StructuredData data={[
-      webPageStructuredData({ name: meta.h1, description: meta.description, path: meta.path, updatedAt: "2026-12-08" }),
+      webPageStructuredData({ name: meta.h1, description: meta.description, path: meta.path, updatedAt: fractionRevision(family, candidate) }),
       breadcrumbStructuredData([{ name: "Home", path: "/" }, { name: hubName, path: hub }, { name: fraction, path: meta.path }]),
       faqPageStructuredData(faq)
     ]} />
@@ -88,7 +92,19 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
         )}
       </section>
 
-      <FractionWorkedCheck n={n} d={d} equivalent={isEquivalent} />
+      {example ? (
+        <section className="reading-example mx-auto max-w-[820px] px-4 pb-12 sm:px-6 lg:px-8">
+          <h2>{example.heading}</h2>
+          <p>{example.setup}</p>
+          <ol className="list-decimal space-y-3 pl-5">
+            {example.steps.map((step) => <li key={step}>{step}</li>)}
+          </ol>
+          <p className="border-l-2 border-[#a9c7f2] pl-4">{example.check}</p>
+          <Link href={isEquivalent ? "/fraction-calculator" : "/percentage-calculator"}>
+            {isEquivalent ? "Check another pair of fractions" : "Try a different percentage"}
+          </Link>
+        </section>
+      ) : <FractionWorkedCheck n={n} d={d} equivalent={isEquivalent} />}
 
       {isEquivalent ? (
         <section className="border-y border-[#dfe9f6] bg-white">
@@ -99,6 +115,10 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
             <div className="mt-7 overflow-x-auto border-y border-[#d9e5f4]"><table className="w-full min-w-[620px] text-left"><thead className="bg-[#f2f7fe]"><tr><th className="px-5 py-3">Multiplier</th><th className="px-5 py-3">Calculation</th><th className="px-5 py-3">Equivalent fraction</th><th className="px-5 py-3">Cross-product check</th></tr></thead><tbody className="divide-y divide-[#d9e5f4]">{equivalents.map((item, index) => <tr key={item.denominator}><td className="px-5 py-3">× {index + 2}</td><td className="px-5 py-3">({n} × {index + 2}) / ({d} × {index + 2})</td><td className="px-5 py-3 font-bold text-[#0967ed]">{item.numerator}/{item.denominator}</td><td className="px-5 py-3">{n} × {item.denominator} = {d} × {item.numerator}</td></tr>)}</tbody></table></div>
           </div>
         </section>
+      ) : example ? (
+        <div className="mx-auto max-w-[820px] px-4 pb-10 sm:px-6 lg:px-8">
+          <Link href={crossLink} className="font-bold text-[#0967ed]">{crossLabel}</Link>
+        </div>
       ) : (
         <section className="border-y border-[#dfe9f6] bg-white">
           <div className="mx-auto grid max-w-[820px] gap-10 px-4 py-12 sm:px-6 lg:gap-16 lg:px-8">
@@ -117,13 +137,13 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
         </section>
       )}
 
-      <section className="mx-auto grid max-w-[820px] gap-10 px-4 py-12 sm:px-6 lg:gap-16 lg:px-8">
+      {!example && <section className="mx-auto grid max-w-[820px] gap-10 px-4 py-12 sm:px-6 lg:gap-16 lg:px-8">
         <article>
           <h2 className="text-2xl font-bold">{profile.title}</h2>
           <p className="mt-4 leading-7 text-[#405577]">{profile.use}</p>
           <p className="mt-4 border-l-2 border-[#a9c7f2] pl-4 leading-7 text-[#405577]">{profile.tip}</p>
         </article>
-      </section>
+      </section>}
 
       <section className="border-y border-[#dfe9f6] bg-white"><div className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Related Fraction Guides</h2><div className="mt-6 grid border-y border-[#d9e5f4]">{related.map((item) => { const href = isEquivalent ? `/${equivalentFractionSlug(item)}` : `/${percentDecimalSlug(item)}`; return <Link key={href} href={href} className="flex items-center justify-between border-b border-[#d9e5f4] px-4 py-4 font-semibold hover:bg-[#f8fbff] hover:text-[#0967ed]">{item.numerator}/{item.denominator} {isEquivalent ?"equivalents" :"as percent"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>; })}</div></div></section>
 

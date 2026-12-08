@@ -1,3 +1,4 @@
+import { fractionExamplesRevision } from "@/data/fraction-examples";
 import { coreCalculatorPages } from "@/data/core-calculator-pages";
 import { specializedCalculatorPages } from "@/data/specialized-calculator-pages";
 import type { CalculatorDefinitionSource } from "@/data/calculator-page-types";
@@ -181,7 +182,7 @@ export const calculatorPages: readonly CalculatorDefinition[] = Object.entries(s
       slug,
       type: "calculator" as const,
       category,
-      updatedAt: "2026-12-08",
+      updatedAt: slug === "fraction-calculator" || slug === "percentage-calculator" ? fractionExamplesRevision : "2026-12-08",
       seoScore,
       seoGrade,
       indexable,

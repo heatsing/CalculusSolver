@@ -1,3 +1,4 @@
+import { fractionExamples, fractionExamplesRevision } from "@/data/fraction-examples";
 import rawCandidates from "@/data/fraction-page-candidates.json";
 import generationConfig from "@/data/fraction-page-generation.json";
 import publishedFractionKeys from "@/data/fraction-published-keys.json";
@@ -78,6 +79,11 @@ export function relatedFractionCandidates(candidate: FractionCandidate, count = 
     .slice(0, count);
 }
 
+export function fractionRevision(family: FractionFamily, candidate: FractionCandidate): string {
+  return fractionExamples[family][`${candidate.numerator}/${candidate.denominator}`]
+    ? fractionExamplesRevision : "2026-12-08";
+}
+
 export function fractionPageMetadata(family: FractionFamily, candidate: FractionCandidate) {
   const { numerator: n, denominator: d } = candidate;
   const fraction = `${n}/${d}`;
@@ -85,12 +91,13 @@ export function fractionPageMetadata(family: FractionFamily, candidate: Fraction
   const decimal = formatFractionDecimal(n, d);
   const percent = formatPercent(fractionToPercent(n, d));
   const repeating = decimal.includes("…");
+  const example = fractionExamples[family][fraction];
   if (family === "percent-decimal") {
     return {
       title: `${fraction} as a Percent and Decimal | Calculus Solver`,
-      description: repeating
+      description: example?.description ?? (repeating
         ? `${fraction} is ${decimal} as a decimal, or about ${percent}. Follow the remainders to see which digits repeat and how to round the percentage.`
-        : `${fraction} equals ${decimal}, or exactly ${percent}. Follow ${n} divided by ${d} and check the conversion on a scale of 100.`,
+        : `${fraction} equals ${decimal}, or exactly ${percent}. Follow ${n} divided by ${d} and check the conversion on a scale of 100.`),
       path: `/${percentDecimalSlug(candidate)}`,
       h1: `${fraction} as a Percent and Decimal`
     };
@@ -99,9 +106,9 @@ export function fractionPageMetadata(family: FractionFamily, candidate: Fraction
   const reduced = `${simplified.numerator}/${simplified.denominator}`;
   return {
     title: `What Is Equivalent to ${fraction}? Equivalent Fractions`,
-    description: fraction === reduced
+    description: example?.description ?? (fraction === reduced
       ? `${first} and ${n * 3}/${d * 3} both equal ${fraction}. Find a matching denominator, check it by cross-multiplication, and locate the value on a strip.`
-      : `${fraction} reduces to ${reduced} and can also be written ${first}. See which denominators work and check each equivalent fraction.`,
+      : `${fraction} reduces to ${reduced} and can also be written ${first}. See which denominators work and check each equivalent fraction.`),
     path: `/${equivalentFractionSlug(candidate)}`,
     h1: `What Is Equivalent to ${fraction}?`
   };

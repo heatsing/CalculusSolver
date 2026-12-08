@@ -1,3 +1,4 @@
+import { FractionExampleLinks } from "./fraction-example-links";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FractionConverter } from "@/components/fractions/fraction-converter";
@@ -31,7 +32,7 @@ export function FractionHubPage({ family }: { family: FractionFamily }): React.J
     ? "Find equivalent fractions, simplify ratios, and verify equal values with multiplication and cross-products."
     : "Convert fractions to decimals and percentages with direct answers and step-by-step division examples.";
   const faqs = equivalent ? equivalentFaqs : conversionFaqs;
-  const commonFractions = new Set(["1/2", "1/3", "2/3", "1/4", "3/4", "1/5", "2/5", "3/5", "4/5", "1/8", "3/8", "5/8"]);
+  const commonFractions = new Set(["1/2", "1/3", "2/3", "1/4", "1/5", "3/5", "4/5", "1/8", "3/8", "5/8"]);
   const popular = indexableFractionCandidates.filter((item) => commonFractions.has(`${item.numerator}/${item.denominator}`));
   const grouped = new Map<number, typeof indexableFractionCandidates>();
   for (const item of indexableFractionCandidates) grouped.set(item.denominator, [...(grouped.get(item.denominator) ?? []), item]);
@@ -73,6 +74,7 @@ export function FractionHubPage({ family }: { family: FractionFamily }): React.J
           <><h2>When should you round a percentage?</h2><p>Three eighths gives exactly 0.375, or 37.5%. One sixth gives 0.1666… and a percentage of 16⅔%. If a question asks for one decimal place, write 16.7%. For the next calculation, keep 1/6: a sixth of 60 is exactly 10, while 16.7% of 60 is 10.02.</p><p>Compare the long division for <Link href="/3-8-as-a-percent-and-decimal">3/8</Link> and <Link href="/1-6-as-a-percent-and-decimal">1/6</Link>.</p></>
         )}
       </section>
+      <FractionExampleLinks family={family} />
       <section className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Common {title} Guides</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-[#637392]">These benchmark fractions appear often in percentages, measurement, probability, and classroom work.</p><div className="mt-6 grid border-t border-[#d7e2f0]">{popular.map((item) => <Link key={hrefFor(item)} href={hrefFor(item)} className={`flex items-center justify-between border-b border-[#d7e2f0] py-4 font-semibold hover:text-[#0967ed]`}><span>{equivalent ? `Equivalent to ${item.numerator}/${item.denominator}` : `${item.numerator}/${item.denominator} as a percent`}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>)}</div></section>
       <section className="border-y border-[#dfe9f6] bg-white">
         <div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8">

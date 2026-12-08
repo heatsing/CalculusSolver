@@ -11,7 +11,7 @@ import {
 } from "@/lib/seo";
 import {
   equivalentFractionSlug,
-  fractionCandidates,
+  indexableFractionCandidates,
   percentDecimalSlug,
 } from "@/data/fraction-pages";
 
@@ -44,61 +44,32 @@ const groups = [
       ["Practice algebra", "/algebra-solver"],
     ],
   },
-  ...[
-    [
-      "Percents and decimals",
-      [
-        "1/4",
-        "7/10",
-        "6/7",
-        "5/6",
-        "1/3",
-        "1/2",
-        "7/8",
-        "5/8",
-        "3/5",
-        "1/5",
-        "3/4",
-        "1/8",
-      ],
+  {
+    title: "Percents and decimals",
+    links: [
+      ["Convert a fraction to a percent", "/percent-and-decimal"],
+      ...fractionLinks(["1/6", "5/4", "9/10", "1/4", "7/10", "5/6", "1/3", "1/2", "7/8", "5/8", "3/5", "1/5", "1/8"], false),
     ],
-    [
-      "Equivalent fractions",
-      [
-        "13/17",
-        "11/17",
-        "11/13",
-        "8/9",
-        "4/7",
-        "1/7",
-        "7/9",
-        "2/9",
-        "3/4",
-        "5/7",
-        "2/3",
-        "1/3",
-      ],
+  },
+  {
+    title: "Equivalent fractions",
+    links: [
+      ["Find an equivalent fraction", "/equivalent-fractions"],
+      ...fractionLinks(["1/6", "5/4", "9/10", "1/7", "2/3", "1/3", "1/2", "3/8", "4/5", "6/8", "5/6"], true),
     ],
-  ].map(([title, items], i) => ({
-    title: String(title),
-    links: (items as string[]).flatMap((value) => {
-      const item = fractionCandidates.find(
-        (f) => f.numerator + "/" + f.denominator === value,
-      );
-      return item
-        ? [
-            [
-              i
-                ? "Fractions equivalent to " + value
-                : value + " as a percent and decimal",
-              "/" +
-                (i ? equivalentFractionSlug(item) : percentDecimalSlug(item)),
-            ],
-          ]
-        : [];
-    }),
-  })),
+  },
 ];
+
+function fractionLinks(values: string[], equivalent: boolean) {
+  const slug = equivalent ? equivalentFractionSlug : percentDecimalSlug;
+  return values.flatMap((value) => {
+    const item = indexableFractionCandidates.find((f) => `${f.numerator}/${f.denominator}` === value);
+    if (!item) return [];
+    const label = equivalent ? `Fractions equivalent to ${value}` : `${value} as a percent and decimal`;
+    return [[label, `/${slug(item)}`]];
+  });
+}
+
 export default function CalcSolverPage() {
   return (
     <>
