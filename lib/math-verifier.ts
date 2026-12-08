@@ -723,7 +723,10 @@ export async function computeLocalAnswer(input: string, operation: string, varia
     case "graph":
       return normalized;
     case "simplify":
-      return nerdamer(normalized).toString();
+      // Parsing alone leaves common polynomial factors in the quotient.
+      return /^(?:simplify|reduce)\b/i.test(text)
+        ? nerdamer(`simplify(${normalized})`).toString()
+        : nerdamer(normalized).toString();
     default:
       return nerdamer(normalized).expand().toString();
   }

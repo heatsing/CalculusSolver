@@ -11,6 +11,12 @@ async function solve(input: string, mode: "auto" | "calculus" | "algebra") {
 }
 
 describe("data-driven calculator API", () => {
+  it("cancels polynomial factors without losing the original domain", async () => {
+    const { body } = await solve("Simplify (x^2 - 1)/(x - 1)", "algebra");
+    expect(body.result?.answer).toMatch(/^(?:1\+x|x\+1)$/);
+    expect(body.result?.steps[0]).toMatchObject({ explanation: expect.stringContaining("x ≠ 1") });
+  });
+
   it.each([
     ["Factor x^2 - 5*x + 6", "algebra", /\(-2\+x\).*\(-3\+x\)/],
     ["Solve x^2 - 5*x + 6 = 0", "algebra", /2.*3|3.*2/],

@@ -16,7 +16,7 @@ const expectedByProfile: Record<string, RegExp> = {
   gradient: /^\[2\*x, 2\*y\]$/,
   graph: /x\^2-4\*x\+3/,
   factoring: /\(-?2\+x\).*\(-?3\+x\)|\(-?3\+x\).*\(-?2\+x\)/,
-  simplify: /1\+x|x\+1/,
+  simplify: /^(?:1\+x|x\+1)$/,
   equation: /6/,
   quadratic: /2.*3|3.*2/,
   inequality: /\[2, 3\]/,

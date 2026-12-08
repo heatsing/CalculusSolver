@@ -106,6 +106,11 @@ async function createLocalFallback(input: string, mode: string): Promise<SolverR
     if (limitMatch) sourceExpression = limitMatch[1];
   }
   const machineSource = toMachineExpression(sourceExpression);
+  const simplifyingFraction = operation === "simplify" && !specialist && sourceExpression.includes("/");
+  const linearDenominator = simplifyingFraction && sourceExpression.match(/\/\s*\(\s*([a-z])\s*([+-])\s*(\d+(?:\.\d+)?)\s*\)\s*$/i);
+  const restriction = linearDenominator
+    ? `The original denominator must stay nonzero, so ${linearDenominator[1]} ≠ ${linearDenominator[2] === "+" ? "-" : ""}${linearDenominator[3]} even after cancellation.`
+    : "Keep any value that makes an original denominator zero out of the domain.";
   const equationParts = operation === "solve_equation" ? machineSource.split("=") : [];
   const systemAssignments = operation === "solve_system"
     ? localAnswer.split(",").map((assignment) => assignment.trim()).filter(Boolean)
@@ -125,16 +130,18 @@ async function createLocalFallback(input: string, mode: string): Promise<SolverR
     steps: [
       {
         number: 1,
-        title: "Interpret the problem",
-        explanation: `The input was interpreted as a ${specialistLabel} problem.`,
-        rule: "Operation detection",
+        title: simplifyingFraction ? "Check the original denominator" : "Interpret the problem",
+        explanation: simplifyingFraction ? restriction : `The input was interpreted as a ${specialistLabel} problem.`,
+        rule: simplifyingFraction ? "Domain of a quotient" : "Operation detection",
         latexBefore: undefined,
         latexAfter: undefined
       },
       {
         number: 2,
-        title: "Compute locally",
-        explanation: `Using local symbolic computation, the result is ${localAnswer}.`,
+        title: simplifyingFraction ? "Look for common factors" : "Compute locally",
+        explanation: simplifyingFraction
+          ? `Factor the numerator and denominator. Only matching factors can cancel. On the original domain the expression equals ${localAnswer}.`
+          : `Using local symbolic computation, the result is ${localAnswer}.`,
         rule: specialist ? "Dedicated local math engine" : "Nerdamer / math.js",
         latexBefore: undefined,
         latexAfter: undefined
@@ -148,7 +155,7 @@ async function createLocalFallback(input: string, mode: string): Promise<SolverR
     },
     graph: {
       available: operation === "graph" || (operation === "simplify" && !specialist),
-      expression: operation === "graph" || (operation === "simplify" && !specialist) ? localAnswer : null,
+      expression: simplifyingFraction ? machineSource : operation === "graph" || (operation === "simplify" && !specialist) ? localAnswer : null,
       variable: operation === "solve_system" ? systemVariables.join(",") : variable,
       domain: [-10, 10]
     },
