@@ -1,14 +1,21 @@
 import Link from "next/link";
 import { DailyChallengeGame } from "@/components/daily-challenge/daily-challenge-game";
 import { EditorialFooter, EditorialHeader } from "@/components/marketing/solver-landing-page";
-import { SolverShellBoundary } from "@/components/solver/solver-shell-boundary";
+import { SolverShell } from "@/components/solver/solver-shell";
 import { StructuredData } from "@/components/seo/structured-data";
 import { getDailyChallenge, getDayNumber, getTodayKey } from "@/lib/daily-challenge";
 import { breadcrumbStructuredData, createMetadata, dailyChallengeStructuredData, faqPageStructuredData, webPageStructuredData } from "@/lib/seo";
 
 export const revalidate = 3600;
 
-export const metadata = createMetadata({ title: "Daily Calculus Challenge", description: "Solve a new calculus or algebra challenge every day with progressive hints, scoring, and a locally saved streak.", path: "/daily-challenge", keywords: ["daily math challenge", "calculus challenge", "math puzzle", "daily math problem", "math streak"] });
+export function generateMetadata() {
+  return createMetadata({
+    title: "Daily Calculus Challenge",
+    description: "Solve a new calculus or algebra challenge every day with progressive hints, scoring, and a locally saved streak.",
+    path: "/daily-challenge",
+    keywords: ["daily math challenge", "calculus challenge", "math puzzle", "daily math problem", "math streak"]
+  });
+}
 const faqs = [
   { question: "What is the Daily Math Challenge?", answer: "Every day brings a new derivative, integral, limit, or algebra problem with progressive hints." },
   { question: "When does the challenge reset?", answer: "The challenge resets at midnight UTC and the page shows the time remaining." },
@@ -35,9 +42,23 @@ export default function DailyChallengePage(): React.JSX.Element {
       <section className="mx-auto max-w-3xl px-4 py-5"><DailyChallengeGame initial={{ challenge, dateKey, dayNumber }} /></section>
       <details className="mx-auto max-w-3xl px-4 py-4">
         <summary className="cursor-pointer text-lg font-semibold text-[#0757b5]">Check your working with the solver</summary>
-        <div className="mt-4"><SolverShellBoundary mode="auto" /></div>
+        <div className="mt-4"><SolverShell mode="auto" /></div>
       </details>
       <section className="reading-example mx-auto max-w-3xl px-4 py-8">
+        <h2>What is the Daily Calculus Challenge?</h2>
+        <p>It is a daily practice problem with a score, optional hints and a worked explanation. A new question appears each day at midnight UTC.</p>
+        <h2>How to use the challenge</h2>
+        <ol className="list-decimal space-y-2 pl-6">
+          <li>Read the problem and write down the rule you think applies.</li>
+          <li>Enter your answer and check it. Open one hint if you get stuck.</li>
+          <li>Compare your working with the explanation. Find the first step where the two paths differ.</li>
+        </ol>
+        <h2>Key Features</h2>
+        <ul className="list-disc pl-6">
+          <li>Reveal hints one at a time.</li>
+          <li>Check a difficult step in the expandable solver.</li>
+          <li>Track consecutive days of practice in this browser.</li>
+        </ul>
         <h2>What should you try before revealing a hint?</h2>
         <p>Write down the operation and one prediction. For a derivative, estimate the sign of the slope. For a definite integral, look for intervals where the curve is below zero. After submitting, compare the answer with that prediction. If they disagree, rewind to the first step that changes the sign.</p>
         <h2>A practice integral that takes two passes</h2>
@@ -54,5 +75,9 @@ export default function DailyChallengePage(): React.JSX.Element {
         <ul>{tools.map(([title, href]) => <li key={href}><Link href={href}>{title}</Link></li>)}</ul>
       </section>
       <section className="mx-auto max-w-[1080px] px-4 py-10"><h2 className="text-center font-serif text-3xl">Frequently Asked Questions</h2><div className="mt-6 divide-y divide-[#d9e4f3] rounded-xl border border-[#d9e4f3] bg-white">{faqs.map((faq) => <details key={faq.question} className="px-5 py-4"><summary className="cursor-pointer list-none text-sm font-semibold after:float-right after:content-['›']">{faq.question}</summary><p className="mt-3 text-sm leading-6 text-[#5f6f8d]">{faq.answer}</p></details>)}</div></section>
+      <section className="reading-example mx-auto max-w-3xl px-4 pb-10">
+        <h2>What to remember</h2>
+        <p>Before leaving, try the problem once more with the explanation closed. If you can explain why the first step works, you can use the same idea on a new question.</p>
+      </section>
     </main><EditorialFooter /></div>;
 }

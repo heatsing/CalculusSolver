@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Calculator } from "lucide-react";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { MathDisplay } from "@/components/math/math-display";
+import { StaticMath } from "@/components/math/static-math";
 import { StructuredData } from "@/components/seo/structured-data";
 import { getGuide, guides, type GuideFigure } from "@/data/guides";
 import { exampleDetails } from "@/data/example-details";
@@ -18,7 +18,7 @@ function LessonFigure({ figure }: { figure: GuideFigure }): React.JSX.Element {
   return (
     <figure className="mt-5">
       <Image src={figure.src} width={1105} height={586} alt={figure.alt}
-        className="h-auto w-full rounded-lg" unoptimized />
+        sizes="(max-width: 820px) 92vw, 760px" loading="lazy" className="h-auto w-full rounded-lg" />
       <figcaption className="mt-2 text-sm leading-6 text-[#435a74]">{figure.caption}</figcaption>
     </figure>
   );
@@ -96,7 +96,7 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
                 <section key={section.heading} id={section.anchor} className="scroll-mt-24">
                   <h2 className="mt-2 text-2xl font-bold">{section.heading}</h2>
                   <div className="mt-3 space-y-3 text-base leading-7 text-[#374e66]">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-                  {section.formula && <div className="mt-3 overflow-x-auto border-l-2 border-[#adc4d5] bg-[#f8fbff] px-3 py-1 text-lg"><MathDisplay latex={section.formula} display="block" showCopy={false} /></div>}
+                  {section.formula && <div className="mt-3 overflow-x-auto border-l-2 border-[#adc4d5] bg-[#f8fbff] px-3 py-1 text-lg"><StaticMath latex={section.formula} display="block" /></div>}
                   {section.table && (
                     <div className="mt-4 overflow-x-auto">
                       <table className="w-full border-collapse text-left text-sm leading-6">
@@ -123,7 +123,7 @@ export default async function GuidePage({ params }: GuidePageProps): Promise<Rea
                 <ol className="mt-5 list-decimal space-y-3 pl-6 text-base leading-7 text-[#364d68] marker:font-semibold">
                   {guide.example.steps.map((step) => <li key={step} className="pl-1">{step}</li>)}
                 </ol>
-                <div className="mt-6 overflow-x-auto rounded-xl bg-[#edf6ff] p-5 text-lg"><p className="mb-2 text-sm font-bold text-[#203b67]">Answer</p><MathDisplay latex={guide.example.answer} display="block" showCopy={false} /></div>
+                <div className="mt-6 overflow-x-auto rounded-xl bg-[#edf6ff] p-5 text-lg"><p className="mb-2 text-sm font-bold text-[#203b67]">Answer</p><StaticMath latex={guide.example.answer} display="block" /></div>
                 {guide.example.figure && <LessonFigure figure={guide.example.figure} />}
                 <h3 className="mt-5 text-lg font-bold">Check the answer</h3>
                 <p className="mt-1 leading-7 text-[#364d68]">{guide.example.check}</p>

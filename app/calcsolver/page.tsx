@@ -7,6 +7,7 @@ import {
   breadcrumbStructuredData,
   calculatorApplicationStructuredData,
   createMetadata,
+  faqPageStructuredData,
 } from "@/lib/seo";
 import {
   equivalentFractionSlug,
@@ -16,11 +17,21 @@ import {
 
 const description =
   "Use CalcSolver for everyday arithmetic, run a worksheet of math expressions, or switch to a scientific calculator with 2D graphs, 3D surfaces and integrals.";
-export const metadata = createMetadata({
-  title: "CalcSolver Online Calculator with Code Mode and Scientific Keypad",
-  description,
-  path: "/calcsolver",
-});
+export function generateMetadata() {
+  return createMetadata({
+    title: "CalcSolver Online Calculator with Code Mode and Scientific Keypad",
+    description,
+    path: "/calcsolver",
+  });
+}
+const faqs = [
+  { question: "How do I use the result of one line in the next calculation?", answer: "In Code Mode, enter 12 * 8 on the first line and Ans / 3 on the second. Run both lines to get 96 and then 32." },
+  { question: "How can I reuse a number in several scientific formulas?", answer: "Open Variables, type 2 + 3 beside t and press Enter. The saved value is 5. Use the + button in that row to insert t, or type 2t + 1 to get 11." },
+  { question: "Why does cos(60) give a different result from 0.5?", answer: "Choose DEG before entering cos(60). For the same angle in RAD, use cos(pi/3). Both evaluate to one half." },
+  { question: "Can I calculate a discount and a final price together?", answer: "In Code Mode, enter A = 80, then A * 0.15, then A - Ans on separate lines. The last two results are the discount of 12 and the final price of 68." },
+  { question: "Can I keep using CalcSolver when my connection drops?", answer: "Yes. Leave this tab open after it loads. Basic and Code Mode evaluate arithmetic in your browser. Loading a new page or requesting a step-by-step solution requires a connection." }
+];
+
 const groups = [
   {
     title: "Basic algebra",
@@ -113,9 +124,11 @@ export default function CalcSolverPage() {
           ],
         })}
       />
+      <StructuredData data={faqPageStructuredData(faqs)} />
       <CalculatorLanding
         title="CalcSolver Online Calculator"
         titleId="calcsolver-title"
+        overview="Check a single calculation or run a worksheet of linked formulas. Switch to Scientific for graphs, trigonometry and matrices."
         guideLabel="Using CalcSolver"
         breadcrumb={
           <nav aria-label="Breadcrumb" className="mx-auto mb-2 max-w-[1120px] text-sm text-slate-600">
@@ -126,7 +139,9 @@ export default function CalcSolverPage() {
         workspace={<BasicCalc />}
       >
         <section>
-          <h2>Why choose CalcSolver?</h2>
+          <h2>What is CalcSolver?</h2>
+          <p>CalcSolver is a browser calculator with a keypad and a worksheet. If the dimensions of a room change, you can edit the width on one line and recalculate the area and cost together.</p>
+          <h3>Why choose CalcSolver?</h3>
           <p>
             Use the basic keypad for a quick result, or run several formulas together in Code Mode. Both calculate in your browser. Once
             this page has loaded, both continue to work if your connection
@@ -157,7 +172,13 @@ export default function CalcSolverPage() {
           </ol>
         </section>
         <section>
-          <h2>Available scientific functions</h2>
+          <h2>Key Features</h2>
+          <ul className={styles.choices}>
+            <li>Type a full expression or use the on-screen keys.</li>
+            <li>Keep intermediate results in named variables or use the previous answer.</li>
+            <li>Switch between degree and radian inputs, then plot a function or evaluate an integral.</li>
+          </ul>
+          <h3>Available scientific functions</h3>
           <div className="mt-3 overflow-x-auto">
             <table>
               <caption>Inputs and results in Scientific mode</caption>
@@ -233,6 +254,16 @@ export default function CalcSolverPage() {
               </ul>
             </details>
           ))}
+        </section>
+        <section>
+          <h2>Frequently Asked Questions</h2>
+          {faqs.map(({ question, answer }) => (
+            <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+          ))}
+        </section>
+        <section>
+          <h2>What to remember</h2>
+          <p>For a one-time calculation, type the expression directly. For a calculation you expect to repeat, put the inputs on separate lines in Code Mode so you can change one value and run the worksheet again.</p>
         </section>
       </CalculatorLanding>
     </>

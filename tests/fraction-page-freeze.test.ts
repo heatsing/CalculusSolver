@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import sitemap from "@/app/sitemap";
+import sitemap from "@/lib/sitemap";
 import {
   equivalentFractionSlug,
   fractionCandidates,

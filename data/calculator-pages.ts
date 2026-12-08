@@ -7,9 +7,6 @@ export const calculatorCategories = ["Calculus", "Algebra", "Everyday Math", "Ge
 export type CalculatorCategory = (typeof calculatorCategories)[number];
 
 export type CalculatorEducationalContent = {
-  concept: string;
-  useCases: readonly string[];
-  inputTips: readonly string[];
   commonMistakes: readonly string[];
 };
 
@@ -103,9 +100,6 @@ function buildEducationalContent(source: CalculatorDefinitionSource): Calculator
     "Using a final result without checking that it matches the original problem."
   ];
   return {
-    concept: source.page.subtitle,
-    useCases: source.page.howItWorks.map((item) => item.description),
-    inputTips: [source.page.howItWorks[0]?.description ?? "Enter a complete mathematical expression.", source.page.faqs[0]?.answer ?? "Use parentheses to make the intended order clear."],
     commonMistakes: mistakes
   };
 }
@@ -117,6 +111,16 @@ function hasPrimaryTopicFit(slug: string, category: CalculatorCategory): boolean
 }
 
 const supportingLearningLinks: Readonly<Record<string, readonly LearningLink[]>> = {
+  "math-calculator": [{ label: "Scientific keypad", href: "/calcsolver" }, { label: "Powers", href: "/exponent-calculator" }, { label: "Simplifying expressions", href: "/guides/simplifying-expressions" }],
+  "root-calculator": [{ label: "Fractional powers", href: "/exponent-calculator" }, { label: "Quadratic equations", href: "/quadratic-solver" }, { label: "Solve an equation", href: "/guides/solving-equations" }],
+  "fraction-calculator": [{ label: "Find a common denominator", href: "/lcm-calculator" }, { label: "Equivalent fractions", href: "/equivalent-fractions" }, { label: "Convert a fraction to a percent", href: "/percent-and-decimal" }],
+  "average-calculator": [{ label: "Combining fractions", href: "/fraction-calculator" }, { label: "Percentage change", href: "/percentage-calculator" }, { label: "Weighted calculations", href: "/calcsolver" }],
+  "percentage-calculator": [{ label: "Convert fractions to percentages", href: "/percent-and-decimal" }, { label: "Find the original amount", href: "/equation-solver" }, { label: "Compare two fractions", href: "/fraction-calculator" }],
+  "probability-calculator": [{ label: "Add or multiply fractions", href: "/fraction-calculator" }, { label: "Express a probability as a percentage", href: "/percent-and-decimal" }, { label: "Equivalent ratios", href: "/equivalent-fractions" }],
+  "matrix-calculator": [{ label: "Matrix multiplication guide", href: "/guides/matrices-and-linear-algebra" }, { label: "Solve a linear system", href: "/system-of-equations-calculator" }, { label: "Elimination example", href: "/examples/system-equations" }],
+  "long-division-calculator": [{ label: "Simplify the remainder as a fraction", href: "/fraction-calculator" }, { label: "Convert a quotient to a decimal", href: "/percent-and-decimal" }, { label: "Check by multiplication", href: "/math-calculator" }],
+  "lcm-calculator": [{ label: "Add fractions", href: "/fraction-calculator" }, { label: "Build equivalent fractions", href: "/equivalent-fractions" }, { label: "Long division", href: "/long-division-calculator" }],
+  "pythagorean-theorem-calculator": [{ label: "Take a square root", href: "/root-calculator" }, { label: "Square a length", href: "/exponent-calculator" }, { label: "Triangle worksheet", href: "/calcsolver" }],
   "complex-numbers-calculator": [{ label: "Solving equations guide", href: "/guides/solving-equations" }, { label: "Algebra examples", href: "/examples" }, { label: "Algebra Solver", href: "/algebra-solver" }],
   "exponent-calculator": [{ label: "Simplifying expressions guide", href: "/guides/simplifying-expressions" }, { label: "Algebra examples", href: "/examples" }, { label: "Algebra Solver", href: "/algebra-solver" }],
   "inequality-calculator": [{ label: "Solving equations guide", href: "/guides/solving-equations" }, { label: "Linear equation example", href: "/examples/linear-equation" }, { label: "Algebra Solver", href: "/algebra-solver" }],
@@ -141,7 +145,7 @@ function scoreDefinition(
   if (hasPrimaryTopicFit(slug, category)) score += 30;
   if (source.page.howItWorks.length >= 3) score += 5;
   if (source.page.faqs.length >= 2) score += 5;
-  if (content.commonMistakes.length >= 2 && content.inputTips.length >= 2) score += 10;
+  if (content.commonMistakes.length >= 2 && source.page.features.length >= 3) score += 10;
   if (relatedSlugs.length >= 3) score += 5;
   if (qualityContent?.searchIntent && qualityContent.methodOverview) score += 5;
   if ((qualityContent?.supportedProblems.length ?? 0) >= 3 && (qualityContent?.limitations.length ?? 0) >= 2) score += 5;
@@ -162,7 +166,8 @@ export const calculatorPages: readonly CalculatorDefinition[] = Object.entries(s
     const learningLinks = qualityContent?.relatedLearning ?? supportingLearningLinks[slug] ?? [];
     const seoScore = scoreDefinition(slug, category, source, relatedSlugs, educationalContent, qualityContent);
     const seoGrade: CalculatorDefinition["seoGrade"] = seoScore >= 85 ? "A" : seoScore >= 70 ? "B" : "C";
-    const indexable = seoGrade !== "C";
+    // Editorial topic scores inform presentation. A published tool has its own search intent.
+    const indexable = source.metadata.indexable !== false;
     return {
       ...source,
       page: {
@@ -176,15 +181,11 @@ export const calculatorPages: readonly CalculatorDefinition[] = Object.entries(s
       slug,
       type: "calculator" as const,
       category,
-      updatedAt: "2026-12-06",
+      updatedAt: "2026-12-08",
       seoScore,
       seoGrade,
       indexable,
-      indexReason: indexable
-        ? qualityContent
-          ? "Primary-topic page with calculator-specific worked examples and learning links."
-          : "Primary-topic page retained for index monitoring while deeper content is developed."
-        : "Supporting utility outside the site's primary calculus and algebra focus; URL and functionality are retained.",
+      indexReason: indexable ? "Published tool with a worked example and five topic-specific questions." : "Excluded by the editor.",
       educationalContent,
       qualityContent,
       learningLinks,

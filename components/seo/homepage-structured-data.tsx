@@ -13,7 +13,7 @@ const schemas = [
     name: "Free Calculus Solver with Steps",
     description: "Differentiate a function, evaluate an integral or check a limit with worked steps. Use the scientific keypad for numerical calculations and graphs.",
     path: "/",
-    updatedAt: "2026-12-06"
+    updatedAt: "2026-12-08"
   }),
   mathSolverStructuredData(),
   softwareApplicationStructuredData(),

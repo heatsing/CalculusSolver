@@ -15,7 +15,9 @@ const categoryCopy = {
 const path = "/guides";
 const linkStyle = "font-semibold text-[#0757b5] underline decoration-[#a1bddd] underline-offset-4 hover:decoration-current";
 const categoryId = (category: string) => "category-" + category.toLowerCase().replace(/\s+/g, "-");
-export const metadata = createMetadata({ title, description, path });
+export function generateMetadata() {
+  return createMetadata({ title, description, path });
+}
 
 export default function GuidesPage(): React.JSX.Element {
   const collection = collectionPageStructuredData(

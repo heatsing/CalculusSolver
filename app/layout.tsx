@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
+import { SiteScripts } from "@/components/layout/site-scripts";
 import "@fontsource-variable/roboto/wght.css";
 import "./globals.css";
 import { StructuredData } from "@/components/seo/structured-data";
@@ -17,14 +17,6 @@ export const metadata: Metadata = {
   },
   description:
     "Solve calculus and algebra problems with clear step-by-step explanations, LaTeX rendering, and interactive graphs.",
-  keywords: [
-    "calculus solver",
-    "algebra solver",
-    "derivative calculator",
-    "integral calculator",
-    "limit calculator",
-    "step by step math"
-  ],
   authors: [{ name: "Calculus Solver" }],
   openGraph: {
     title: "Calculus Solver",
@@ -90,12 +82,6 @@ export default function RootLayout({
       <head>
         <StructuredData data={websiteStructuredData()} />
         <StructuredData data={organizationStructuredData()} />
-        <Script
-          defer
-          src="https://cloud.umami.is/script.js"
-          data-website-id="1932d792-2720-4ed8-bb65-b1c7e98517f3"
-          strategy="lazyOnload"
-        />
       </head>
       <body className="min-h-screen bg-background font-sans text-heading antialiased">
         <a
@@ -105,6 +91,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        <SiteScripts />
       </body>
     </html>
   );

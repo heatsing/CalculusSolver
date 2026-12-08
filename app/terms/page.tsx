@@ -2,13 +2,15 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { createMetadata } from "@/lib/seo";
 
-export const metadata = createMetadata({
-  title: "Terms of Service",
-  description: "Read the terms for using Calculus Solver, including educational use, user responsibilities, and service availability.",
-  path: "/terms",
-  indexable: false,
-  keywords: ["terms of service", "user agreement", "Calculus Solver terms"]
-});
+export function generateMetadata() {
+  return createMetadata({
+    title: "Terms of Service",
+    description: "Read the terms for using Calculus Solver, including educational use, user responsibilities, and service availability.",
+    path: "/terms",
+    indexable: false,
+    keywords: ["terms of service", "user agreement", "Calculus Solver terms"]
+  });
+}
 
 const lastUpdated = "July 8, 2026";
 

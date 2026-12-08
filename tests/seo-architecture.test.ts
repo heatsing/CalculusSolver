@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import sitemap from "@/app/sitemap";
+import sitemap from "@/lib/sitemap";
 import { calculatorPages, getCalculatorPage, getCalculatorStaticParams } from "@/data/calculator-pages";
 import { exampleDetails, getExampleStaticParams } from "@/data/example-details";
 import { guides } from "@/data/guides";
@@ -34,12 +34,16 @@ describe("programmatic SEO architecture", () => {
       expect(calculator.page.path).toBe(calculator.metadata.path);
       expect(calculator.page.h1).toBeTruthy();
       expect(calculator.page.howItWorks).toHaveLength(3);
-      expect(calculator.page.faqs.length).toBeGreaterThanOrEqual(2);
+      expect(calculator.page.faqs).toHaveLength(5);
+      expect(new Set(calculator.page.faqs.map((item) => item.question)).size).toBe(5);
+      expect(calculator.page.definition).toBeTruthy();
+      expect(calculator.page.features.length).toBeGreaterThanOrEqual(3);
+      expect(calculator.page.takeaway).toBeTruthy();
       expect(calculator.educationalContent.commonMistakes).toHaveLength(2);
       expect(calculator.relatedSlugs.length).toBeGreaterThanOrEqual(3);
       expect(calculator.seoScore).toBeGreaterThanOrEqual(0);
       expect(calculator.seoScore).toBeLessThanOrEqual(100);
-      expect(calculator.indexable).toBe(calculator.seoGrade !== "C");
+      expect(calculator.indexable).toBe(true);
       expect(getCalculatorPage(calculator.slug)).toBe(calculator);
       if (calculator.seoGrade === "A") {
         expect(calculator.qualityContent?.workedExamples.length).toBeGreaterThanOrEqual(3);
@@ -94,7 +98,7 @@ describe("programmatic SEO architecture", () => {
       expect(sitemapPaths.has(`/${equivalentFractionSlug(candidate)}`)).toBe(expectedInSitemap);
     }
     const homeEntry = sitemap().find((entry) => new URL(entry.url).pathname === "/");
-    expect(homeEntry?.lastModified && new Date(homeEntry.lastModified).toISOString().startsWith("2026-12-06")).toBe(true);
+    expect(homeEntry?.lastModified && new Date(homeEntry.lastModified).toISOString().startsWith("2026-12-08")).toBe(true);
     expect(sitemapPaths.has("/contact")).toBe(false);
     expect(sitemapPaths.has("/privacy")).toBe(false);
     expect(sitemapPaths.has("/terms")).toBe(false);
@@ -152,10 +156,10 @@ describe("programmatic SEO architecture", () => {
       expect(href.startsWith("/")).toBe(true);
       if (href !== "/calculus-calculator") expect(getCalculatorPage(href.slice(1))).toBeTruthy();
     }
-    expect(limit.updatedAt).toBe("2026-12-06");
+    expect(limit.updatedAt).toBe("2026-12-08");
     const limitEntry = sitemap().find((entry) => new URL(entry.url).pathname === "/limit-calculator");
     const derivativeEntry = sitemap().find((entry) => new URL(entry.url).pathname === "/derivative-calculator");
-    expect(limitEntry?.lastModified && new Date(limitEntry.lastModified).toISOString().startsWith("2026-12-06")).toBe(true);
+    expect(limitEntry?.lastModified && new Date(limitEntry.lastModified).toISOString().startsWith("2026-12-08")).toBe(true);
     expect(derivativeEntry?.lastModified && new Date(derivativeEntry.lastModified).toISOString().startsWith(getCalculatorPage("derivative-calculator")!.updatedAt)).toBe(true);
   });
 

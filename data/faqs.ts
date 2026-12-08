@@ -90,19 +90,11 @@ export const generalFaqs: FaqItem[] = [
     answer: "Yes. For |x|/x, every negative input gives −1 and every positive input gives 1. Since the two sides approach different numbers, the two-sided limit at zero does not exist."
   },
   {
-    question: "How do I convert a decimal number to binary or hexadecimal?",
-    answer: "Open Tools and choose Number bases. Select Decimal as the input base and enter 255. The output includes 11111111 in binary and FF in hexadecimal. Each F stands for 15, so FF means 15 × 16 + 15."
+    question: "Why do I get a different value for sin(90) on the keypad?",
+    answer: "The angle setting decides what 90 means. Choose DEG for a right angle and sin(90) gives 1. In RAD the same angle is π/2, so enter sin(pi/2)."
   },
   {
-    question: "How do I simplify an exact fraction?",
-    answer: "Open Tools, choose Fractions, and enter the numerator and denominator separately. For 18 over 24, both numbers divide by 6, giving 3/4. Its decimal value is exactly 0.75."
-  },
-  {
-    question: "Can I use the calculator offline?",
-    answer: "Once the CalcSolver page has loaded, the basic keypad and Code Mode can keep calculating if your connection drops. Keep the tab open. The step-by-step solver needs a connection to submit a new problem."
-  },
-  {
-    question: "Do I need an account to solve a problem?",
-    answer: "You can enter a problem, read its solution, and use the scientific keypad without signing in."
+    question: "How do I enter an integral with upper and lower bounds?",
+    answer: "Type integral of 2*x from 1 to 4 in the solver. The antiderivative is x². Substituting the endpoints gives 16 − 1 = 15."
   }
 ];

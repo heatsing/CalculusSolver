@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ScientificDesk } from "@/components/calculator/scientific-desk";
 import { CalculatorLanding } from "./calculator-landing";
-import { SolverShellBoundary } from "@/components/solver/solver-shell-boundary";
+import { SolverShell } from "@/components/solver/solver-shell";
 import { generalFaqs } from "@/data/faqs";
 import styles from "./calculus-home-page.module.css";
 
@@ -12,8 +12,9 @@ export function CalculusHomePage(): React.JSX.Element {
     <CalculatorLanding
       title="Calculus Solver"
       titleId="home-title"
+      overview="Enter a derivative, integral or limit and follow the steps. Use the keypad to check a value along the way."
       guideLabel="Using Calculus Solver"
-      workspace={<ScientificDesk pageTitle="Step-by-step solver"><SolverShellBoundary mode="auto" /></ScientificDesk>}
+      workspace={<ScientificDesk pageTitle="Step-by-step solver"><SolverShell mode="auto" /></ScientificDesk>}
     >
           <section>
             <h2>What is Calculus Solver?</h2>
@@ -43,7 +44,13 @@ export function CalculusHomePage(): React.JSX.Element {
           </section>
 
           <section>
-            <h2>What can the scientific keypad calculate?</h2>
+            <h2>Key Features</h2>
+            <ul className={styles.choices}>
+              <li>Read the individual steps of a derivative, integral or limit.</li>
+              <li>Save a coefficient in Variables and reuse it on the keypad or in a graph.</li>
+              <li>Plot the integrand and compare the curve over an interval with a numerical result.</li>
+            </ul>
+            <h3>What can the scientific keypad calculate?</h3>
             <p>For a quick check, type an expression and press Enter. The keypad accepts powers, roots, logarithms, factorials, and trigonometric functions. For instance, <code>log(1000)</code> gives 3 because 10³ = 1000. Use <code>ln</code> for a logarithm with base e. Press SHIFT to select the function printed above a key.</p>
             <h3>Check a graph against an integral</h3>
             <p>Open Graph and plot <code>x^2-1</code>. Between −1 and 1 the curve sits below the horizontal axis. Now open Integral, enter the same function, and set the bounds to −1 and 1. The numerical result is about −1.3333. That minus sign tells you which side of the axis the curve is on. The geometric area of this region is positive: 4/3 square units.</p>
@@ -99,6 +106,10 @@ export function CalculusHomePage(): React.JSX.Element {
                 <p>{answer}</p>
               </details>
             ))}
+          </section>
+          <section>
+            <h2>What to remember</h2>
+            <p>Keep the question beside the answer. A slope describes one instant, an integral covers an interval, and a limit describes what happens nearby. Checking which of those you need often catches a mistake before the algebra does.</p>
           </section>
     </CalculatorLanding>
   );

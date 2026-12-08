@@ -13,6 +13,9 @@ const sitemapXml = fs.readFileSync(sitemapPath, "utf8");
 const urls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const fractionCandidates = JSON.parse(fs.readFileSync(path.resolve("data/fraction-page-candidates.json"), "utf8"));
 const indexableFractionCount = fractionCandidates.filter((candidate) => candidate.priority !== "C").length;
+if (!urls.length || new Set(urls).size !== urls.length) throw new Error("Sitemap is empty or contains duplicate URLs.");
+const origin = new URL(urls[0]).origin;
+const links = new Map();
 const titles = new Map();
 const descriptions = new Map();
 const indexedContent = [];
@@ -67,6 +70,7 @@ function jaccard(left, right) {
 for (const url of urls) {
   const parsedUrl = new URL(url);
   const route = parsedUrl.pathname;
+  if (parsedUrl.origin !== origin || parsedUrl.search || parsedUrl.hash) failures.push(`${url}: invalid sitemap target`);
   const filePath = htmlPathFor(route);
   if (!fs.existsSync(filePath)) {
     failures.push(`${route}: sitemap URL has no generated HTML at ${path.relative(process.cwd(), filePath)}`);
@@ -78,13 +82,13 @@ for (const url of urls) {
   const description = decodeEntities(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
   const canonical = decodeEntities(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1] ?? "");
   const h1Count = (html.match(/<h1\b/g) ?? []).length;
-  const text = plainText(html);
+  const text = plainText(html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "");
   const textLength = text.length;
 
   if (!title) failures.push(`${route}: title is missing`);
   if (!description) failures.push(`${route}: meta description is missing`);
   if (h1Count !== 1) failures.push(`${route}: expected one server-rendered H1, found ${h1Count}`);
-  if (canonical !== url.replace(/\/$/, "") && !(route === "/" && canonical === url.replace(/\/$/, ""))) {
+  if (canonical !== url.replace(/\/$/, "")) {
     failures.push(`${route}: canonical ${canonical || "(missing)"} does not match sitemap URL ${url}`);
   }
   if (textLength < 300) failures.push(`${route}: server-rendered text is too thin (${textLength} characters)`);
@@ -94,16 +98,29 @@ for (const url of urls) {
   recordUnique(titles, title, route, "title");
   recordUnique(descriptions, description, route, "description");
 
+  if (route === "/" && !/<textarea\b/.test(html)) failures.push("Homepage solver was replaced by a loading fallback");
   const jsonLdBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => match[1]);
   if (jsonLdBlocks.length === 0) failures.push(`${route}: JSON-LD is missing`);
+  let faqCount = 0;
   for (const block of jsonLdBlocks) {
     try {
-      const schema = JSON.parse(block);
-      const types = Array.isArray(schema["@type"]) ? schema["@type"] : [schema["@type"]];
-      if (types.some((type) => ["WebPage", "WebApplication", "Article", "LearningResource", "CollectionPage"].includes(type)) && schema.url && schema.url !== canonical) {
-        failures.push(`${route}: schema URL ${schema.url} does not match canonical ${canonical}`);
+      const parsed = JSON.parse(block);
+      for (const schema of Array.isArray(parsed) ? parsed : [parsed]) {
+        const types = Array.isArray(schema["@type"]) ? schema["@type"] : [schema["@type"]];
+        if (types.includes("FAQPage")) {
+          faqCount++;
+          if (schema.mainEntity?.length !== 5) failures.push(`${route}: expected five FAQ entries`);
+        }
+        if (types.some((type) => ["WebPage", "WebApplication", "Article", "LearningResource", "CollectionPage"].includes(type)) && schema.url && schema.url !== canonical) {
+          failures.push(`${route}: schema URL ${schema.url} does not match canonical ${canonical}`);
+        }
       }
     } catch { failures.push(`${route}: JSON-LD is not valid JSON`); }
+  }
+  const toolPage = /-(calculator|solver)$/.test(route) ||
+    ["/", "/calcsolver", "/daily-challenge", "/equivalent-fractions", "/percent-and-decimal"].includes(route);
+  if (toolPage && (faqCount !== 1 || !text.includes("What to remember") || !text.includes("Key Features"))) {
+    failures.push(`${route}: missing tool content or FAQ in the initial HTML`);
   }
   const fractionFamily = /^\/\d+-\d+-as-a-percent-and-decimal$/.test(route)
     ? "percent-decimal"
@@ -129,10 +146,32 @@ for (const filePath of htmlFiles) {
   const isNoindex = /<meta name="robots" content="[^"]*noindex/i.test(html);
   if (!sitemapRoutes.has(route) && !isNoindex) failures.push(`${route}: generated page is indexable but missing from sitemap`);
 
+  if (isNoindex) {
+    const title = decodeEntities(html.match(/<title>(.*?)<\/title>/)?.[1] ?? "");
+    if (!title || !html.includes('name="description"') || !html.includes(`rel="canonical" href="${origin}${route}"`)) {
+      failures.push(`${route}: missing or incorrect metadata`);
+    }
+    recordUnique(titles, title, route, "title");
+  }
+  const targets = new Set();
+  links.set(route, targets);
   for (const match of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) {
     const target = match[1].split(/[?#]/)[0].replace(/\/$/, "") || "/";
     if (target.startsWith("/api/") || target.startsWith("/_next/")) continue;
+    if (sitemapRoutes.has(target)) targets.add(target);
     if (!generatedRoutes.has(target)) failures.push(`${route}: broken internal link to ${target}`);
+  }
+}
+
+// Follow only crawlable links delivered in HTML, starting at the canonical homepage.
+const reachable = new Set(["/"]);
+for (const route of reachable) {
+  for (const target of links.get(route) ?? []) reachable.add(target);
+}
+for (const route of sitemapRoutes) {
+  if (!reachable.has(route)) failures.push(`${route}: no internal HTML link path from the homepage`);
+  if (route.startsWith("/examples/") && !links.get("/examples")?.has(route)) {
+    failures.push(`${route}: missing from the static examples directory`);
   }
 }
 

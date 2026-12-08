@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { StaticMath } from "@/components/math/static-math";
 import { Footer } from "@/components/layout/footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import type { CalculatorEducationalContent } from "@/data/calculator-pages";
 import type { CalculatorQualityContent } from "@/data/calculator-quality-content";
 
 export type CalculatorStep = { step: string; description: string };
@@ -82,46 +81,34 @@ export function CalculatorHowTo({ title, steps }: { title: string; steps: Calcul
 }
 
 export function CalculatorExample({ latex }: { latex: string }): React.JSX.Element {
-  const normalizedLatex = latex.replace(/\\\\/g, "\\");
   return (
     <section className={`${calculatorSection}`}>
       <div className="grid gap-6 lg:items-center">
         <div><p className="text-sm font-semibold text-[#0967ed]">Worked notation</p><h2 className="mt-2 text-2xl font-bold">Example</h2></div>
         <div className="overflow-x-auto border-l-4 border-[#0967ed] bg-[#f3f7fc] px-6 py-7 text-center text-xl">
-        <StaticMath latex={normalizedLatex} display="block" />
+        <StaticMath latex={latex} display="block" />
         </div>
       </div>
     </section>
   );
 }
 
-export function CalculatorLearningContent({ title, content }: { title: string; content: CalculatorEducationalContent }): React.JSX.Element {
+export function CalculatorFeatures({ features }: { features: string[] }) {
   return (
     <section className={calculatorSection}>
-      <div className="grid gap-8">
-        <div>
-          <h2 className="text-2xl font-bold">What the {title} Helps You Understand</h2>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#526785]">{content.concept}</p>
-        </div>
-        <div>
-          <h3 className="text-sm font-bold uppercase tracking-[.12em] text-[#203b67]">Useful for</h3>
-          <ul className="mt-3 divide-y divide-[#d7e2f0] border-y border-[#d7e2f0]">
-            {content.useCases.map((useCase) => (
-              <li key={useCase} className="flex gap-3 py-3 text-sm leading-6 text-[#526785]"><span className="text-[#0967ed]" aria-hidden="true">—</span><span>{useCase}</span></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="mt-8 grid gap-8 border-t border-[#d7e2f0] pt-7">
-        <div className="">
-          <h3 className="font-bold">Input tips</h3>
-          <ul className="mt-3 space-y-2 text-sm leading-6 text-[#637392]">{content.inputTips.map((tip) => <li key={tip} className="flex gap-3"><span className="text-[#0967ed]" aria-hidden="true">→</span><span>{tip}</span></li>)}</ul>
-        </div>
-        <div className="md:border-[#d7e2f0]">
-          <h3 className="font-bold">Common mistakes to avoid</h3>
-          <ul className="mt-3 space-y-2 text-sm leading-6 text-[#637392]">{content.commonMistakes.map((mistake) => <li key={mistake} className="flex gap-3"><span className="text-amber-700" aria-hidden="true">!</span><span>{mistake}</span></li>)}</ul>
-        </div>
-      </div>
+      <h2 className="text-2xl font-bold">Key Features</h2>
+      <ul className="mt-4 max-w-3xl list-disc space-y-3 pl-6 leading-7 text-[#405577] marker:text-[#0967ed]">
+        {features.map((feature) => <li key={feature}>{feature}</li>)}
+      </ul>
+    </section>
+  );
+}
+
+export function CalculatorTakeaway({ children }: { children: string }) {
+  return (
+    <section className={calculatorSection}>
+      <h2 className="text-2xl font-bold">What to remember</h2>
+      <p className="mt-3 max-w-3xl leading-7 text-[#405577]">{children}</p>
     </section>
   );
 }

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: CalculatorRouteProps): Promis
   const calculator = getCalculatorPage(slug);
   if (calculator) return createMetadata({ ...calculator.metadata, indexable: calculator.indexable });
   const fraction = getFractionPage(slug);
-  if (!fraction) return {};
+  if (!fraction) notFound();
   const metadata = fractionPageMetadata(fraction.family, fraction.candidate);
   return createMetadata({
     ...metadata,

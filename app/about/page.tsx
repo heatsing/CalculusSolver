@@ -5,7 +5,9 @@ import { breadcrumbStructuredData, createMetadata, webPageStructuredData } from 
 
 const description = "Learn how Calculus Solver combines symbolic mathematics, result verification, editorial review, and optional AI explanations to support math learning.";
 
-export const metadata = createMetadata({ title: "About Calculus Solver", description, path: "/about" });
+export function generateMetadata() {
+  return createMetadata({ title: "About Calculus Solver", description, path: "/about" });
+}
 
 export default function AboutPage(): React.JSX.Element {
   return <>

@@ -25,11 +25,20 @@ const SolverResultView = dynamic(
   }
 );
 
-export function SolverShell({ mode, operationHint }: { mode: string; operationHint?: string }): React.JSX.Element {
-  const context = mode === "algebra" ? "algebra" : "calculus";
+// Only URL presets need a browser during static rendering.
+function SolverPreset({ onSelect }: { onSelect: (problem: string) => void }) {
   const searchParams = useSearchParams();
   const exampleId = searchParams.get("example");
   const queryInput = searchParams.get("q");
+  React.useEffect(() => {
+    const problem = queryInput || examplesData.find((example) => example.id === exampleId)?.problem;
+    if (problem?.trim()) onSelect(problem);
+  }, [exampleId, queryInput, onSelect]);
+  return null;
+}
+
+export function SolverShell({ mode, operationHint }: { mode: string; operationHint?: string }): React.JSX.Element {
+  const context = mode === "algebra" ? "algebra" : "calculus";
   const [inputValue, setInputValue] = React.useState("");
   const { state, solve, cancel, reset } = useSolver();
   const { add } = useSolverHistory();
@@ -43,23 +52,10 @@ export function SolverShell({ mode, operationHint }: { mode: string; operationHi
     [inputValue, mode, operationHint, solve]
   );
 
-  React.useEffect(() => {
-    if (exampleId) {
-      const example = examplesData.find((e) => e.id === exampleId);
-      if (example) {
-        setInputValue(example.problem);
-        void solve(withOperationHint(example.problem, operationHint), mode);
-      }
-    }
-  }, [exampleId, mode, operationHint, solve]);
-
-  React.useEffect(() => {
-    if (queryInput) {
-      const decoded = decodeURIComponent(queryInput);
-      setInputValue(decoded);
-      void solve(withOperationHint(decoded.trim(), operationHint), mode);
-    }
-  }, [queryInput, mode, operationHint, solve]);
+  const applyPreset = React.useCallback((problem: string) => {
+    setInputValue(problem);
+    void solve(withOperationHint(problem.trim(), operationHint), mode);
+  }, [mode, operationHint, solve]);
 
   React.useEffect(() => {
     const resultRegion = document.getElementById("solver-result");
@@ -102,6 +98,9 @@ export function SolverShell({ mode, operationHint }: { mode: string; operationHi
 
   return (
     <section className="py-6">
+      <React.Suspense fallback={null}>
+        <SolverPreset onSelect={applyPreset} />
+      </React.Suspense>
       <form
         onSubmit={(event) => {
           event.preventDefault();

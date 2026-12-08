@@ -20,7 +20,7 @@ export function generateStaticParams(): { slug: string }[] {
 export async function generateMetadata({ params }: ExamplePageProps): Promise<Metadata> {
   const { slug } = await params;
   const example = getExampleDetail(slug);
-  if (!example) return {};
+  if (!example) notFound();
   return createMetadata({
     title: `${example.title} – Step-by-Step Example`,
     description: example.description,

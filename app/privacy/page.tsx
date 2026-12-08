@@ -2,13 +2,15 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { createMetadata } from "@/lib/seo";
 
-export const metadata = createMetadata({
-  title: "Privacy Policy",
-  description: "Read how Calculus Solver handles submitted math problems, browser history, feedback, cookies, and third-party services.",
-  path: "/privacy",
-  indexable: false,
-  keywords: ["privacy policy", "data protection", "Calculus Solver privacy"]
-});
+export function generateMetadata() {
+  return createMetadata({
+    title: "Privacy Policy",
+    description: "Read how Calculus Solver handles submitted math problems, browser history, feedback, cookies, and third-party services.",
+    path: "/privacy",
+    indexable: false,
+    keywords: ["privacy policy", "data protection", "Calculus Solver privacy"]
+  });
+}
 
 const lastUpdated = "July 8, 2026";
 

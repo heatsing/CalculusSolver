@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "https://calculussolver.net").replace(/\/$/, "");
+export const siteUrl = new URL(process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://calculussolver.net").origin;
 const ogImage = `${siteUrl}/og-image.png`;
 
 function absoluteUrl(path: string): string {

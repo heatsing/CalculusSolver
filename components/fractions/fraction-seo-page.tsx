@@ -51,7 +51,7 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
 
   return <div className="min-h-screen bg-[#f8fbff] text-[#071f4a]">
     <StructuredData data={[
-      webPageStructuredData({ name: meta.h1, description: meta.description, path: meta.path, updatedAt: "2026-12-06" }),
+      webPageStructuredData({ name: meta.h1, description: meta.description, path: meta.path, updatedAt: "2026-12-08" }),
       breadcrumbStructuredData([{ name: "Home", path: "/" }, { name: hubName, path: hub }, { name: fraction, path: meta.path }]),
       faqPageStructuredData(faq)
     ]} />
@@ -112,12 +112,15 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
 
       <section className="mx-auto grid max-w-[820px] gap-10 px-4 py-12 sm:px-6 lg:gap-16 lg:px-8">
         <article><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Use the result</p><h2 className="mt-2 text-2xl font-bold">Where {fraction} Appears</h2><p className="mt-4 leading-7 text-[#405577]">{profile.use}</p><p className="mt-4 border-l-2 border-[#a9c7f2] pl-4 text-sm leading-6 text-[#405577]"><strong className="text-[#071f4a]">Learning tip:</strong> {profile.tip}</p></article>
-        <article className="border-t border-[#d9e5f4] pt-6"><h2 className="text-2xl font-bold">{isEquivalent ?"Other Forms of the Same Value" :"Conversion Summary"}</h2><dl className="mt-4 divide-y divide-[#e7eef8]">{[["Fraction", fraction], ["Simplified fraction", simplifiedText], ["Decimal", decimalDisplay], ["Percent", percentDisplay]].map(([label, value]) => <div key={label} className="flex items-center justify-between gap-4 py-3"><dt className="text-[#5f6f8d]">{label}</dt><dd className="text-right font-bold">{value}</dd></div>)}</dl>{isEquivalent && <Link href={crossLink} className="mt-5 inline-flex items-center gap-2 font-bold text-[#0967ed]">{crossLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}</article>
+
       </section>
 
       <section className="border-y border-[#dfe9f6] bg-white"><div className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Related Fraction Guides</h2><div className="mt-6 grid border-y border-[#d9e5f4]">{related.map((item) => { const href = isEquivalent ? `/${equivalentFractionSlug(item)}` : `/${percentDecimalSlug(item)}`; return <Link key={href} href={href} className="flex items-center justify-between border-b border-[#d9e5f4] px-4 py-4 font-semibold hover:bg-[#f8fbff] hover:text-[#0967ed]">{item.numerator}/{item.denominator} {isEquivalent ?"equivalents" :"as percent"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>; })}</div></div></section>
 
       <section className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Frequently Asked Questions</h2><div className="mt-6 divide-y divide-[#d9e5f4] border-y border-[#d9e5f4]">{faq.map((item) => <details key={item.question} className="py-4"><summary className="cursor-pointer font-bold">{item.question}</summary><p className="mt-3 max-w-4xl leading-7 text-[#5f6f8d]">{item.answer}</p></details>)}</div></section>
+      <section className="mx-auto max-w-[820px] px-4 pb-12 sm:px-6 lg:px-8">
+        <article className="border-t border-[#d9e5f4] pt-6"><h2 className="text-2xl font-bold">{isEquivalent ?"Other Forms of the Same Value" :"Conversion Summary"}</h2><dl className="mt-4 divide-y divide-[#e7eef8]">{[["Fraction", fraction], ["Simplified fraction", simplifiedText], ["Decimal", decimalDisplay], ["Percent", percentDisplay]].map(([label, value]) => <div key={label} className="flex items-center justify-between gap-4 py-3"><dt className="text-[#5f6f8d]">{label}</dt><dd className="text-right font-bold">{value}</dd></div>)}</dl>{isEquivalent && <Link href={crossLink} className="mt-5 inline-flex items-center gap-2 font-bold text-[#0967ed]">{crossLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}</article>
+      </section>
     </main>
     <Footer />
   </div>;

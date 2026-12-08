@@ -118,9 +118,9 @@ async function createLocalFallback(input: string, mode: string): Promise<SolverR
   return {
     operation: operation as SolverResultResponse["operation"],
     interpreted_problem: input,
-    interpreted_latex: operation === "solve_system" ? sourceExpression : input,
+    interpreted_latex: (operation === "solve_system" ? sourceExpression : input).replace(/(?<!\\)%/g, "\\%"),
     answer: localAnswer,
-    answer_latex: localAnswer,
+    answer_latex: localAnswer.replace(/(?<!\\)%/g, "\\%"),
     answer_type: "exact",
     steps: [
       {

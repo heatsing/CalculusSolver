@@ -630,14 +630,25 @@ export async function computeLocalAnswer(input: string, operation: string, varia
     return formatNumber(numbers.reduce((sum, value) => sum + value, 0) / numbers.length);
   }
   if (/^calculate the percentage\b/i.test(text)) {
-    const match = text.match(/(-?\d+(?:\.\d+)?)\s*%\s*(?:of|\*)\s*(-?\d+(?:\.\d+)?)/i);
-    if (!match) throw new Error("Use a percentage such as 20% of 150");
-    return formatNumber((Number(match[1]) / 100) * Number(match[2]));
+    const source = expressionAfter(/^calculate the percentage\s*/i);
+    const match = source.match(/^(-?\d*\.?\d+)\s*(%\s*(?:of|\*)|\/|to)\s*(-?\d*\.?\d+)$/i);
+    if (!match) throw new Error("Enter 15% of 80, 18/24, or 80 to 100.");
+    const left = Number(match[1]);
+    const right = Number(match[3]);
+    if (match[2].startsWith("%")) return formatNumber((left / 100) * right);
+    if (match[2] === "/") {
+      if (right === 0) throw new Error("The total must be nonzero.");
+      return formatNumber((left / right) * 100) + "%";
+    }
+    if (left === 0) throw new Error("Percentage change needs a nonzero starting value.");
+    return formatNumber(((right - left) / left) * 100) + "%";
   }
   if (/^calculate the probability\b/i.test(text)) {
-    const match = text.match(/(-?\d+(?:\.\d+)?)\s*(?:out of|\/|of)\s*(-?\d+(?:\.\d+)?)/i);
-    if (!match || Number(match[2]) === 0) throw new Error("Use probability as favorable outcomes out of total outcomes");
-    return formatNumber(Number(match[1]) / Number(match[2]));
+    const counts = expressionAfter(/^calculate the probability\s*/i).match(/^(\d+(?:\.\d+)?)\s*(?:out of|\/|of)\s*(\d+(?:\.\d+)?)$/i);
+    if (!counts || Number(counts[2]) === 0 || Number(counts[1]) > Number(counts[2])) {
+      throw new Error("Enter favorable outcomes out of a positive total, such as 3 out of 10.");
+    }
+    return formatNumber(Number(counts[1]) / Number(counts[2]));
   }
   if (/^find the least common multiple of\b/i.test(text)) {
     if (numbers.length < 2) throw new Error("Enter at least two integers for the LCM");
