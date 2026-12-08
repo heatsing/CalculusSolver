@@ -19,6 +19,11 @@ type ExampleRow = {
 export default function ExamplesClient({ rows }: { rows: ExampleRow[] }) {
   const [activeCategory, setActiveCategory] = React.useState<BrowserCategory>("All");
   const [search, setSearch] = React.useState("");
+  const field = React.useRef<HTMLInputElement>(null);
+  // The initial HTML is searchable as soon as it arrives. Keep text typed before hydration.
+  React.useEffect(() => {
+    if (field.current?.value) setSearch(field.current.value);
+  }, []);
   const query = search.trim().toLowerCase();
   const filtered = rows.filter((row) =>
     (activeCategory === "All" || row.category === activeCategory) &&
@@ -33,7 +38,7 @@ export default function ExamplesClient({ rows }: { rows: ExampleRow[] }) {
           <Input
             aria-label="Search examples"
             placeholder="Search examples..."
-            value={search}
+            ref={field}
             onChange={(e) => {
               setSearch(e.target.value);
             }}

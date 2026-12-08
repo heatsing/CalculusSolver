@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fractionLessons } from "@/data/fraction-lessons";
 import {
   areFractionsEquivalent,
   formatFractionDecimal,
@@ -21,6 +22,23 @@ describe("fraction programmatic SEO engine", () => {
     expect(fractionCandidates).toHaveLength(750);
     expect(getFractionStaticParams()).toHaveLength(1500);
     expect(new Set(getFractionStaticParams().map((item) => item.slug)).size).toBe(1500);
+  });
+
+  it("has a distinct worked problem for each reviewed fraction and intent", () => {
+    const entries = new Set<string>();
+    for (const [value, lessons] of Object.entries(fractionLessons)) {
+      const [numerator, denominator] = value.split("/").map(Number);
+      const route = getFractionPage(equivalentFractionSlug({ numerator, denominator }));
+      expect(route?.candidate, value).toBeDefined();
+      expect(route?.candidate.priority, value).not.toBe("C");
+      for (const [question, calculation, check] of [lessons!.equivalent, lessons!.percent]) {
+        expect(question.endsWith("?")).toBe(true);
+        for (const text of [question, calculation, check]) {
+          expect(entries.has(text), text).toBe(false);
+          entries.add(text);
+        }
+      }
+    }
   });
 
   it("keeps every generated conversion mathematically correct", () => {

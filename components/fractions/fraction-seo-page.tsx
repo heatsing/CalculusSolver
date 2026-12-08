@@ -1,3 +1,5 @@
+import { fractionLessons } from "@/data/fraction-lessons";
+import { FractionStrips } from "./fraction-strips";
 import { FractionWorkedCheck } from "./fraction-worked-check";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -36,9 +38,13 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
   const terminating = hasTerminatingDecimal(n, d);
   const decimalDisplay = terminating ? decimal : `approximately ${Number((n / d).toFixed(6))}`;
   const percentDisplay = terminating ? percent : `approximately ${percent}`;
-  const profile = buildValueContext(candidate);
+
   const meta = fractionPageMetadata(family, candidate);
   const isEquivalent = family === "equivalent-fractions";
+  const lesson = fractionLessons[fraction]?.[isEquivalent ? "equivalent" : "percent"];
+  const profile = lesson
+    ? { title: lesson[0], use: lesson[1], tip: lesson[2] }
+    : { title: `Where ${fraction} Appears`, ...buildValueContext(candidate) };
   const hub = isEquivalent ? "/equivalent-fractions" : "/percent-and-decimal";
   const hubName = isEquivalent ? "Equivalent Fractions" : "Percent and Decimal";
   const crossLink = isEquivalent ? `/${percentDecimalSlug(candidate)}` : `/${equivalentFractionSlug(candidate)}`;
@@ -73,6 +79,7 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Equivalent-fraction method</p>
               <h2 className="mt-2 text-2xl font-bold">How to Find Fractions Equivalent to {fraction}</h2>
               <EquivalentSteps n={n} d={d} equivalents={equivalents} />
+              <FractionStrips n={n} d={d} />
             </article>
             <FractionFacts fraction={fraction} simplifiedText={simplifiedText} n={n} d={d} terminating={terminating} />
           </div>
@@ -111,8 +118,11 @@ export function FractionSeoPage({ family, candidate }: { family: FractionFamily;
       )}
 
       <section className="mx-auto grid max-w-[820px] gap-10 px-4 py-12 sm:px-6 lg:gap-16 lg:px-8">
-        <article><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0967ed]">Use the result</p><h2 className="mt-2 text-2xl font-bold">Where {fraction} Appears</h2><p className="mt-4 leading-7 text-[#405577]">{profile.use}</p><p className="mt-4 border-l-2 border-[#a9c7f2] pl-4 text-sm leading-6 text-[#405577]"><strong className="text-[#071f4a]">Learning tip:</strong> {profile.tip}</p></article>
-
+        <article>
+          <h2 className="text-2xl font-bold">{profile.title}</h2>
+          <p className="mt-4 leading-7 text-[#405577]">{profile.use}</p>
+          <p className="mt-4 border-l-2 border-[#a9c7f2] pl-4 leading-7 text-[#405577]">{profile.tip}</p>
+        </article>
       </section>
 
       <section className="border-y border-[#dfe9f6] bg-white"><div className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8"><h2 className="text-2xl font-bold">Related Fraction Guides</h2><div className="mt-6 grid border-y border-[#d9e5f4]">{related.map((item) => { const href = isEquivalent ? `/${equivalentFractionSlug(item)}` : `/${percentDecimalSlug(item)}`; return <Link key={href} href={href} className="flex items-center justify-between border-b border-[#d9e5f4] px-4 py-4 font-semibold hover:bg-[#f8fbff] hover:text-[#0967ed]">{item.numerator}/{item.denominator} {isEquivalent ?"equivalents" :"as percent"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>; })}</div></div></section>
